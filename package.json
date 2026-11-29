@@ -1,0 +1,14 @@
+{
+  "name": "cpnskita-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CPNSCVKita (cpns.cvkita.id) - Pencari Formasi CPNS 2026, Mini TryOut SKD, AI Audit Berkas Anti-TMS",
+  "scripts": {
+    "test": "playwright test",
+    "test:unit": "vitest run"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "vitest": "^4.0.13"
+  }
+}
