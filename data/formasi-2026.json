@@ -1,0 +1,2528 @@
+{
+ "_meta": {
+  "versi": 1,
+  "dibuat": "2026-11-29",
+  "task": "CP-002",
+  "sumber": "Pengumuman resmi formasi CPNS 2026 (10 instansi) dari folder Drive Formasi 2026 + Surat BKN 7758/B-KS.04.01/SD/K/2026 + KepmenPANRB 674/2026",
+  "instansi": [
+   "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "Badan Pengawasan Keuangan dan Pembangunan",
+   "Badan Pengawasan Keuangan dan Pembangunan (BPKP)",
+   "Badan Siber dan Sandi Negara",
+   "Kejaksaan Agung Republik Indonesia",
+   "Kementerian Hak Asasi Manusia Republik Indonesia",
+   "Kementerian Hukum Republik Indonesia",
+   "Kementerian Kesehatan",
+   "Kementerian Koperasi",
+   "Kepolisian Negara Republik Indonesia (PNS Polri)"
+  ],
+  "jumlah_entri": 100,
+  "catatan": "Data dikurasi dari PDF resmi, tanpa mengarang angka. Kuota/gaji=0 bila tidak dirinci di dokumen. Tidak ada isi scanbook berhak cipta yang disalin."
+ },
+ "formasi": [
+  {
+   "id": "BPK-001",
+   "instansi": "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "kode_instansi": "BPK",
+   "jabatan": "JF Pemeriksa Ahli Pertama",
+   "kuota": 570,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1",
+    "D-IV"
+   ],
+   "pendidikan_jurusan": [
+    "Akuntansi",
+    "Akuntansi Sektor Publik",
+    "Ilmu Hukum",
+    "Ilmu Ekonomi",
+    "Ekonomi Pembangunan",
+    "Teknik Lingkungan",
+    "Manajemen",
+    "Sistem Informasi",
+    "Teknik Komputer",
+    "Teknik Sipil",
+    "Teknik Industri"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Formasi terbesar: umum 564, Putra/Putri Papua 6. Bersedia berdomisili keluar untuk tugas pemeriksaan; bekerja di bawah tekanan; perjalanan ke daerah terpencil. Dokumen hanya memuat rincian kuota per jabatan; rentang penghasilan per jabatan dirujuk ke tautan https://sscasn.bkn.go.id/ (tidak tercantum angka dalam dokumen), sehingga gaji tidak diisi (0).",
+   "sumber_dokumen": "2026_FORMASI_BPK_(BADAN_PEMERIKSA_KEUANGAN).txt"
+  },
+  {
+   "id": "BPK-002",
+   "instansi": "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "kode_instansi": "BPK",
+   "jabatan": "JF Analis Hukum Ahli Pertama",
+   "kuota": 9,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "Ilmu Hukum",
+    "Hukum"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Kuota umum 9. Dokumen hanya memuat rincian kuota per jabatan; rentang penghasilan per jabatan dirujuk ke tautan https://sscasn.bkn.go.id/ (tidak tercantum angka dalam dokumen), sehingga gaji tidak diisi (0).",
+   "sumber_dokumen": "2026_FORMASI_BPK_(BADAN_PEMERIKSA_KEUANGAN).txt"
+  },
+  {
+   "id": "BPK-003",
+   "instansi": "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "kode_instansi": "BPK",
+   "jabatan": "JF Analis Kebijakan Ahli Pertama",
+   "kuota": 10,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "Ilmu Kebijakan Publik",
+    "Ilmu Sosial Politik",
+    "Ilmu Pemerintahan",
+    "Pemerintahan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Kuota umum 10. Dokumen hanya memuat rincian kuota per jabatan; rentang penghasilan per jabatan dirujuk ke tautan https://sscasn.bkn.go.id/ (tidak tercantum angka dalam dokumen), sehingga gaji tidak diisi (0).",
+   "sumber_dokumen": "2026_FORMASI_BPK_(BADAN_PEMERIKSA_KEUANGAN).txt"
+  },
+  {
+   "id": "BPK-004",
+   "instansi": "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "kode_instansi": "BPK",
+   "jabatan": "JF Analis Kerja Sama Ahli Pertama",
+   "kuota": 5,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "Hubungan Internasional",
+    "Ilmu Politik",
+    "Ilmu Komunikasi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Wajib mampu berbahasa Inggris aktif dan mengelola kegiatan (event organizer). Dokumen hanya memuat rincian kuota per jabatan; rentang penghasilan per jabatan dirujuk ke tautan https://sscasn.bkn.go.id/ (tidak tercantum angka dalam dokumen), sehingga gaji tidak diisi (0).",
+   "sumber_dokumen": "2026_FORMASI_BPK_(BADAN_PEMERIKSA_KEUANGAN).txt"
+  },
+  {
+   "id": "BPK-005",
+   "instansi": "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "kode_instansi": "BPK",
+   "jabatan": "JF Analis Pengelola Keuangan APBN Ahli Pertama",
+   "kuota": 9,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1",
+    "D-IV"
+   ],
+   "pendidikan_jurusan": [
+    "Akuntansi",
+    "Akuntansi Sektor Publik"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Kuota umum 9. Dokumen hanya memuat rincian kuota per jabatan; rentang penghasilan per jabatan dirujuk ke tautan https://sscasn.bkn.go.id/ (tidak tercantum angka dalam dokumen), sehingga gaji tidak diisi (0).",
+   "sumber_dokumen": "2026_FORMASI_BPK_(BADAN_PEMERIKSA_KEUANGAN).txt"
+  },
+  {
+   "id": "BPK-006",
+   "instansi": "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "kode_instansi": "BPK",
+   "jabatan": "JF Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+   "kuota": 7,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1",
+    "D-IV"
+   ],
+   "pendidikan_jurusan": [
+    "Akuntansi",
+    "Akuntansi Sektor Publik",
+    "Ilmu Hukum",
+    "Hukum"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Kuota umum 7. Dokumen hanya memuat rincian kuota per jabatan; rentang penghasilan per jabatan dirujuk ke tautan https://sscasn.bkn.go.id/ (tidak tercantum angka dalam dokumen), sehingga gaji tidak diisi (0).",
+   "sumber_dokumen": "2026_FORMASI_BPK_(BADAN_PEMERIKSA_KEUANGAN).txt"
+  },
+  {
+   "id": "BPK-007",
+   "instansi": "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "kode_instansi": "BPK",
+   "jabatan": "JF Pranata Hubungan Masyarakat Ahli Pertama",
+   "kuota": 18,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "Jurnalistik",
+    "Ilmu Komunikasi",
+    "Komunikasi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Wajib mampu berbahasa Inggris aktif. Dokumen hanya memuat rincian kuota per jabatan; rentang penghasilan per jabatan dirujuk ke tautan https://sscasn.bkn.go.id/ (tidak tercantum angka dalam dokumen), sehingga gaji tidak diisi (0).",
+   "sumber_dokumen": "2026_FORMASI_BPK_(BADAN_PEMERIKSA_KEUANGAN).txt"
+  },
+  {
+   "id": "BPK-008",
+   "instansi": "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "kode_instansi": "BPK",
+   "jabatan": "JF Pranata Komputer Ahli Pertama",
+   "kuota": 9,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "Sistem Informasi",
+    "Teknik Komputer"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Mampu programming, database, jaringan; mendukung audit TI. Dokumen hanya memuat rincian kuota per jabatan; rentang penghasilan per jabatan dirujuk ke tautan https://sscasn.bkn.go.id/ (tidak tercantum angka dalam dokumen), sehingga gaji tidak diisi (0).",
+   "sumber_dokumen": "2026_FORMASI_BPK_(BADAN_PEMERIKSA_KEUANGAN).txt"
+  },
+  {
+   "id": "BPK-009",
+   "instansi": "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "kode_instansi": "BPK",
+   "jabatan": "JF Asesor SDM Aparatur Ahli Pertama",
+   "kuota": 1,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "Psikologi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Kuota umum 1. Dokumen hanya memuat rincian kuota per jabatan; rentang penghasilan per jabatan dirujuk ke tautan https://sscasn.bkn.go.id/ (tidak tercantum angka dalam dokumen), sehingga gaji tidak diisi (0).",
+   "sumber_dokumen": "2026_FORMASI_BPK_(BADAN_PEMERIKSA_KEUANGAN).txt"
+  },
+  {
+   "id": "BPK-010",
+   "instansi": "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "kode_instansi": "BPK",
+   "jabatan": "JF Pranata Keuangan APBN Terampil",
+   "kuota": 6,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "Akuntansi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Kuota umum 6. Dokumen hanya memuat rincian kuota per jabatan; rentang penghasilan per jabatan dirujuk ke tautan https://sscasn.bkn.go.id/ (tidak tercantum angka dalam dokumen), sehingga gaji tidak diisi (0).",
+   "sumber_dokumen": "2026_FORMASI_BPK_(BADAN_PEMERIKSA_KEUANGAN).txt"
+  },
+  {
+   "id": "BPK-011",
+   "instansi": "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "kode_instansi": "BPK",
+   "jabatan": "JF Pranata Komputer Terampil",
+   "kuota": 5,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "Teknik Komputer"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Kuota umum 5. Dokumen hanya memuat rincian kuota per jabatan; rentang penghasilan per jabatan dirujuk ke tautan https://sscasn.bkn.go.id/ (tidak tercantum angka dalam dokumen), sehingga gaji tidak diisi (0).",
+   "sumber_dokumen": "2026_FORMASI_BPK_(BADAN_PEMERIKSA_KEUANGAN).txt"
+  },
+  {
+   "id": "BPK-012",
+   "instansi": "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "kode_instansi": "BPK",
+   "jabatan": "Japel Pengolah Data dan Informasi",
+   "kuota": 299,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "Akuntansi",
+    "Akuntansi Sektor Publik",
+    "Manajemen",
+    "Administrasi Publik",
+    "Administrasi Bisnis",
+    "Administrasi Negara"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Formasi terbesar kedua: umum 273, Putra/Putri Papua 6, Disabilitas 20 (formasi disabilitas dialokasikan pada Jabatan Pelaksana). Dokumen hanya memuat rincian kuota per jabatan; rentang penghasilan per jabatan dirujuk ke tautan https://sscasn.bkn.go.id/ (tidak tercantum angka dalam dokumen), sehingga gaji tidak diisi (0).",
+   "sumber_dokumen": "2026_FORMASI_BPK_(BADAN_PEMERIKSA_KEUANGAN).txt"
+  },
+  {
+   "id": "BPK-013",
+   "instansi": "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "kode_instansi": "BPK",
+   "jabatan": "JF Perancang Perundang-undangan Ahli Pertama",
+   "kuota": 2,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "Ilmu Hukum",
+    "Hukum"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Kuota umum 2. Dokumen hanya memuat rincian kuota per jabatan; rentang penghasilan per jabatan dirujuk ke tautan https://sscasn.bkn.go.id/ (tidak tercantum angka dalam dokumen), sehingga gaji tidak diisi (0).",
+   "sumber_dokumen": "2026_FORMASI_BPK_(BADAN_PEMERIKSA_KEUANGAN).txt"
+  },
+  {
+   "id": "BPK-014",
+   "instansi": "Badan Pemeriksa Keuangan Republik Indonesia (Sekretariat Jenderal)",
+   "kode_instansi": "BPK",
+   "jabatan": "Japel Pengelola Keprotokolan",
+   "kuota": 2,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "Ilmu Komunikasi",
+    "Komunikasi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Kuota umum 2. Dokumen hanya memuat rincian kuota per jabatan; rentang penghasilan per jabatan dirujuk ke tautan https://sscasn.bkn.go.id/ (tidak tercantum angka dalam dokumen), sehingga gaji tidak diisi (0).",
+   "sumber_dokumen": "2026_FORMASI_BPK_(BADAN_PEMERIKSA_KEUANGAN).txt"
+  },
+  {
+   "id": "KEJAGUNG-001",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Jaksa Ahli Pertama",
+   "kuota": 600,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "Hukum",
+    "Ilmu Hukum"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Formasi terbesar: umum 534, cum laude 60, Pa/Pi Papua 6. Batas usia maks 24 tahun; belum pernah menikah dan bersedia tidak menikah sampai diangkat PNS; BMI 18,5-25; tinggi badan putra min 160 cm / putri min 155 cm; tidak bertato/bertindik; tidak buta warna; IPK min 3,00 (umum); tidak dialokasikan disabilitas. Gaji tidak tercantum dalam dokumen (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "KEJAGUNG-002",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Sandiman Ahli Pertama",
+   "kuota": 260,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-IV"
+   ],
+   "pendidikan_jurusan": [
+    "Keamanan Sistem Informasi",
+    "Rekayasa Keamanan Siber",
+    "Rekayasa Kriptografi",
+    "Rekayasa Perangkat Keras Kriptografi",
+    "Teknik Komputer",
+    "Teknik Komputer dan Jaringan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Umum 226, cum laude 26, Pa/Pi Papua 8. Batas usia maks 35; BMI 18,5-28; tinggi badan putra min 160 cm / putri 155 cm; tidak buta warna, tidak bertato/bertindik; IPK min 3,00. Gaji tidak tercantum (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "KEJAGUNG-003",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Pranata Komputer Terampil",
+   "kuota": 520,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "Teknik Informatika",
+    "Sistem Informasi",
+    "Teknologi Informasi",
+    "Teknik Komputer"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Umum 470, disabilitas 34, Pa/Pi Papua 16. Batas usia maks 35; tinggi badan putra min 160 cm / putri 155 cm; IPK min 3,00 (umum) / 2,75 (disabilitas). Gaji tidak tercantum (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "KEJAGUNG-004",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Dokter Ahli Pertama - Dokter (Umum)",
+   "kuota": 74,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "Profesi"
+   ],
+   "pendidikan_jurusan": [
+    "Dokter"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "STR masih berlaku (bukan STR internsip) wajib. Umum 74. Batas usia maks 35; BMI 18,5-28; wajib sertifikat kemampuan bahasa Inggris. Gaji tidak tercantum (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "KEJAGUNG-005",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Dokter Gigi Ahli Pertama - Dokter Gigi (Umum)",
+   "kuota": 19,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "Profesi"
+   ],
+   "pendidikan_jurusan": [
+    "Dokter Gigi"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "STR masih berlaku wajib. Umum 19. Batas usia maks 35. Gaji tidak tercantum (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "KEJAGUNG-006",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Dokter Ahli Pertama - Dokter Spesialis (gabungan 10 spesialisasi)",
+   "kuota": 18,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "Profesi"
+   ],
+   "pendidikan_jurusan": [
+    "Dokter Spesialis Anak",
+    "Dokter Spesialis Bedah",
+    "Dokter Spesialis Kedokteran Forensik dan Medikolegal",
+    "Dokter Spesialis Radiologi",
+    "Dokter Spesialis Urologi",
+    "Dokter Spesialis Patologi Klinik"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Total kuota 18 untuk 10 spesialisasi (Anak 2, Bedah 2, Kedokteran Fisik dan Rehabilitasi 2, Forensik-Medikolegal 4, Kedokteran Jiwa/Psikiatri 4, Obstetri-Ginekologi 1, Orthopaedi-Traumatologi 2, Patologi Klinik 1, Radiologi 2). STR berlaku wajib; batas usia maks 40. Gaji tidak tercantum (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "KEJAGUNG-007",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Dokter Ahli Muda - Dokter Sub Spesialis Neurologi-Neurovaskular, Neurointervensi, Imaging, Otologi, Oftalmologi",
+   "kuota": 2,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "Profesi"
+   ],
+   "pendidikan_jurusan": [
+    "Dokter Subspesialis Neurologi"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Umum 2. STR berlaku wajib; batas usia maks 40. Gaji tidak tercantum (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "KEJAGUNG-008",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Apoteker Ahli Pertama",
+   "kuota": 26,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "Profesi"
+   ],
+   "pendidikan_jurusan": [
+    "Apoteker"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Umum 26. STR berlaku wajib; batas usia maks 35. Gaji tidak tercantum (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "KEJAGUNG-009",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Perawat Ahli Pertama",
+   "kuota": 37,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "Profesi"
+   ],
+   "pendidikan_jurusan": [
+    "Ners"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Umum 37. STR berlaku wajib; batas usia maks 35. Gaji tidak tercantum (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "KEJAGUNG-010",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Psikolog Klinis Ahli Pertama",
+   "kuota": 15,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "Profesi"
+   ],
+   "pendidikan_jurusan": [
+    "Psikologi (Minat Psikologi Klinis)"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Umum 15. STR berlaku wajib; batas usia maks 35. Gaji tidak tercantum (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "KEJAGUNG-011",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Perawat Terampil",
+   "kuota": 40,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "Keperawatan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Umum 40; terbesar di kelompok tenaga kesehatan terampil. Batas usia maks 35. Gaji tidak tercantum (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "KEJAGUNG-012",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Asisten Apoteker Terampil",
+   "kuota": 22,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "Farmasi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Umum 22. Batas usia maks 35. Gaji tidak tercantum (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "KEJAGUNG-013",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Pranata Laboratorium Kesehatan Terampil",
+   "kuota": 15,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "Analis Kesehatan",
+    "Teknologi Laboratorium Medis",
+    "Analis Farmasi",
+    "Analis Farmasi dan Makanan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Umum 15. Batas usia maks 35. Gaji tidak tercantum (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "KEJAGUNG-014",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Terapis Gigi dan Mulut Terampil",
+   "kuota": 7,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "Keperawatan Gigi",
+    "Kesehatan Gigi",
+    "Kesehatan Gigi dan Mulut",
+    "Terapis Gigi dan Mulut"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Umum 7. Batas usia maks 35. Gaji tidak tercantum (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "KEJAGUNG-015",
+   "instansi": "Kejaksaan Agung Republik Indonesia",
+   "kode_instansi": "KEJAGUNG",
+   "jabatan": "Fisikawan Medis Ahli Pertama",
+   "kuota": 1,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "Profesi"
+   ],
+   "pendidikan_jurusan": [
+    "Fisikawan Medik"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Umum 1. STR berlaku wajib; batas usia maks 35. Gaji tidak tercantum (0).",
+   "sumber_dokumen": "2026_FORMASI_KEJAGUNG.txt"
+  },
+  {
+   "id": "BPKP-101",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan (BPKP)",
+   "kode_instansi": "BPKP",
+   "jabatan": "Auditor Ahli Pertama (Rumpun Akuntansi)",
+   "kuota": 1050,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Akuntansi",
+    "D-IV Akuntansi Bank Syariah",
+    "D-IV Akuntansi dan Perbankan",
+    "D-IV Akuntansi Keuangan",
+    "D-IV Akuntansi Keuangan Perusahaan",
+    "D-IV Akuntansi Keuangan Publik",
+    "D-IV Akuntansi Komputer",
+    "D-IV Akuntansi Lembaga Keuangan Syariah",
+    "D-IV Akuntansi Manajemen",
+    "D-IV Akuntansi Perpajakan",
+    "D-IV Akuntansi Sektor Publik",
+    "D-IV Analisis Keuangan",
+    "D-IV Ekonomi",
+    "D-IV Ekonomi Akuntansi",
+    "D-IV Ekonomi Akuntansi Sektor Publik",
+    "D-IV Ekonomi Keuangan",
+    "D-IV Ekonomi Pembangunan",
+    "D-IV Ekonomi Publik",
+    "D-IV Ekonomi Syariah",
+    "D-IV Ekonomi Terapan",
+    "D-IV Ekonomi, Keuangan, dan Perbankan",
+    "D-IV Ilmu Akuntansi",
+    "D-IV Ilmu Ekonomi",
+    "D-IV Ilmu Ekonomi dan Studi Pembangunan",
+    "D-IV Ilmu Ekonomi Manajemen",
+    "D-IV Keuangan Daerah",
+    "D-IV Komputer Akuntansi",
+    "D-IV Komputerisasi Akuntansi",
+    "D-IV Perbankan dan Keuangan Digital",
+    "S-1 Akuntansi",
+    "S-1 Akuntansi dan Perbankan",
+    "S-1 Akuntansi Ekonomi",
+    "S-1 Akuntansi Islam",
+    "S-1 Akuntansi Keuangan",
+    "S-1 Akuntansi Keuangan Publik",
+    "S-1 Akuntansi Komputer",
+    "S-1 Akuntansi Lembaga Keuangan Syariah",
+    "S-1 Akuntansi Manajemen",
+    "S-1 Akuntansi Manajemen Pemerintahan",
+    "S-1 Akuntansi Manajemen Perpajakan",
+    "S-1 Akuntansi Manajerial",
+    "S-1 Akuntansi Negara",
+    "S-1 Akuntansi Perpajakan",
+    "S-1 Akuntansi Sektor Publik",
+    "S-1 Akuntansi Syariah",
+    "S-1 Ekonomi Akuntansi",
+    "S-1 Ekonomi Pembangunan",
+    "S-1 Ekonomi Syariah",
+    "S-1 Ilmu Akuntansi",
+    "S-1 Komputer Akuntansi",
+    "S-1 Komputerisasi Akuntansi",
+    "S-1 Sistem Informasi Akuntansi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK paling rendah 3.00 (skala 4.00); program studi terakreditasi BAN-PT; ikatan wajib kerja 5 tahun; mengundurkan diri selama ikatan dikenakan ganti rugi Rp50.000.000; bersedia ditempatkan di seluruh wilayah NKRI",
+   "sumber_dokumen": "Pengumuman KP.00.01/PENG-2/SU/02/2026 (27 Nov 2026) Lampiran I - Rincian Jabatan dan Kualifikasi Pendidikan; Lampiran II - Rincian Alokasi Penempatan CPNS BPKP TA 2026"
+  },
+  {
+   "id": "BPKP-102",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan (BPKP)",
+   "kode_instansi": "BPKP",
+   "jabatan": "Auditor Ahli Pertama (Rumpun Manajemen)",
+   "kuota": 150,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Ekonomi Manajemen",
+    "D-IV Ilmu Manajemen",
+    "D-IV Manajemen",
+    "D-IV Manajemen Akuntansi",
+    "D-IV Manajemen Aset",
+    "D-IV Manajemen Bisnis",
+    "D-IV Manajemen Bisnis Internasional",
+    "D-IV Manajemen Keuangan",
+    "D-IV Manajemen Keuangan dan Perbankan",
+    "D-IV Manajemen Keuangan Negara",
+    "D-IV Manajemen Keuangan Sektor Publik",
+    "S-1 Bisnis dan Manajemen",
+    "S-1 Ekonomi Manajemen",
+    "S-1 Ilmu Manajemen",
+    "S-1 Manajemen",
+    "S-1 Manajemen Akuntansi",
+    "S-1 Manajemen Aset",
+    "S-1 Manajemen Bisnis",
+    "S-1 Manajemen Bisnis Internasional",
+    "S-1 Manajemen Bisnis Syariah",
+    "S-1 Manajemen Ekonomi",
+    "S-1 Manajemen Keuangan",
+    "S-1 Manajemen Keuangan dan Perbankan",
+    "S-1 Manajemen Keuangan dan Perbankan Syariah",
+    "S-1 Manajemen Keuangan Syariah",
+    "S-1 Manajemen Pembangunan",
+    "S-1 Manajemen Pemerintahan",
+    "S-1 Manajemen Perusahaan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK paling rendah 3.00 (skala 4.00); program studi terakreditasi BAN-PT; ikatan wajib kerja 5 tahun; mengundurkan diri selama ikatan dikenakan ganti rugi Rp50.000.000; bersedia ditempatkan di seluruh wilayah NKRI",
+   "sumber_dokumen": "Pengumuman KP.00.01/PENG-2/SU/02/2026 (27 Nov 2026) Lampiran I - Rincian Jabatan dan Kualifikasi Pendidikan; Lampiran II - Rincian Alokasi Penempatan CPNS BPKP TA 2026"
+  },
+  {
+   "id": "BPKP-103",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan (BPKP)",
+   "kode_instansi": "BPKP",
+   "jabatan": "Auditor Ahli Pertama (Rumpun Teknologi Informasi)",
+   "kuota": 225,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Ilmu Komputer",
+    "D-IV Informatika",
+    "D-IV Manajemen Informasi",
+    "D-IV Manajemen Informatika",
+    "D-IV Manajemen Sistem Informasi",
+    "D-IV Sistem Informatika",
+    "D-IV Teknik Informatika",
+    "D-IV Teknik Komputer dan Informatika",
+    "S-1 Ilmu Komputer",
+    "S-1 Informatika",
+    "S-1 Manajemen Informasi",
+    "S-1 Manajemen Informatika",
+    "S-1 Sistem Informatika",
+    "S-1 Sistem Komputer",
+    "S-1 Teknik Informatika",
+    "S-1 Teknik Komputer",
+    "S-1 Teknik Komputer dan Informatika"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK paling rendah 3.00 (skala 4.00); program studi terakreditasi BAN-PT; ikatan wajib kerja 5 tahun; mengundurkan diri selama ikatan dikenakan ganti rugi Rp50.000.000; bersedia ditempatkan di seluruh wilayah NKRI",
+   "sumber_dokumen": "Pengumuman KP.00.01/PENG-2/SU/02/2026 (27 Nov 2026) Lampiran I - Rincian Jabatan dan Kualifikasi Pendidikan; Lampiran II - Rincian Alokasi Penempatan CPNS BPKP TA 2026"
+  },
+  {
+   "id": "BPKP-104",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan (BPKP)",
+   "kode_instansi": "BPKP",
+   "jabatan": "Auditor Ahli Pertama (Rumpun Teknik Sipil)",
+   "kuota": 75,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Konstruksi Bangunan",
+    "D-IV Konstruksi Bangunan Gedung",
+    "D-IV Konstruksi Sipil",
+    "D-IV Manajemen Konstruksi",
+    "D-IV Manajemen Rekayasa Konstruksi",
+    "D-IV Rekayasa Konstruksi",
+    "D-IV Teknik Konstruksi",
+    "D-IV Teknik Konstruksi Bangunan",
+    "D-IV Teknik Sipil",
+    "D-IV Teknik Sipil Bangunan Gedung",
+    "D-IV Teknik Sipil dan Perencanaan",
+    "S-1 Konstruksi Bangunan",
+    "S-1 Konstruksi Sipil",
+    "S-1 Manajemen Rekayasa Konstruksi",
+    "S-1 Teknik Konstruksi",
+    "S-1 Teknik Konstruksi Bangunan",
+    "S-1 Teknik Sipil",
+    "S-1 Teknik Sipil Bangunan Gedung",
+    "S-1 Teknik Sipil dan Perencanaan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK paling rendah 3.00 (skala 4.00); program studi terakreditasi BAN-PT; ikatan wajib kerja 5 tahun; mengundurkan diri selama ikatan dikenakan ganti rugi Rp50.000.000; bersedia ditempatkan di seluruh wilayah NKRI",
+   "sumber_dokumen": "Pengumuman KP.00.01/PENG-2/SU/02/2026 (27 Nov 2026) Lampiran I - Rincian Jabatan dan Kualifikasi Pendidikan; Lampiran II - Rincian Alokasi Penempatan CPNS BPKP TA 2026"
+  },
+  {
+   "id": "BPKP-105",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan (BPKP)",
+   "kode_instansi": "BPKP",
+   "jabatan": "Arsiparis Ahli Pertama",
+   "kuota": 10,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Kearsipan",
+    "D-IV Kearsipan dan Informasi Digital",
+    "D-IV Kearsipan Digital",
+    "D-IV Layanan Publik",
+    "D-IV Manajemen Rekod dan Arsip",
+    "D-IV Pengelolaan Arsip dan Rekaman Informasi",
+    "D-IV Perpustakaan Digital",
+    "D-IV Sistem Informasi Bisnis",
+    "S-1 Ilmu Informasi dan Perpustakaan",
+    "S-1 Ilmu Perpustakaan",
+    "S-1 Ilmu Perpustakaan dan Informasi Islam",
+    "S-1 Kearsipan",
+    "S-1 Perpustakaan dan Sains Informasi",
+    "S-1 Studi Pemerintahan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK paling rendah 3.00 (skala 4.00); program studi terakreditasi BAN-PT; ikatan wajib kerja 5 tahun; mengundurkan diri selama ikatan dikenakan ganti rugi Rp50.000.000; bersedia ditempatkan di seluruh wilayah NKRI",
+   "sumber_dokumen": "Pengumuman KP.00.01/PENG-2/SU/02/2026 (27 Nov 2026) Lampiran I - Rincian Jabatan dan Kualifikasi Pendidikan; Lampiran II - Rincian Alokasi Penempatan CPNS BPKP TA 2026"
+  },
+  {
+   "id": "BPKP-106",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan (BPKP)",
+   "kode_instansi": "BPKP",
+   "jabatan": "Pranata Hubungan Masyarakat Ahli Pertama",
+   "kuota": 67,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Desain Komunikasi Visual",
+    "D-IV Hubungan Masyarakat",
+    "D-IV Hubungan Masyarakat dan Komunikasi Digital",
+    "D-IV Ilmu Komunikasi",
+    "D-IV Komunikasi",
+    "D-IV Komunikasi Digital",
+    "D-IV Komunikasi Informasi Publik",
+    "D-IV Komunikasi Massa",
+    "D-IV Manajemen Informasi Komunikasi",
+    "D-IV Teknik Informatika",
+    "S-1 Desain Komunikasi",
+    "S-1 Desain Komunikasi Visual",
+    "S-1 Hubungan Masyarakat",
+    "S-1 Ilmu Hubungan Masyarakat",
+    "S-1 Ilmu Komunikasi",
+    "S-1 Ilmu Komunikasi Bisnis",
+    "S-1 Ilmu Komunikasi dan Humas",
+    "S-1 Jurnalistik",
+    "S-1 Komunikasi",
+    "S-1 Komunikasi Massa",
+    "S-1 Komunikasi Publik",
+    "S-1 Manajemen Informasi Komunikasi",
+    "S-1 Media dan Komunikasi",
+    "S-1 Sains Komunikasi",
+    "S-1 Teknik Informatika"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK paling rendah 3.00 (skala 4.00); program studi terakreditasi BAN-PT; ikatan wajib kerja 5 tahun; mengundurkan diri selama ikatan dikenakan ganti rugi Rp50.000.000; bersedia ditempatkan di seluruh wilayah NKRI",
+   "sumber_dokumen": "Pengumuman KP.00.01/PENG-2/SU/02/2026 (27 Nov 2026) Lampiran I - Rincian Jabatan dan Kualifikasi Pendidikan; Lampiran II - Rincian Alokasi Penempatan CPNS BPKP TA 2026"
+  },
+  {
+   "id": "BPKP-107",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan (BPKP)",
+   "kode_instansi": "BPKP",
+   "jabatan": "Analis Anggaran Ahli Pertama",
+   "kuota": 5,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Administrasi Keuangan Negara",
+    "D-IV Akuntansi",
+    "D-IV Akuntansi Keuangan",
+    "D-IV Akuntansi Keuangan Publik",
+    "D-IV Keuangan",
+    "D-IV Komputerisasi Akuntansi",
+    "D-IV Manajemen Keuangan",
+    "D-IV Manajemen Keuangan Negara",
+    "S-1 Administrasi Keuangan",
+    "S-1 Akuntansi",
+    "S-1 Akuntansi Keuangan",
+    "S-1 Komputerisasi Akuntansi",
+    "S-1 Manajemen Keuangan",
+    "S-1 Manajemen Keuangan Negara",
+    "S-1 Manajemen Perbendaharaan",
+    "S-1 Sistem Informasi Akuntansi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK paling rendah 3.00 (skala 4.00); program studi terakreditasi BAN-PT; ikatan wajib kerja 5 tahun; mengundurkan diri selama ikatan dikenakan ganti rugi Rp50.000.000; bersedia ditempatkan di seluruh wilayah NKRI",
+   "sumber_dokumen": "Pengumuman KP.00.01/PENG-2/SU/02/2026 (27 Nov 2026) Lampiran I - Rincian Jabatan dan Kualifikasi Pendidikan; Lampiran II - Rincian Alokasi Penempatan CPNS BPKP TA 2026"
+  },
+  {
+   "id": "BPKP-108",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan (BPKP)",
+   "kode_instansi": "BPKP",
+   "jabatan": "Statistisi Ahli Pertama",
+   "kuota": 8,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Ilmu Statistik",
+    "D-IV Komputasi Statistik",
+    "D-IV Statistik",
+    "D-IV Statistika",
+    "D-IV Statistika Bisnis",
+    "D-IV Statistika Ekonomi",
+    "D-IV Statistika Keuangan",
+    "S-1 Ilmu Statistik",
+    "S-1 Komputasi Statistika",
+    "S-1 Statistik",
+    "S-1 Statistika",
+    "S-1 Statistika Bisnis",
+    "S-1 Statistika dan Sains Data",
+    "S-1 Statistika Ekonomi",
+    "S-1 Statistika Keuangan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK paling rendah 3.00 (skala 4.00); program studi terakreditasi BAN-PT; ikatan wajib kerja 5 tahun; mengundurkan diri selama ikatan dikenakan ganti rugi Rp50.000.000; bersedia ditempatkan di seluruh wilayah NKRI",
+   "sumber_dokumen": "Pengumuman KP.00.01/PENG-2/SU/02/2026 (27 Nov 2026) Lampiran I - Rincian Jabatan dan Kualifikasi Pendidikan; Lampiran II - Rincian Alokasi Penempatan CPNS BPKP TA 2026"
+  },
+  {
+   "id": "BPKP-109",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan (BPKP)",
+   "kode_instansi": "BPKP",
+   "jabatan": "Analis Hukum Ahli Pertama",
+   "kuota": 5,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Hukum",
+    "D-IV Hukum Ketatanegaraan dan Pemerintahan",
+    "D-IV Hukum Tata Negara",
+    "D-IV Ilmu Hukum",
+    "S-1 Hukum",
+    "S-1 Hukum Administrasi",
+    "S-1 Hukum Administrasi Negara",
+    "S-1 Hukum Tata Negara",
+    "S-1 Ilmu Hukum",
+    "S-1 Ilmu Hukum Tata Negara"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK paling rendah 3.00 (skala 4.00); program studi terakreditasi BAN-PT; ikatan wajib kerja 5 tahun; mengundurkan diri selama ikatan dikenakan ganti rugi Rp50.000.000; bersedia ditempatkan di seluruh wilayah NKRI",
+   "sumber_dokumen": "Pengumuman KP.00.01/PENG-2/SU/02/2026 (27 Nov 2026) Lampiran I - Rincian Jabatan dan Kualifikasi Pendidikan; Lampiran II - Rincian Alokasi Penempatan CPNS BPKP TA 2026"
+  },
+  {
+   "id": "BPKP-110",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan (BPKP)",
+   "kode_instansi": "BPKP",
+   "jabatan": "Pengolah Data dan Informasi (Pengelola Keuangan)",
+   "kuota": 43,
+   "gaji_min": 7700000,
+   "gaji_max": 9200000,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "D-III Administrasi Keuangan",
+    "D-III Administrasi Keuangan Negara",
+    "D-III Administrasi Perpajakan",
+    "D-III Ilmu Administrasi Perpajakan",
+    "D-III Manajemen Administrasi Akuntansi",
+    "D-III Manajemen Administrasi Keuangan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK paling rendah 3.00 (skala 4.00); program studi terakreditasi BAN-PT; ikatan wajib kerja 5 tahun; mengundurkan diri selama ikatan dikenakan ganti rugi Rp50.000.000; bersedia ditempatkan di seluruh wilayah NKRI",
+   "sumber_dokumen": "Pengumuman KP.00.01/PENG-2/SU/02/2026 (27 Nov 2026) Lampiran I - Rincian Jabatan dan Kualifikasi Pendidikan; Lampiran II - Rincian Alokasi Penempatan CPNS BPKP TA 2026"
+  },
+  {
+   "id": "POLRI-001",
+   "instansi": "Kepolisian Negara Republik Indonesia (PNS Polri)",
+   "kode_instansi": "POLRI",
+   "jabatan": "Pranata Komputer Terampil - ROSDM Polda Aceh",
+   "kuota": 1,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "D-III Komputer",
+    "D-III Teknik Informatika",
+    "D-III Manajemen Informatika",
+    "D-III Sistem Informasi",
+    "D-III Teknik Komputer",
+    "D-III Ilmu Komputer"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Formasi PNS Polri reguler (non Brigade Mobil/siswa); kualifikasi pendidikan sesuai Lampiran A Pengumuman Kapolri; persyaratan khusus tambahan tidak dirinci pada lampiran",
+   "sumber_dokumen": "Lampiran A Pengumuman Kapolri Nomor PENG/../XI/KEP./2026 (November 2026) - Formasi CPNS PNS Polri TA 2026"
+  },
+  {
+   "id": "POLRI-002",
+   "instansi": "Kepolisian Negara Republik Indonesia (PNS Polri)",
+   "kode_instansi": "POLRI",
+   "jabatan": "Analis Keuangan Pusat dan Daerah Ahli Pertama - Subbagrenmin Rosdm Polda Sumut",
+   "kuota": 1,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Akuntansi Perpajakan",
+    "D-IV Kebijakan dan Manajemen Pajak",
+    "S-1 Administrasi Pajak",
+    "S-1 Akuntansi",
+    "S-1 Ekonomi",
+    "S-1 Manajemen Pajak",
+    "S-1 Matematika",
+    "S-1 Statistika"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Formasi PNS Polri reguler (non Brigade Mobil/siswa); kualifikasi pendidikan sesuai Lampiran A Pengumuman Kapolri; persyaratan khusus tambahan tidak dirinci pada lampiran",
+   "sumber_dokumen": "Lampiran A Pengumuman Kapolri Nomor PENG/../XI/KEP./2026 (November 2026) - Formasi CPNS PNS Polri TA 2026"
+  },
+  {
+   "id": "POLRI-003",
+   "instansi": "Kepolisian Negara Republik Indonesia (PNS Polri)",
+   "kode_instansi": "POLRI",
+   "jabatan": "Dokter Ahli Pertama - Biddokkes Polda Sumut",
+   "kuota": 1,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "Profesi"
+   ],
+   "pendidikan_jurusan": [
+    "Profesi Dokter"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Formasi PNS Polri reguler (non Brigade Mobil/siswa); kualifikasi pendidikan sesuai Lampiran A Pengumuman Kapolri; persyaratan khusus tambahan tidak dirinci pada lampiran",
+   "sumber_dokumen": "Lampiran A Pengumuman Kapolri Nomor PENG/../XI/KEP./2026 (November 2026) - Formasi CPNS PNS Polri TA 2026"
+  },
+  {
+   "id": "POLRI-004",
+   "instansi": "Kepolisian Negara Republik Indonesia (PNS Polri)",
+   "kode_instansi": "POLRI",
+   "jabatan": "Apoteker Ahli Pertama - Rumkit Bhayangkara Tk III Padang Biddokkes Polda Sumbar",
+   "kuota": 1,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "Profesi"
+   ],
+   "pendidikan_jurusan": [
+    "Profesi Apoteker"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Formasi PNS Polri reguler (non Brigade Mobil/siswa); kualifikasi pendidikan sesuai Lampiran A Pengumuman Kapolri; persyaratan khusus tambahan tidak dirinci pada lampiran",
+   "sumber_dokumen": "Lampiran A Pengumuman Kapolri Nomor PENG/../XI/KEP./2026 (November 2026) - Formasi CPNS PNS Polri TA 2026"
+  },
+  {
+   "id": "POLRI-005",
+   "instansi": "Kepolisian Negara Republik Indonesia (PNS Polri)",
+   "kode_instansi": "POLRI",
+   "jabatan": "Analis Hukum Ahli Pertama - Subbidsunluhkum Bidkum Polda Sumbar",
+   "kuota": 1,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Hukum"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Formasi PNS Polri reguler (non Brigade Mobil/siswa); kualifikasi pendidikan sesuai Lampiran A Pengumuman Kapolri; persyaratan khusus tambahan tidak dirinci pada lampiran",
+   "sumber_dokumen": "Lampiran A Pengumuman Kapolri Nomor PENG/../XI/KEP./2026 (November 2026) - Formasi CPNS PNS Polri TA 2026"
+  },
+  {
+   "id": "POLRI-006",
+   "instansi": "Kepolisian Negara Republik Indonesia (PNS Polri)",
+   "kode_instansi": "POLRI",
+   "jabatan": "Auditor Terampil - Itwasda Polda Jatim",
+   "kuota": 1,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "D-III Perpajakan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Formasi PNS Polri reguler (non Brigade Mobil/siswa); kualifikasi pendidikan sesuai Lampiran A Pengumuman Kapolri; persyaratan khusus tambahan tidak dirinci pada lampiran",
+   "sumber_dokumen": "Lampiran A Pengumuman Kapolri Nomor PENG/../XI/KEP./2026 (November 2026) - Formasi CPNS PNS Polri TA 2026"
+  },
+  {
+   "id": "POLRI-007",
+   "instansi": "Kepolisian Negara Republik Indonesia (PNS Polri)",
+   "kode_instansi": "POLRI",
+   "jabatan": "Perencana Ahli Pertama - Bagstrajemen Rorena Polda Sumbar",
+   "kuota": 1,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Administrasi Publik",
+    "D-IV Administrasi Publik",
+    "S-1 Ekonomi Manajemen",
+    "S-1 Teknik Sipil",
+    "D-IV Ekonomi Manajemen",
+    "D-IV Teknik Sipil"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Formasi PNS Polri reguler (non Brigade Mobil/siswa); kualifikasi pendidikan sesuai Lampiran A Pengumuman Kapolri; persyaratan khusus tambahan tidak dirinci pada lampiran",
+   "sumber_dokumen": "Lampiran A Pengumuman Kapolri Nomor PENG/../XI/KEP./2026 (November 2026) - Formasi CPNS PNS Polri TA 2026"
+  },
+  {
+   "id": "POLRI-008",
+   "instansi": "Kepolisian Negara Republik Indonesia (PNS Polri)",
+   "kode_instansi": "POLRI",
+   "jabatan": "Dosen Asisten Ahli - Rokurlum Lemdiklat Polri",
+   "kuota": 1,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-2"
+   ],
+   "pendidikan_jurusan": [
+    "S-2 Pengembangan Kurikulum"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Formasi PNS Polri reguler (non Brigade Mobil/siswa); kualifikasi pendidikan sesuai Lampiran A Pengumuman Kapolri; persyaratan khusus tambahan tidak dirinci pada lampiran",
+   "sumber_dokumen": "Lampiran A Pengumuman Kapolri Nomor PENG/../XI/KEP./2026 (November 2026) - Formasi CPNS PNS Polri TA 2026"
+  },
+  {
+   "id": "POLRI-009",
+   "instansi": "Kepolisian Negara Republik Indonesia (PNS Polri)",
+   "kode_instansi": "POLRI",
+   "jabatan": "Instruktur Ahli Pertama - SPN Polda Kep. Babel",
+   "kuota": 1,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Pendidikan Olahraga"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Formasi PNS Polri reguler (non Brigade Mobil/siswa); kualifikasi pendidikan sesuai Lampiran A Pengumuman Kapolri; persyaratan khusus tambahan tidak dirinci pada lampiran",
+   "sumber_dokumen": "Lampiran A Pengumuman Kapolri Nomor PENG/../XI/KEP./2026 (November 2026) - Formasi CPNS PNS Polri TA 2026"
+  },
+  {
+   "id": "POLRI-010",
+   "instansi": "Kepolisian Negara Republik Indonesia (PNS Polri)",
+   "kode_instansi": "POLRI",
+   "jabatan": "Pranata Komputer Terampil - Rorena Polda Aceh",
+   "kuota": 1,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "D-III Komputer",
+    "D-III Teknik Informatika",
+    "D-III Manajemen Informatika",
+    "D-III Sistem Informasi",
+    "D-III Teknik Komputer",
+    "D-III Ilmu Komputer"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Formasi PNS Polri reguler (non Brigade Mobil/siswa); kualifikasi pendidikan sesuai Lampiran A Pengumuman Kapolri; persyaratan khusus tambahan tidak dirinci pada lampiran",
+   "sumber_dokumen": "Lampiran A Pengumuman Kapolri Nomor PENG/../XI/KEP./2026 (November 2026) - Formasi CPNS PNS Polri TA 2026"
+  },
+  {
+   "id": "BSSN-001",
+   "instansi": "Badan Siber dan Sandi Negara",
+   "kode_instansi": "BSSN",
+   "jabatan": "Pengadministrasi Perkantoran",
+   "kuota": 200,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "SMA",
+    "Madrasah Aliyah",
+    "SMK"
+   ],
+   "pendidikan_jurusan": [
+    "SMA IPA",
+    "Madrasah Aliyah IPA",
+    "SMK Komputer",
+    "SMK Teknik Elektronika Industri",
+    "SMK Teknik Elektronika Komunikasi",
+    "SMK Elektronika",
+    "SMK Elektro",
+    "SMK Informatika Jurusan Komputer Teknik Jaringan",
+    "SMK Rekayasa Perangkat Lunak",
+    "SMK Audio Video",
+    "SMK Teknik Audio Video",
+    "SMK Teknik Informatika",
+    "SMK Teknik Informasi dan Komunikasi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Nilai rapor matematika dan bahasa Inggris (teori/pengetahuan) masing-masing minimal 80.00 dari skala 100.00 semester I s.d. VI; tidak buta warna; bersedia penugasan piket 24/7; penempatan Jakarta/Depok/Bogor/Yogyakarta/Batam; formasi umum 196 + disabilitas 4 (SMA/MA jurusan IPA untuk non-Kurikulum Merdeka, semua jurusan untuk Kurikulum Merdeka)",
+   "sumber_dokumen": "Pengumuman PENG.102/BSSN/SU/KP.02.01/11/2026 Lampiran I"
+  },
+  {
+   "id": "KEMENKOP-001",
+   "instansi": "Kementerian Koperasi",
+   "kode_instansi": "KEMENKOP",
+   "jabatan": "Pengawas Koperasi Ahli Pertama",
+   "kuota": 586,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Akuntansi Bisnis Digital",
+    "D-IV Akuntansi Lembaga Keuangan Syariah",
+    "D-IV Analisis Keuangan",
+    "D-IV Perbankan dan Keuangan Digital",
+    "D-IV Akuntansi Sektor Publik",
+    "S-1 Administrasi Bisnis",
+    "S-1 Akuntansi",
+    "S-1 Administrasi Publik",
+    "S-1 Akuntansi Syariah",
+    "S-1 Ekonomi",
+    "S-1 Ekonomi dan Keuangan Syariah",
+    "S-1 Ekonomi Koperasi",
+    "S-1 Ekonomi Manajemen",
+    "S-1 Ekonomi Pembangunan",
+    "S-1 Ekonomi Syariah",
+    "S-1 Hukum",
+    "S-1 Ilmu Ekonomi",
+    "S-1 Ilmu Hukum",
+    "S-1 Manajemen",
+    "S-1 Manajemen Keuangan",
+    "S-1 Pendidikan Koperasi",
+    "S-1 Perbankan Syariah"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK minimal 2,75 dari skala 4,00; ijazah (bukan SKL) PT di dalam negeri/prodi terakreditasi BAN-PT; tersedia formasi disabilitas dan pelamar keturunan asli Papua",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_FORMASI_KEMENKOP.txt"
+  },
+  {
+   "id": "KEMENKOP-002",
+   "instansi": "Kementerian Koperasi",
+   "kode_instansi": "KEMENKOP",
+   "jabatan": "Analis Kebijakan Ahli Pertama",
+   "kuota": 48,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Administrasi",
+    "S-1 Akuntansi",
+    "S-1 Bisnis",
+    "S-1 Ekonomi",
+    "S-1 Manajemen",
+    "S-1 Ekonomi Pembangunan",
+    "D-IV Akuntansi Keuangan Publik",
+    "D-IV Manajemen dan Kebijakan Publik"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK minimal 2,75 dari skala 4,00; ijazah (bukan SKL) PT di dalam negeri/prodi terakreditasi BAN-PT; tersedia formasi disabilitas dan pelamar keturunan asli Papua",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_FORMASI_KEMENKOP.txt"
+  },
+  {
+   "id": "KEMENKOP-003",
+   "instansi": "Kementerian Koperasi",
+   "kode_instansi": "KEMENKOP",
+   "jabatan": "Pengolah Data dan Informasi (Pelaksana)",
+   "kuota": 50,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "D-III Manajemen Informatika",
+    "D-III Sistem Informasi",
+    "D-III Matematika",
+    "D-III Statistika",
+    "D-III Akuntansi",
+    "D-III Teknik Informatika",
+    "D-III Administrasi Bisnis",
+    "D-III Manajemen Perkantoran",
+    "D-III Teknologi Informasi",
+    "D-III Sistem Informasi Akuntansi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK minimal 2,75 dari skala 4,00; ijazah (bukan SKL) PT di dalam negeri/prodi terakreditasi BAN-PT; tersedia formasi disabilitas dan pelamar keturunan asli Papua",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_FORMASI_KEMENKOP.txt"
+  },
+  {
+   "id": "KEMENKOP-004",
+   "instansi": "Kementerian Koperasi",
+   "kode_instansi": "KEMENKOP",
+   "jabatan": "Arsiparis Terampil",
+   "kuota": 48,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "D-III Administrasi Negara",
+    "D-III Administrasi Publik",
+    "D-III Teknologi Informasi",
+    "D-III Teknologi Komputer",
+    "D-III Perpustakaan",
+    "D-III Bahasa Inggris"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK minimal 2,75 dari skala 4,00; ijazah (bukan SKL) PT di dalam negeri/prodi terakreditasi BAN-PT; tersedia formasi disabilitas dan pelamar keturunan asli Papua",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_FORMASI_KEMENKOP.txt"
+  },
+  {
+   "id": "KEMENKOP-005",
+   "instansi": "Kementerian Koperasi",
+   "kode_instansi": "KEMENKOP",
+   "jabatan": "Penelaah Teknis Kebijakan (Pelaksana)",
+   "kuota": 41,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Manajemen",
+    "S-1 Teknik Informatika",
+    "S-1 Ekonomi",
+    "S-1 Ekonomi Pembangunan",
+    "S-1 Pendidikan Ekonomi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK minimal 2,75 dari skala 4,00; ijazah (bukan SKL) PT di dalam negeri/prodi terakreditasi BAN-PT; tersedia formasi disabilitas dan pelamar keturunan asli Papua",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_FORMASI_KEMENKOP.txt"
+  },
+  {
+   "id": "KEMENKOP-006",
+   "instansi": "Kementerian Koperasi",
+   "kode_instansi": "KEMENKOP",
+   "jabatan": "Pranata Komputer Ahli Pertama",
+   "kuota": 30,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Ilmu Komputer",
+    "S-1 Ilmu Informatika",
+    "S-1 Sistem Informasi",
+    "S-1 Teknik Informatika",
+    "S-1 Rekayasa Perangkat Lunak"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK minimal 2,75 dari skala 4,00; ijazah (bukan SKL) PT di dalam negeri/prodi terakreditasi BAN-PT; tersedia formasi disabilitas dan pelamar keturunan asli Papua",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_FORMASI_KEMENKOP.txt"
+  },
+  {
+   "id": "KEMENKOP-007",
+   "instansi": "Kementerian Koperasi",
+   "kode_instansi": "KEMENKOP",
+   "jabatan": "Pengembang Kewirausahaan Ahli Pertama",
+   "kuota": 26,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Akuntansi Perpajakan",
+    "S-1 Akuntansi",
+    "S-1 Ekonomi",
+    "S-1 Manajemen",
+    "S-1 Pendidikan Informatika",
+    "S-1 Peternakan",
+    "S-1 Agribisnis",
+    "S-1 Ekonomi Koperasi",
+    "S-1 Ilmu Ekonomi",
+    "S-1 Pendidikan Ekonomi",
+    "S-1 Pendidikan Koperasi",
+    "S-1 Perikanan",
+    "S-1 Manajemen Agribisnis"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK minimal 2,75 dari skala 4,00; ijazah (bukan SKL) PT di dalam negeri/prodi terakreditasi BAN-PT; tersedia formasi disabilitas dan pelamar keturunan asli Papua",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_FORMASI_KEMENKOP.txt"
+  },
+  {
+   "id": "KEMENKOP-008",
+   "instansi": "Kementerian Koperasi",
+   "kode_instansi": "KEMENKOP",
+   "jabatan": "Arsiparis Ahli Pertama",
+   "kuota": 18,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Administrasi Negara",
+    "D-IV Kearsipan",
+    "S-1 Administrasi Publik",
+    "S-1 Ekonomi",
+    "S-1 Ilmu Administrasi Negara",
+    "S-1 Kearsipan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK minimal 2,75 dari skala 4,00; ijazah (bukan SKL) PT di dalam negeri/prodi terakreditasi BAN-PT; tersedia formasi disabilitas dan pelamar keturunan asli Papua",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_FORMASI_KEMENKOP.txt"
+  },
+  {
+   "id": "KEMENKOP-009",
+   "instansi": "Kementerian Koperasi",
+   "kode_instansi": "KEMENKOP",
+   "jabatan": "Statistisi Ahli Pertama",
+   "kuota": 15,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Statistika",
+    "D-IV Statistika",
+    "S-1 Matematika",
+    "S-1 Sains Data",
+    "S-1 Sains Data Spasial",
+    "S-1 Statistika Terapan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK minimal 2,75 dari skala 4,00; ijazah (bukan SKL) PT di dalam negeri/prodi terakreditasi BAN-PT; tersedia formasi disabilitas dan pelamar keturunan asli Papua",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_FORMASI_KEMENKOP.txt"
+  },
+  {
+   "id": "KEMENKOP-010",
+   "instansi": "Kementerian Koperasi",
+   "kode_instansi": "KEMENKOP",
+   "jabatan": "Analis Anggaran Ahli Pertama",
+   "kuota": 12,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Ekonomi",
+    "S-1 Akuntansi",
+    "S-1 Manajemen Keuangan",
+    "S-1 Administrasi",
+    "S-1 Ekonomi Syariah"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK minimal 2,75 dari skala 4,00; ijazah (bukan SKL) PT di dalam negeri/prodi terakreditasi BAN-PT; tersedia formasi disabilitas dan pelamar keturunan asli Papua",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_FORMASI_KEMENKOP.txt"
+  },
+  {
+   "id": "KEMENKOP-011",
+   "instansi": "Kementerian Koperasi",
+   "kode_instansi": "KEMENKOP",
+   "jabatan": "Analis Hukum Ahli Pertama",
+   "kuota": 11,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Hukum",
+    "S-1 Ilmu Hukum",
+    "S-1 Hukum Ekonomi Syariah",
+    "S-1 Hukum Publik"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "IPK minimal 2,75 dari skala 4,00; ijazah (bukan SKL) PT di dalam negeri/prodi terakreditasi BAN-PT; tersedia formasi disabilitas dan pelamar keturunan asli Papua",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_FORMASI_KEMENKOP.txt"
+  },
+  {
+   "id": "BPKP-001",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+   "kode_instansi": "BPKP",
+   "jabatan": "Auditor Ahli Pertama (Rumpun Akuntansi)",
+   "kuota": 1050,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Akuntansi",
+    "D-IV Akuntansi Bank Syariah",
+    "D-IV Akuntansi dan Perbankan",
+    "D-IV Akuntansi Keuangan",
+    "D-IV Akuntansi Keuangan Perusahaan",
+    "D-IV Akuntansi Keuangan Publik",
+    "D-IV Akuntansi Komputer",
+    "D-IV Akuntansi Lembaga Keuangan Syariah",
+    "D-IV Akuntansi Manajemen",
+    "D-IV Akuntansi Perpajakan",
+    "D-IV Akuntansi Sektor Publik",
+    "D-IV Analisis Keuangan",
+    "D-IV Ekonomi",
+    "D-IV Ekonomi Akuntansi",
+    "D-IV Ekonomi Keuangan",
+    "D-IV Ekonomi Pembangunan",
+    "D-IV Ekonomi Publik",
+    "D-IV Ekonomi Syariah",
+    "D-IV Ekonomi Terapan",
+    "D-IV Ilmu Akuntansi",
+    "D-IV Ilmu Ekonomi",
+    "D-IV Keuangan Daerah",
+    "D-IV Komputer Akuntansi",
+    "D-IV Komputerisasi Akuntansi",
+    "S-1 Akuntansi",
+    "S-1 Akuntansi Keuangan Publik",
+    "S-1 Akuntansi Komputer",
+    "S-1 Akuntansi Manajemen",
+    "S-1 Akuntansi Negara",
+    "S-1 Akuntansi Perpajakan",
+    "S-1 Akuntansi Sektor Publik",
+    "S-1 Akuntansi Syariah",
+    "S-1 Ekonomi Pembangunan",
+    "S-1 Ilmu Akuntansi",
+    "S-1 Komputerisasi Akuntansi",
+    "S-1 Sistem Informasi Akuntansi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
+  },
+  {
+   "id": "BPKP-002",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+   "kode_instansi": "BPKP",
+   "jabatan": "Auditor Ahli Pertama (Rumpun Manajemen)",
+   "kuota": 150,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Ekonomi Manajemen",
+    "D-IV Manajemen",
+    "D-IV Manajemen Akuntansi",
+    "D-IV Manajemen Aset",
+    "D-IV Manajemen Bisnis",
+    "D-IV Manajemen Keuangan",
+    "D-IV Manajemen Keuangan Negara",
+    "S-1 Bisnis dan Manajemen",
+    "S-1 Ilmu Manajemen",
+    "S-1 Manajemen",
+    "S-1 Manajemen Akuntansi",
+    "S-1 Manajemen Aset",
+    "S-1 Manajemen Bisnis",
+    "S-1 Manajemen Keuangan",
+    "S-1 Manajemen Keuangan Negara",
+    "S-1 Manajemen Pembangunan",
+    "S-1 Manajemen Pemerintahan",
+    "S-1 Manajemen Perusahaan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
+  },
+  {
+   "id": "BPKP-003",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+   "kode_instansi": "BPKP",
+   "jabatan": "Auditor Ahli Pertama (Rumpun Teknologi Informasi)",
+   "kuota": 225,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Ilmu Komputer",
+    "D-IV Informatika",
+    "D-IV Manajemen Informasi",
+    "D-IV Manajemen Informatika",
+    "D-IV Manajemen Sistem Informasi",
+    "D-IV Sistem Informatika",
+    "D-IV Teknik Informatika",
+    "D-IV Teknik Komputer dan Informatika",
+    "S-1 Ilmu Komputer",
+    "S-1 Informatika",
+    "S-1 Manajemen Informasi",
+    "S-1 Sistem Informatika",
+    "S-1 Teknik Informatika",
+    "S-1 Teknik Komputer dan Informatika"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
+  },
+  {
+   "id": "BPKP-004",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+   "kode_instansi": "BPKP",
+   "jabatan": "Auditor Ahli Pertama (Rumpun Teknik Sipil)",
+   "kuota": 75,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Konstruksi Bangunan",
+    "D-IV Konstruksi Sipil",
+    "D-IV Manajemen Konstruksi",
+    "D-IV Teknik Konstruksi",
+    "D-IV Teknik Sipil",
+    "D-IV Teknik Sipil Bangunan Gedung",
+    "D-IV Teknik Sipil dan Perencanaan",
+    "S-1 Konstruksi Sipil",
+    "S-1 Manajemen Rekayasa Konstruksi",
+    "S-1 Teknik Sipil",
+    "S-1 Teknik Sipil Bangunan Gedung",
+    "S-1 Teknik Sipil dan Perencanaan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
+  },
+  {
+   "id": "BPKP-005",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+   "kode_instansi": "BPKP",
+   "jabatan": "Arsiparis Ahli Pertama",
+   "kuota": 10,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Kearsipan",
+    "D-IV Kearsipan dan Informasi Digital",
+    "D-IV Kearsipan Digital",
+    "D-IV Manajemen Rekod dan Arsip",
+    "S-1 Ilmu Informasi dan Perpustakaan",
+    "S-1 Ilmu Perpustakaan",
+    "S-1 Kearsipan",
+    "S-1 Perpustakaan dan Sains Informasi",
+    "S-1 Studi Pemerintahan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
+  },
+  {
+   "id": "BPKP-006",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+   "kode_instansi": "BPKP",
+   "jabatan": "Pranata Hubungan Masyarakat Ahli Pertama",
+   "kuota": 67,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Desain Komunikasi Visual",
+    "D-IV Hubungan Masyarakat",
+    "D-IV Ilmu Komunikasi",
+    "D-IV Komunikasi",
+    "D-IV Komunikasi Digital",
+    "D-IV Komunikasi Massa",
+    "D-IV Teknik Informatika",
+    "S-1 Desain Komunikasi Visual",
+    "S-1 Hubungan Masyarakat",
+    "S-1 Ilmu Hubungan Masyarakat",
+    "S-1 Ilmu Komunikasi",
+    "S-1 Jurnalistik",
+    "S-1 Komunikasi",
+    "S-1 Komunikasi Publik",
+    "S-1 Sains Komunikasi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
+  },
+  {
+   "id": "BPKP-007",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+   "kode_instansi": "BPKP",
+   "jabatan": "Analis Anggaran Ahli Pertama",
+   "kuota": 5,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Administrasi Keuangan Negara",
+    "D-IV Akuntansi",
+    "D-IV Keuangan",
+    "D-IV Komputerisasi Akuntansi",
+    "D-IV Manajemen Keuangan",
+    "D-IV Manajemen Keuangan Negara",
+    "S-1 Administrasi Keuangan",
+    "S-1 Akuntansi",
+    "S-1 Manajemen Keuangan",
+    "S-1 Manajemen Keuangan Negara",
+    "S-1 Manajemen Perbendaharaan",
+    "S-1 Sistem Informasi Akuntansi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
+  },
+  {
+   "id": "BPKP-008",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+   "kode_instansi": "BPKP",
+   "jabatan": "Statistisi Ahli Pertama",
+   "kuota": 8,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Ilmu Statistik",
+    "D-IV Komputasi Statistik",
+    "D-IV Statistik",
+    "D-IV Statistika",
+    "D-IV Statistika Bisnis",
+    "D-IV Statistika Ekonomi",
+    "S-1 Ilmu Statistik",
+    "S-1 Komputasi Statistika",
+    "S-1 Statistik",
+    "S-1 Statistika",
+    "S-1 Statistika Bisnis",
+    "S-1 Statistika dan Sains Data",
+    "S-1 Statistika Ekonomi",
+    "S-1 Statistika Keuangan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
+  },
+  {
+   "id": "BPKP-009",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+   "kode_instansi": "BPKP",
+   "jabatan": "Analis Hukum Ahli Pertama",
+   "kuota": 5,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Hukum",
+    "D-IV Hukum Tata Negara",
+    "D-IV Ilmu Hukum",
+    "S-1 Hukum",
+    "S-1 Hukum Administrasi Negara",
+    "S-1 Hukum Tata Negara",
+    "S-1 Ilmu Hukum"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
+  },
+  {
+   "id": "BPKP-010",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+   "kode_instansi": "BPKP",
+   "jabatan": "Konselor Sumber Daya Manusia",
+   "kuota": 18,
+   "gaji_min": 8300000,
+   "gaji_max": 10000000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Bimbingan dan Konseling",
+    "D-IV Ilmu Psikologi",
+    "D-IV Konseling",
+    "D-IV Psikologi",
+    "S-1 Bimbingan dan Konseling",
+    "S-1 Ilmu Psikologi",
+    "S-1 Konseling",
+    "S-1 Psikologi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
+  },
+  {
+   "id": "BPKP-011",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+   "kode_instansi": "BPKP",
+   "jabatan": "Penelaah Teknis Kebijakan (Analis Keuangan)",
+   "kuota": 41,
+   "gaji_min": 8300000,
+   "gaji_max": 10000000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Administrasi Keuangan Negara",
+    "D-IV Akuntansi",
+    "D-IV Keuangan",
+    "D-IV Komputerisasi Akuntansi",
+    "D-IV Manajemen Keuangan",
+    "D-IV Manajemen Keuangan Negara",
+    "S-1 Administrasi Keuangan",
+    "S-1 Akuntansi",
+    "S-1 Manajemen Keuangan",
+    "S-1 Manajemen Keuangan Negara",
+    "S-1 Manajemen Perbendaharaan",
+    "S-1 Sistem Informasi Akuntansi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
+  },
+  {
+   "id": "BPKP-012",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+   "kode_instansi": "BPKP",
+   "jabatan": "Pengolah Data dan Informasi (Pengelola Keuangan)",
+   "kuota": 43,
+   "gaji_min": 7700000,
+   "gaji_max": 9200000,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "D-III Administrasi Keuangan",
+    "D-III Administrasi Keuangan Negara",
+    "D-III Administrasi Perpajakan",
+    "D-III Manajemen Administrasi Akuntansi",
+    "D-III Manajemen Administrasi Keuangan"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
+  },
+  {
+   "id": "BPKP-013",
+   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+   "kode_instansi": "BPKP",
+   "jabatan": "Penata Keprotokolan",
+   "kuota": 36,
+   "gaji_min": 9600000,
+   "gaji_max": 11500000,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Desain Komunikasi Visual",
+    "D-IV Hubungan Masyarakat",
+    "D-IV Ilmu Komunikasi",
+    "D-IV Komunikasi",
+    "D-IV Komunikasi Digital",
+    "D-IV Komunikasi Massa",
+    "D-IV Teknik Informatika",
+    "S-1 Desain Komunikasi Visual",
+    "S-1 Hubungan Masyarakat",
+    "S-1 Ilmu Hubungan Masyarakat",
+    "S-1 Ilmu Komunikasi",
+    "S-1 Jurnalistik",
+    "S-1 Komunikasi",
+    "S-1 Komunikasi Publik",
+    "S-1 Sains Komunikasi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
+   "sumber_dokumen": "/tmp/cp2pdf/2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
+  },
+  {
+   "id": "KEMENKES-001",
+   "instansi": "Kementerian Kesehatan",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Administrator Kesehatan",
+   "kuota": 0,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1",
+    "S-1 Profesi",
+    "D-IV"
+   ],
+   "pendidikan_jurusan": [
+    "S1 Bidang Kesehatan ( Administrasi Kesehatan, Kedokteran, Kedokteran Gigi, Psikologi Klinis, Keperawatan, Kebidanan, Farmasi, Kesehatan Lingkungan, Gizi, Kesehatan Masyarakat, Epidemiologi, Kesehatan Kerja, Administrasi Rumah Sakit, Fisioterapi, Rekam Medis, Teknologi Laboratorium Medik, dll., 85 kualifikasi tercantum lengkap di lampiran)"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Kategori keahlian; STR wajib untuk seluruh kualifikasi. Sumber: Surat Edaran No. HK.02.02/F/4023/2026 tentang kualifikasi pendidikan dan STR jabatan fungsional kesehatan CASN 2026; dokumen ini memuat kualifikasi pendidikan dan STR, TIDAK memuat rincian kuota formasi (kuota ditetapkan masing-masing instansi pengguna, bukan instansi pembina), sehingga kuota=0 dan gaji tidak dirinci.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKES.pdf"
+  },
+  {
+   "id": "KEMENKES-002",
+   "instansi": "Kementerian Kesehatan",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Apoteker",
+   "kuota": 0,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1 Profesi",
+    "S-2"
+   ],
+   "pendidikan_jurusan": [
+    "Profesi Apoteker",
+    "Spesialis Farmasi Nuklir/Apoteker Spesialis Farmasi Nuklir"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Kategori keahlian. Sumber: Surat Edaran No. HK.02.02/F/4023/2026 tentang kualifikasi pendidikan dan STR jabatan fungsional kesehatan CASN 2026; dokumen ini memuat kualifikasi pendidikan dan STR, TIDAK memuat rincian kuota formasi (kuota ditetapkan masing-masing instansi pengguna, bukan instansi pembina), sehingga kuota=0 dan gaji tidak dirinci.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKES.pdf"
+  },
+  {
+   "id": "KEMENKES-003",
+   "instansi": "Kementerian Kesehatan",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Asisten Apoteker",
+   "kuota": 0,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "Diploma III Farmasi"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Kategori keterampilan. Sumber: Surat Edaran No. HK.02.02/F/4023/2026 tentang kualifikasi pendidikan dan STR jabatan fungsional kesehatan CASN 2026; dokumen ini memuat kualifikasi pendidikan dan STR, TIDAK memuat rincian kuota formasi (kuota ditetapkan masing-masing instansi pengguna, bukan instansi pembina), sehingga kuota=0 dan gaji tidak dirinci.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKES.pdf"
+  },
+  {
+   "id": "KEMENKES-004",
+   "instansi": "Kementerian Kesehatan",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Bidan",
+   "kuota": 0,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1 Profesi",
+    "S-2"
+   ],
+   "pendidikan_jurusan": [
+    "Diploma IV Kebidanan/Sarjana Terapan Kebidanan (lulusan s.d. 2021)",
+    "Profesi Bidan",
+    "S2 Terapan Kebidanan",
+    "Diploma III Kebidanan (kategori keterampilan)"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Dua kategori: keahlian dan keterampilan; keduanya wajib STR. Sumber: Surat Edaran No. HK.02.02/F/4023/2026 tentang kualifikasi pendidikan dan STR jabatan fungsional kesehatan CASN 2026; dokumen ini memuat kualifikasi pendidikan dan STR, TIDAK memuat rincian kuota formasi (kuota ditetapkan masing-masing instansi pengguna, bukan instansi pembina), sehingga kuota=0 dan gaji tidak dirinci.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKES.pdf"
+  },
+  {
+   "id": "KEMENKES-005",
+   "instansi": "Kementerian Kesehatan",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Dokter",
+   "kuota": 0,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1 Profesi"
+   ],
+   "pendidikan_jurusan": [
+    "Profesi Dokter",
+    "Profesi Dokter Spesialis",
+    "Profesi Dokter Subspesialis"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Untuk spesialis/subspesialis wajib mencantumkan jenis spesialisasi; kualifikasi pendidikan harus relevan dengan tugas dan fungsi satuan kerja penempatan. Sumber: Surat Edaran No. HK.02.02/F/4023/2026 tentang kualifikasi pendidikan dan STR jabatan fungsional kesehatan CASN 2026; dokumen ini memuat kualifikasi pendidikan dan STR, TIDAK memuat rincian kuota formasi (kuota ditetapkan masing-masing instansi pengguna, bukan instansi pembina), sehingga kuota=0 dan gaji tidak dirinci.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKES.pdf"
+  },
+  {
+   "id": "KEMENKES-006",
+   "instansi": "Kementerian Kesehatan",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Perawat",
+   "kuota": 0,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1 Profesi"
+   ],
+   "pendidikan_jurusan": [
+    "Profesi Ners",
+    "Ners Spesialis Keperawatan Medikal Bedah",
+    "Ners Spesialis Keperawatan Anak",
+    "Ners Spesialis Keperawatan Jiwa",
+    "Ners Spesialis Keperawatan Maternitas",
+    "Ners Spesialis Keperawatan Onkologi",
+    "Ners Spesialis Keperawatan Komunitas"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Kategori keterampilan: Diploma III Keperawatan; keduanya wajib STR. Sumber: Surat Edaran No. HK.02.02/F/4023/2026 tentang kualifikasi pendidikan dan STR jabatan fungsional kesehatan CASN 2026; dokumen ini memuat kualifikasi pendidikan dan STR, TIDAK memuat rincian kuota formasi (kuota ditetapkan masing-masing instansi pengguna, bukan instansi pembina), sehingga kuota=0 dan gaji tidak dirinci.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKES.pdf"
+  },
+  {
+   "id": "KEMENKES-007",
+   "instansi": "Kementerian Kesehatan",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Pranata Laboratorium Kesehatan",
+   "kuota": 0,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1",
+    "S-2",
+    "S-3",
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "Diploma IV Analis Kesehatan",
+    "Diploma IV / Sarjana Terapan Analis Kesehatan",
+    "Diploma IV / Sarjana Terapan peminatan/konsentrasi Teknologi Laboratorium Medik",
+    "Diploma IV / Sarjana Terapan peminatan/konsentrasi Teknologi Laboratorium Medis",
+    "S1 Farmasi peminatan/konsentrasi Teknologi Laboratorium Kesehatan",
+    "S1 peminatan/konsentrasi Teknologi Laboratorium Kesehatan / Teknologi Laboratorium Medis",
+    "S1 Biologi",
+    "S1 Kimia",
+    "S1 Biokimia",
+    "S1 Biomedik",
+    "S1 Bioteknologi",
+    "S1 Mikrobiologi",
+    "S1 Teknologi Laboratorium Medik",
+    "S1 Ilmu Biomedis",
+    "S1 Sains Biomedis",
+    "S2 Sains Laboratorium Medik",
+    "S2 Sains Teknologi Laboratorium Medik",
+    "S2 Kimia",
+    "S2 Biokimia",
+    "S2 Biomedik",
+    "S2 Bioinformatika",
+    "S2 Bioteknologi",
+    "S2 Biomolekuler",
+    "S2 Ilmu Biomedik",
+    "S2 Ilmu Biomedis",
+    "S2 Sains Biomedis",
+    "Magister Ilmu Biomedik",
+    "Magister Bioteknologi",
+    "S3 Biomolekuler",
+    "Diploma III Analis Kesehatan",
+    "Diploma III Teknologi Laboratorium Medis",
+    "Diploma III Analis Farmasi dan Makanan",
+    "Diploma III Analis Farmasi",
+    "Diploma III Analisa Farmasi dan Makanan",
+    "Diploma III Analisis Farmasi dan Makanan"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Kategori keahlian (29 kualifikasi pendidikan) dan keterampilan (6 kualifikasi D-III). Catatan resmi lampiran Surat Edaran: formasi jabatan fungsional pranata laboratorium kesehatan pada fasilitas kesehatan yang mempunyai tugas dan fungsi pengambilan spesimen biologi/sampel wajib memiliki STR. Sumber: Surat Edaran No. HK.02.02/F/4023/2026; dokumen memuat kualifikasi pendidikan dan STR untuk 30 jabatan fungsional kesehatan, TIDAK memuat rincian kuota formasi (kuota ditetapkan instansi pengguna), sehingga kuota=0 dan gaji tidak dirinci.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKES.pdf"
+  },
+  {
+   "id": "KEMENKES-008",
+   "instansi": "Kementerian Kesehatan",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Terapis Wicara",
+   "kuota": 0,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "Diploma III Terapi Wicara"
+   ],
+   "wajib_str": true,
+   "syarat_khusus": "Kategori keterampilan, No. 30 dari 30 jabatan fungsional kesehatan dalam Surat Edaran. Sumber: Surat Edaran No. HK.02.02/F/4023/2026; dokumen memuat kualifikasi pendidikan dan STR, TIDAK memuat rincian kuota formasi (kuota ditetapkan instansi pengguna), sehingga kuota=0 dan gaji tidak dirinci.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKES.pdf"
+  },
+  {
+   "id": "KEMENKUM-001",
+   "instansi": "Kementerian Hukum Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Dosen Asisten Ahli",
+   "kuota": 3,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-2"
+   ],
+   "pendidikan_jurusan": [
+    "S-2 Ilmu Hukum",
+    "S-2 Hukum"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Unit penempatan: Unit Pusat. Rincian kuota: Formasi Umum 2, Lulusan Terbaik 1, Disabilitas 0, OAP 0. Persyaratan umum: IPK min 2,75 (S-2/S-1/D-IV/D-III) dari PT/prodi terakreditasi; batas usia 35 th (S-2/S-1/D-IV), 30 th (D-III), 28 th (SLTA); tersedia formasi khusus Putra/Putri Lulusan Terbaik (cum laude, PT/prodi akreditasi A/unggul), Penyandang Disabilitas (fisik), dan Orang Asli Papua. Total formasi 1.297. Gaji tidak dirinci dalam dokumen. Sumber: Pengumuman Nomor SEK.2-KP.02.01-326 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKUM.pdf"
+  },
+  {
+   "id": "KEMENKUM-002",
+   "instansi": "Kementerian Hukum Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Widyaiswara Ahli Pertama",
+   "kuota": 32,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-2"
+   ],
+   "pendidikan_jurusan": [
+    "S-2 Sistem Informasi",
+    "S-2 Kebijakan Publik",
+    "S-2 Hukum",
+    "S-2 Ilmu Politik",
+    "S-2 Psikologi",
+    "S-2 Ilmu Informatika",
+    "S-2 Sistem Informasi Manajemen",
+    "S-2 Ilmu Komputer",
+    "S-2 Teknologi Informasi",
+    "S-2 Ilmu Manajemen",
+    "S-2 Teknik Komputer"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Unit penempatan: Unit Pusat dan Balai Pelatihan Hukum. Rincian kuota: Formasi Umum 31, Lulusan Terbaik 1, Disabilitas 0, OAP 0. Persyaratan umum: IPK min 2,75 (S-2/S-1/D-IV/D-III) dari PT/prodi terakreditasi; batas usia 35 th (S-2/S-1/D-IV), 30 th (D-III), 28 th (SLTA); tersedia formasi khusus Putra/Putri Lulusan Terbaik (cum laude, PT/prodi akreditasi A/unggul), Penyandang Disabilitas (fisik), dan Orang Asli Papua. Total formasi 1.297. Gaji tidak dirinci dalam dokumen. Sumber: Pengumuman Nomor SEK.2-KP.02.01-326 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKUM.pdf"
+  },
+  {
+   "id": "KEMENKUM-003",
+   "instansi": "Kementerian Hukum Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Perancang Peraturan Perundang-undangan Ahli Pertama",
+   "kuota": 131,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Hukum",
+    "S-1 Ilmu Hukum"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Unit penempatan: Unit Pusat dan Kantor Wilayah. Rincian kuota: Formasi Umum 120, Lulusan Terbaik 3, Disabilitas 4, OAP 4. Persyaratan umum: IPK min 2,75 (S-2/S-1/D-IV/D-III) dari PT/prodi terakreditasi; batas usia 35 th (S-2/S-1/D-IV), 30 th (D-III), 28 th (SLTA); tersedia formasi khusus Putra/Putri Lulusan Terbaik (cum laude, PT/prodi akreditasi A/unggul), Penyandang Disabilitas (fisik), dan Orang Asli Papua. Total formasi 1.297. Gaji tidak dirinci dalam dokumen. Sumber: Pengumuman Nomor SEK.2-KP.02.01-326 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKUM.pdf"
+  },
+  {
+   "id": "KEMENKUM-004",
+   "instansi": "Kementerian Hukum Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Analis Kekayaan Intelektual Ahli Pertama",
+   "kuota": 134,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Hukum",
+    "S-1 Teknik Mesin",
+    "S-1 Ekonomi Pembangunan",
+    "S-1 Manajemen",
+    "S-1 Teknik Elektro",
+    "S-1 Kimia",
+    "S-1 Ekonomi",
+    "S-1 Desain Produk Industri",
+    "S-1 Desain Komunikasi Visual",
+    "S-1 Ilmu Komunikasi",
+    "S-1 Biologi",
+    "S-1 Musik",
+    "S-1 Sains Komunikasi",
+    "S-1 Seni Murni",
+    "S-1 Farmasi",
+    "S-1 Ilmu Komputer",
+    "S-1 Bahasa Inggris",
+    "S-1 Ilmu Informatika",
+    "S-1 Sastra Inggris",
+    "S-1 Statistika"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Unit penempatan: Unit Pusat dan Kantor Wilayah. Rincian kuota: Formasi Umum 123, Lulusan Terbaik 3, Disabilitas 4, OAP 4. Persyaratan umum: IPK min 2,75 (S-2/S-1/D-IV/D-III) dari PT/prodi terakreditasi; batas usia 35 th (S-2/S-1/D-IV), 30 th (D-III), 28 th (SLTA); tersedia formasi khusus Putra/Putri Lulusan Terbaik (cum laude, PT/prodi akreditasi A/unggul), Penyandang Disabilitas (fisik), dan Orang Asli Papua. Total formasi 1.297. Gaji tidak dirinci dalam dokumen. Sumber: Pengumuman Nomor SEK.2-KP.02.01-326 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKUM.pdf"
+  },
+  {
+   "id": "KEMENKUM-005",
+   "instansi": "Kementerian Hukum Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Pemeriksa Paten Ahli Pertama",
+   "kuota": 40,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Teknik Mesin",
+    "S-1 Teknik Industri",
+    "S-1 Teknik Sipil",
+    "S-1 Biologi",
+    "S-1 Farmasi",
+    "S-1 Biokimia",
+    "S-1 Teknik Lingkungan",
+    "S-1 Teknik Nuklir",
+    "S-1 Perikanan",
+    "S-1 Biomedik",
+    "dan 25 jurusan teknik/sains lain tercantum di lampiran"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Unit penempatan: Unit Pusat. Rincian kuota: Formasi Umum 38, Lulusan Terbaik 1, Disabilitas 1, OAP 0. Persyaratan umum: IPK min 2,75 (S-2/S-1/D-IV/D-III) dari PT/prodi terakreditasi; batas usia 35 th (S-2/S-1/D-IV), 30 th (D-III), 28 th (SLTA); tersedia formasi khusus Putra/Putri Lulusan Terbaik (cum laude, PT/prodi akreditasi A/unggul), Penyandang Disabilitas (fisik), dan Orang Asli Papua. Total formasi 1.297. Gaji tidak dirinci dalam dokumen. Sumber: Pengumuman Nomor SEK.2-KP.02.01-326 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKUM.pdf"
+  },
+  {
+   "id": "KEMENKUM-006",
+   "instansi": "Kementerian Hukum Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Analis Hukum Ahli Pertama",
+   "kuota": 104,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Hukum",
+    "S-1 Ilmu Hukum"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Unit penempatan: Unit Pusat dan Kantor Wilayah. Rincian kuota: Formasi Umum 95, Lulusan Terbaik 3, Disabilitas 3, OAP 3. Persyaratan umum: IPK min 2,75 (S-2/S-1/D-IV/D-III) dari PT/prodi terakreditasi; batas usia 35 th (S-2/S-1/D-IV), 30 th (D-III), 28 th (SLTA); tersedia formasi khusus Putra/Putri Lulusan Terbaik (cum laude, PT/prodi akreditasi A/unggul), Penyandang Disabilitas (fisik), dan Orang Asli Papua. Total formasi 1.297. Gaji tidak dirinci dalam dokumen. Sumber: Pengumuman Nomor SEK.2-KP.02.01-326 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKUM.pdf"
+  },
+  {
+   "id": "KEMENKUM-007",
+   "instansi": "Kementerian Hukum Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Pranata Komputer Ahli Pertama",
+   "kuota": 200,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Sistem Informasi",
+    "D-IV Ilmu Komputer",
+    "D-IV Teknologi Informasi",
+    "D-IV Teknik Informatika",
+    "S-1 Teknologi Informasi",
+    "S-1 Teknik Informatika",
+    "S-1 Ilmu Komputer",
+    "S-1 Informatika",
+    "S-1 Sistem Informasi",
+    "S-1 Teknik Komputer"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Unit penempatan: Unit Pusat dan Kantor Wilayah. Rincian kuota: Formasi Umum 186, Lulusan Terbaik 5, Disabilitas 6, OAP 3. Persyaratan umum: IPK min 2,75 (S-2/S-1/D-IV/D-III) dari PT/prodi terakreditasi; batas usia 35 th (S-2/S-1/D-IV), 30 th (D-III), 28 th (SLTA); tersedia formasi khusus Putra/Putri Lulusan Terbaik (cum laude, PT/prodi akreditasi A/unggul), Penyandang Disabilitas (fisik), dan Orang Asli Papua. Total formasi 1.297. Gaji tidak dirinci dalam dokumen. Sumber: Pengumuman Nomor SEK.2-KP.02.01-326 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKUM.pdf"
+  },
+  {
+   "id": "KEMENKUM-008",
+   "instansi": "Kementerian Hukum Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Pengolah Data dan Informasi",
+   "kuota": 200,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "D-III"
+   ],
+   "pendidikan_jurusan": [
+    "D-III Administrasi Tata Perkantoran",
+    "D-III Administrasi Keuangan",
+    "D-III Akuntansi",
+    "D-III Manajemen Sistem Informasi",
+    "D-III Manajemen Keuangan",
+    "dan 14 jurusan D-III administrasi/manajemen lain di lampiran"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Unit penempatan: Unit Pusat dan Kantor Wilayah. Rincian kuota: Formasi Umum 196, Lulusan Terbaik 0, Disabilitas 0, OAP 4. Persyaratan umum: IPK min 2,75 (S-2/S-1/D-IV/D-III) dari PT/prodi terakreditasi; batas usia 35 th (S-2/S-1/D-IV), 30 th (D-III), 28 th (SLTA); tersedia formasi khusus Putra/Putri Lulusan Terbaik (cum laude, PT/prodi akreditasi A/unggul), Penyandang Disabilitas (fisik), dan Orang Asli Papua. Total formasi 1.297. Gaji tidak dirinci dalam dokumen. Sumber: Pengumuman Nomor SEK.2-KP.02.01-326 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKUM.pdf"
+  },
+  {
+   "id": "KEMENKUM-009",
+   "instansi": "Kementerian Hukum Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Pengadministrasi Perkantoran",
+   "kuota": 180,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "SLTA/sederajat"
+   ],
+   "pendidikan_jurusan": [],
+   "wajib_str": false,
+   "syarat_khusus": "Unit penempatan: Unit Pusat dan Kantor Wilayah. Rincian kuota: Formasi Umum 176, Disabilitas 0, OAP 4; lulusan SMA/SMK/MA/MAK/Paket C. Persyaratan umum: IPK min 2,75 (S-2/S-1/D-IV/D-III) dari PT/prodi terakreditasi; batas usia 35 th (S-2/S-1/D-IV), 30 th (D-III), 28 th (SLTA); tersedia formasi khusus Putra/Putri Lulusan Terbaik (cum laude, PT/prodi akreditasi A/unggul), Penyandang Disabilitas (fisik), dan Orang Asli Papua. Total formasi 1.297. Gaji tidak dirinci dalam dokumen. Sumber: Pengumuman Nomor SEK.2-KP.02.01-326 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKUM.pdf"
+  },
+  {
+   "id": "KEMENKUM-010",
+   "instansi": "Kementerian Hukum Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Pemeriksa Merek Ahli Pertama",
+   "kuota": 20,
+   "gaji_min": 0,
+   "gaji_max": 0,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Hukum",
+    "S-1 Ilmu Hukum"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Unit penempatan: Unit Pusat. Rincian kuota: Formasi Umum 18, Lulusan Terbaik 1, Disabilitas 1, OAP 0. Persyaratan umum: IPK min 2,75 (S-2/S-1/D-IV/D-III) dari PT/prodi terakreditasi; batas usia 35 th (S-2/S-1/D-IV), 30 th (D-III), 28 th (SLTA); tersedia formasi khusus Putra/Putri Lulusan Terbaik (cum laude, PT/prodi akreditasi A/unggul), Penyandang Disabilitas (fisik), dan Orang Asli Papua. Total formasi 1.297. Gaji tidak dirinci dalam dokumen. Sumber: Pengumuman Nomor SEK.2-KP.02.01-326 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENKUM.pdf"
+  },
+  {
+   "id": "KEMENHAM-001",
+   "instansi": "Kementerian Hak Asasi Manusia Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Widyaiswara Ahli Pertama",
+   "kuota": 5,
+   "gaji_min": 7498750,
+   "gaji_max": 9363950,
+   "pendidikan_jenjang": [
+    "S-2"
+   ],
+   "pendidikan_jurusan": [
+    "S-2 Kebijakan Publik",
+    "S-2 Manajemen",
+    "S-2 Hubungan Internasional",
+    "S-2 Ekonomi",
+    "S-2 Hukum",
+    "S-2 Administrasi Publik",
+    "S-2 Administrasi Negara"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Alokasi: Umum 5, Disabilitas -, Cum Laude -, Papua -. Penempatan: Unit Pusat. Persyaratan: IPK min 2,75 dari PT/prodi terakreditasi BAN-PT/LAM (PT luar negeri wajib penyetaraan); usia 18-35 th; tersedia kebutuhan khusus disabilitas, cum laude (PT/prodi akreditasi A/unggul), dan putra/putri Papua. Rentang penghasilan per bulan Rp7,498,750 s.d. Rp9,363,950; selama CPNS gaji pokok dan tunjangan kinerja diberikan 80%. Total formasi 1.000. Sumber: Pengumuman Nomor SEK-1143.KP.02.01 Tahun 2026 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENHAM.pdf"
+  },
+  {
+   "id": "KEMENHAM-002",
+   "instansi": "Kementerian Hak Asasi Manusia Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Analis Hak Asasi Manusia Ahli Pertama",
+   "kuota": 639,
+   "gaji_min": 7380850,
+   "gaji_max": 9170350,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Ilmu Hukum",
+    "S-1 Ilmu Politik",
+    "S-1 Ilmu Pemerintahan",
+    "S-1 Kebijakan Publik",
+    "S-1 Psikologi",
+    "S-1 Hubungan Internasional",
+    "S-1 Manajemen",
+    "S-1 Sastra Inggris",
+    "S-1 Administrasi Negara",
+    "S-1 Administrasi Publik",
+    "S-1 Ilmu Ekonomi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Alokasi: Umum 571, Disabilitas 20, Cum Laude -, Papua 48. Penempatan: Unit Pusat dan Wilayah. Persyaratan: IPK min 2,75 dari PT/prodi terakreditasi BAN-PT/LAM (PT luar negeri wajib penyetaraan); usia 18-35 th; tersedia kebutuhan khusus disabilitas, cum laude (PT/prodi akreditasi A/unggul), dan putra/putri Papua. Rentang penghasilan per bulan Rp7,380,850 s.d. Rp9,170,350; selama CPNS gaji pokok dan tunjangan kinerja diberikan 80%. Total formasi 1.000. Sumber: Pengumuman Nomor SEK-1143.KP.02.01 Tahun 2026 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENHAM.pdf"
+  },
+  {
+   "id": "KEMENHAM-003",
+   "instansi": "Kementerian Hak Asasi Manusia Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Auditor Ahli Pertama",
+   "kuota": 30,
+   "gaji_min": 7380850,
+   "gaji_max": 9170350,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Akuntansi",
+    "S-1 Manajemen",
+    "S-1 Ilmu Hukum",
+    "S-1 Administrasi Negara",
+    "S-1 Administrasi Publik",
+    "S-1 Ilmu Ekonomi"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Alokasi: Umum 28, Disabilitas 2. Penempatan: Unit Pusat. Persyaratan: IPK min 2,75 dari PT/prodi terakreditasi BAN-PT/LAM (PT luar negeri wajib penyetaraan); usia 18-35 th; tersedia kebutuhan khusus disabilitas, cum laude (PT/prodi akreditasi A/unggul), dan putra/putri Papua. Rentang penghasilan per bulan Rp7,380,850 s.d. Rp9,170,350; selama CPNS gaji pokok dan tunjangan kinerja diberikan 80%. Total formasi 1.000. Sumber: Pengumuman Nomor SEK-1143.KP.02.01 Tahun 2026 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENHAM.pdf"
+  },
+  {
+   "id": "KEMENHAM-004",
+   "instansi": "Kementerian Hak Asasi Manusia Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Analis Kebijakan Ahli Pertama",
+   "kuota": 26,
+   "gaji_min": 7380850,
+   "gaji_max": 9170350,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Ilmu Hukum",
+    "S-1 Ilmu Politik",
+    "S-1 Ilmu Pemerintahan",
+    "S-1 Administrasi Negara",
+    "S-1 Administrasi Publik",
+    "S-1 Ilmu Ekonomi",
+    "S-1 Ilmu Manajemen"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Alokasi: Umum 14, Disabilitas 2, Cum Laude 10. Penempatan: Unit Pusat. Persyaratan: IPK min 2,75 dari PT/prodi terakreditasi BAN-PT/LAM (PT luar negeri wajib penyetaraan); usia 18-35 th; tersedia kebutuhan khusus disabilitas, cum laude (PT/prodi akreditasi A/unggul), dan putra/putri Papua. Rentang penghasilan per bulan Rp7,380,850 s.d. Rp9,170,350; selama CPNS gaji pokok dan tunjangan kinerja diberikan 80%. Total formasi 1.000. Sumber: Pengumuman Nomor SEK-1143.KP.02.01 Tahun 2026 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENHAM.pdf"
+  },
+  {
+   "id": "KEMENHAM-005",
+   "instansi": "Kementerian Hak Asasi Manusia Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+   "kuota": 6,
+   "gaji_min": 7380850,
+   "gaji_max": 9170350,
+   "pendidikan_jenjang": [
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "S-1 Akuntansi",
+    "S-1 Administrasi Publik",
+    "S-1 Manajemen",
+    "S-1 Ilmu Hukum"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Alokasi: Umum 6. Penempatan: Unit Pusat. Persyaratan: IPK min 2,75 dari PT/prodi terakreditasi BAN-PT/LAM (PT luar negeri wajib penyetaraan); usia 18-35 th; tersedia kebutuhan khusus disabilitas, cum laude (PT/prodi akreditasi A/unggul), dan putra/putri Papua. Rentang penghasilan per bulan Rp7,380,850 s.d. Rp9,170,350; selama CPNS gaji pokok dan tunjangan kinerja diberikan 80%. Total formasi 1.000. Sumber: Pengumuman Nomor SEK-1143.KP.02.01 Tahun 2026 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENHAM.pdf"
+  },
+  {
+   "id": "KEMENHAM-006",
+   "instansi": "Kementerian Hak Asasi Manusia Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Pranata Hubungan Masyarakat Ahli Pertama",
+   "kuota": 21,
+   "gaji_min": 7380850,
+   "gaji_max": 9170350,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Desain Komunikasi Visual",
+    "S-1 Desain Komunikasi Visual",
+    "S-1 Sastra Inggris",
+    "S-1 Jurnalistik",
+    "S-1 Ilmu Hukum"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Alokasi: Umum 20, Disabilitas 1. Penempatan: Unit Pusat. Persyaratan: IPK min 2,75 dari PT/prodi terakreditasi BAN-PT/LAM (PT luar negeri wajib penyetaraan); usia 18-35 th; tersedia kebutuhan khusus disabilitas, cum laude (PT/prodi akreditasi A/unggul), dan putra/putri Papua. Rentang penghasilan per bulan Rp7,380,850 s.d. Rp9,170,350; selama CPNS gaji pokok dan tunjangan kinerja diberikan 80%. Total formasi 1.000. Sumber: Pengumuman Nomor SEK-1143.KP.02.01 Tahun 2026 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENHAM.pdf"
+  },
+  {
+   "id": "KEMENHAM-007",
+   "instansi": "Kementerian Hak Asasi Manusia Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Pranata Komputer Ahli Pertama",
+   "kuota": 6,
+   "gaji_min": 7380850,
+   "gaji_max": 9170350,
+   "pendidikan_jenjang": [
+    "D-IV",
+    "S-1"
+   ],
+   "pendidikan_jurusan": [
+    "D-IV Manajemen Informatika",
+    "S-1 Teknologi Informasi",
+    "S-1 Ilmu Komputer",
+    "S-1 Sistem Informasi",
+    "S-1 Informatika",
+    "S-1 Teknik Informatika",
+    "S-1 Teknik Komputer",
+    "S-1 Sistem Komputer"
+   ],
+   "wajib_str": false,
+   "syarat_khusus": "Alokasi: Umum 6. Penempatan: Unit Pusat. Persyaratan: IPK min 2,75 dari PT/prodi terakreditasi BAN-PT/LAM (PT luar negeri wajib penyetaraan); usia 18-35 th; tersedia kebutuhan khusus disabilitas, cum laude (PT/prodi akreditasi A/unggul), dan putra/putri Papua. Rentang penghasilan per bulan Rp7,380,850 s.d. Rp9,170,350; selama CPNS gaji pokok dan tunjangan kinerja diberikan 80%. Total formasi 1.000. Sumber: Pengumuman Nomor SEK-1143.KP.02.01 Tahun 2026 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENHAM.pdf"
+  },
+  {
+   "id": "KEMENHAM-008",
+   "instansi": "Kementerian Hak Asasi Manusia Republik Indonesia",
+   "kode_instansi": "Tidak dirinci dalam dokumen",
+   "jabatan": "Pengadministrasi Perkantoran",
+   "kuota": 267,
+   "gaji_min": 5318250,
+   "gaji_max": 6777650,
+   "pendidikan_jenjang": [
+    "SLTA sederajat"
+   ],
+   "pendidikan_jurusan": [],
+   "wajib_str": false,
+   "syarat_khusus": "Alokasi: Umum 245, Papua 22. Penempatan: Unit Pusat dan Wilayah. Persyaratan: IPK min 2,75 dari PT/prodi terakreditasi BAN-PT/LAM (PT luar negeri wajib penyetaraan); usia 18-35 th; tersedia kebutuhan khusus disabilitas, cum laude (PT/prodi akreditasi A/unggul), dan putra/putri Papua. Rentang penghasilan per bulan Rp5,318,250 s.d. Rp6,777,650; selama CPNS gaji pokok dan tunjangan kinerja diberikan 80%. Total formasi 1.000. Sumber: Pengumuman Nomor SEK-1143.KP.02.01 Tahun 2026 tanggal 27 November 2026.",
+   "sumber_dokumen": "2026_FORMASI_KEMENHAM.pdf"
+  }
+ ]
+}
