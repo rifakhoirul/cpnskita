@@ -1,8 +1,10 @@
 /* CPNS Kita — Pure Engine SKD 2026 & Formasi (CP-002)
    UMD + CommonJS: root = typeof window !== "undefined" ? window : globalThis
-   Sumber: KepmenPANRB No. 674 Tahun 2026 (passing grade SKD),
-   Surat BKN 7758/B-KS.04.01/SD/K/2026 tgl 24 Nov 2026 (jadwal).
-   100% client-side, 0 KV write. */
+   Passing grade: KepmenPANRB No. 674 Tahun 2026 (angka 65/80/166 perlu verifikasi
+   ke teks resmi JDIH — tampilkan bersama link sumber di UI).
+   Jadwal: hanya tanggal yang terverifikasi. Tanggal belum pasti = null → UI
+   menampilkan "Menunggu pengumuman resmi" + link sumber (lihat data/jadwal.json).
+   100% client-side; teks berkas tidak pernah disimpan. */
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = factory();
@@ -12,19 +14,13 @@
 })(typeof window !== 'undefined' ? window : globalThis, function () {
   'use strict';
 
-  // Jadwal resmi CPNS 2026 — Surat BKN 7758/B-KS.04.01/SD/K/2026 (24 Nov 2026)
+  // Hanya tanggal TERVERIFIKASI yang diisi. Tanggal belum diumumkan = null
+  // + terverifikasi:false + catatan. Jangan menampilkan angka tebakan.
   var JADWAL_CPNS_2026 = [
-    { tahap: 'pengumuman', mulai: '2026-11-25', selesai: '2026-12-09' },
-    { tahap: 'pendaftaran', mulai: '2026-11-27', selesai: '2026-12-21' },
-    { tahap: 'administrasi', mulai: '2026-11-27', selesai: '2027-01-04' },
-    { tahap: 'pengumuman_adm', mulai: '2027-01-05', selesai: '2027-01-08' },
-    { tahap: 'sanggah_adm', mulai: '2027-01-09', selesai: '2027-01-11' },
-    { tahap: 'skd', mulai: '2027-02-02', selesai: '2027-02-21' },
-    { tahap: 'pengumuman_skd', mulai: '2027-03-01', selesai: '2027-03-07' },
-    { tahap: 'skb_cat', mulai: '2027-03-30', selesai: '2027-04-06' },
-    { tahap: 'skb_non_cat', mulai: '2027-04-03', selesai: '2027-04-12' },
-    { tahap: 'pengumuman_akhir', mulai: '2027-04-15', selesai: '2027-04-20' },
-    { tahap: 'drh_nip', mulai: '2027-05-03', selesai: '2027-05-17' }
+    { tahap: 'pengumuman', mulai: '2026-11-25', selesai: null, terverifikasi: false, catatan: 'Siaran pers BKN 25 Nov 2026; rentang lengkap menunggu pengumuman resmi.' },
+    { tahap: 'pendaftaran', mulai: '2026-11-27', selesai: null, terverifikasi: false, catatan: 'Dibuka 27 Nov 2026; sumber resmi menyebut sampai awal Desember 2026 (tanggal pasti belum diumumkan).' },
+    { tahap: 'administrasi', mulai: null, selesai: null, terverifikasi: false, catatan: 'Dijadwalkan minggu pertama Desember 2026.' },
+    { tahap: 'skd', mulai: null, selesai: null, terverifikasi: false, catatan: 'Dijadwalkan Januari–Maret 2027.' }
   ];
 
   var PASSING_GRADE_2026 = {
@@ -153,34 +149,47 @@
     return out;
   }
 
-  function getCountdownState(nowDate) {
+  // getCountdownState(nowDate, jadwalOverride)
+  // jadwalOverride (opsional): { pendaftaranMulai, pendaftaranClose, skdStart }
+  // — tanggal ISO atau null. null = tanggal belum diumumkan resmi → hari = null,
+  // UI menampilkan "Menunggu pengumuman resmi" + link sumber (data/jadwal.json).
+  function getCountdownState(nowDate, jadwalOverride) {
+    var o = jadwalOverride || {};
     var now = toWIB(nowDate || new Date());
-    var pendaftaranClose = wibDate('2026-12-21', true);
-    var skdStart = wibDate('2027-02-02', false);
+    var pendaftaranMulai = wibDate(o.pendaftaranMulai || '2026-11-27', false);
+    var pendaftaranClose = o.pendaftaranClose ? wibDate(o.pendaftaranClose, true) : null;
+    var skdStart = o.skdStart ? wibDate(o.skdStart, false) : null;
     var dayMs = 86400000;
 
     function daysTo(target) {
+      if (target === null) return null;
       if (isNaN(now.getTime())) return 0;
       var diff = target.getTime() - now.getTime();
       return Math.max(0, Math.ceil(diff / dayMs));
     }
 
     var activeStage = null, nextStage = null;
+    // Tahap berjadwal = yang punya mulai. Tahap tanpa selesai eksplisit berakhir
+    // saat tahap berjadwal berikutnya dimulai (mis. pengumuman berakhir saat
+    // pendaftaran dibuka).
+    var scheduled = JADWAL_CPNS_2026.filter(function (s) { return s.mulai !== null; });
     if (!isNaN(now.getTime())) {
-      for (var i = 0; i < JADWAL_CPNS_2026.length; i++) {
-        var s = JADWAL_CPNS_2026[i];
-        var mulai = wibDate(s.mulai, false), selesai = wibDate(s.selesai, true);
-        if (now >= mulai && now <= selesai) { activeStage = s; break; }
+      for (var i = 0; i < scheduled.length; i++) {
+        var s = scheduled[i];
+        var mulai = wibDate(s.mulai, false);
+        var selesai = s.selesai ? wibDate(s.selesai, true) : null;
+        var nextMulai = i + 1 < scheduled.length ? wibDate(scheduled[i + 1].mulai, false) : null;
+        var masihAktif = selesai !== null ? (now <= selesai) : (nextMulai === null || now < nextMulai);
+        if (now >= mulai && masihAktif) { activeStage = s; break; }
         if (now < mulai) { nextStage = s; break; }
       }
-      if (!activeStage && !nextStage) nextStage = null;
-      if (!activeStage && now > wibDate(JADWAL_CPNS_2026[JADWAL_CPNS_2026.length - 1].selesai, true)) nextStage = null;
     }
 
     return {
       nowWIB: isNaN(now.getTime()) ? null : now,
       daysToPendaftaranClose: daysTo(pendaftaranClose),
       daysToSKDStart: daysTo(skdStart),
+      pendaftaranCloseTerverifikasi: pendaftaranClose !== null,
       activeStage: activeStage,
       nextStage: nextStage
     };

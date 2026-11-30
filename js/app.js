@@ -11,15 +11,17 @@
   'use strict';
 
   var CHECKLIST_STORAGE_KEY = 'cp_checklist_v1';
-  // 8 item checklist Anti-TMS SSCASN 2026 (PRD §4.1)
+  // 8 item checklist Anti-TMS SSCASN 2026 — disesuaikan Fase 1: dokumen
+  // pendaftaran 2026 disederhanakan (BKN: cukup transkrip nilai, pasfoto tidak
+  // wajib). Catatan instansi ditampilkan di kartu checklist (index.html).
   var CHECKLIST_ITEMS = [
     'NIK & No. KK sinkron dengan data Dukcapil',
     'Swafoto Liveness di SSCASN berhasil terverifikasi',
     'MFA (Multi-Factor Authentication) akun SSCASN sudah diaktifkan',
-    'Nama pada KTP konsisten dengan ijazah',
+    'Nama & tanggal lahir pada KTP konsisten dengan transkrip nilai',
     'e-Meterai Rp\u00A010.000 terpasang di Surat Lamaran & Surat Pernyataan',
     'Format & ukuran berkas PDF/JPG sesuai batas SSCASN',
-    'Bukti akreditasi prodi/PT saat lulus disiapkan',
+    'Transkrip nilai siap diunggah (2026: pengganti ijazah terpisah)',
     'STR aktif untuk pelamar Tenaga Kesehatan (Nakes)'
   ];
 
@@ -35,13 +37,77 @@
       .replace(/"/g, '&quot;');
   }
 
+  // Fase 1: countdown WAJIB membaca data/jadwal.json (sumber tunggal tanggal).
+  // Tanggal belum diumumkan resmi (null) → tampilkan "Menunggu pengumuman resmi"
+  // + link sumber. Dilarang menampilkan angka tebakan.
+  function loadJadwalConfig() {
+    return fetch('./data/jadwal.json?v=1')
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+
+  function fmtTanggalID(iso) {
+    if (!iso) return '';
+    var bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
+    var p = String(iso).split('-');
+    return p.length === 3 ? (parseInt(p[2], 10) + ' ' + bulan[parseInt(p[1], 10) - 1] + ' ' + p[0]) : iso;
+  }
+
+  function renderJadwal(jadwal) {
+    var st = window.CPNSEngine.getCountdownState(new Date(), {
+      pendaftaranMulai: '2026-11-27',
+      pendaftaranClose: null,
+      skdStart: null
+    });
+    var byId = {};
+    (jadwal.jadwal || []).forEach(function (j) { byId[j.id] = j; });
+    var elPend = document.getElementById('countdown-pendaftaran-days');
+    var elSkd = document.getElementById('countdown-skd-days');
+    var elBadge = document.getElementById('active-stage-badge');
+    var elNote = document.getElementById('countdown-note');
+    var elSrc = document.getElementById('countdown-source-link');
+    var tutup = byId['tutup_pendaftaran'] || {};
+    var skd = byId['skd'] || {};
+
+    if (elPend) {
+      if (tutup.tanggal) {
+        elPend.textContent = String(st.daysToPendaftaranClose);
+      } else {
+        // Tanggal tutup belum diumumkan → jangan tampilkan angka tebakan
+        elPend.textContent = '—';
+      }
+    }
+    if (elSkd) elSkd.textContent = skd.tanggal ? String(st.daysToSKDStart) : '—';
+    if (elBadge) {
+      var stage = st.activeStage || st.nextStage;
+      var label = tutup.tanggal
+        ? (stage ? ((st.activeStage ? 'Tahap aktif: ' : 'Tahap berikutnya: ') + stage.tahap) : 'Seleksi 2026 telah selesai')
+        : 'Pendaftaran berlangsung — menunggu pengumuan tanggal tutup resmi';
+      elBadge.textContent = label;
+    }
+    if (elNote) {
+      var buka = byId['buka_pendaftaran'] || {};
+      var parts = [];
+      if (buka.tanggal) parts.push('Pendaftaran dibuka ' + fmtTanggalID(buka.tanggal));
+      parts.push(tutup.tanggal ? 'ditutup ' + fmtTanggalID(tutup.tanggal) : 'tanggal tutup: ' + (tutup.catatan || 'menunggu pengumuan resmi'));
+      parts.push(skd.catatan ? 'SKD: ' + skd.catatan : '');
+      parts.push('Terakhir diperbarui: ' + (jadwal.terakhir_diperbarui || '-'));
+      elNote.textContent = parts.filter(Boolean).join(' · ');
+    }
+    if (elSrc && jadwal.sumber_utama_url) {
+      elSrc.href = jadwal.sumber_utama_url;
+      elSrc.textContent = jadwal.sumber_utama_label || 'Sumber resmi';
+    }
+  }
+
   function renderCountdown(engine) {
+    // Kompatibilitas: tetap tersedia untuk caller lama/test; UI nyata memakai
+    // renderJadwal() hasil fetch data/jadwal.json di init().
     var st = engine.getCountdownState();
     var elPend = document.getElementById('countdown-pendaftaran-days');
     var elSkd = document.getElementById('countdown-skd-days');
     var elBadge = document.getElementById('active-stage-badge');
-    if (elPend) elPend.textContent = String(st.daysToPendaftaranClose);
-    if (elSkd) elSkd.textContent = String(st.daysToSKDStart);
+    if (elPend && st.daysToPendaftaranClose !== null) elPend.textContent = String(st.daysToPendaftaranClose);
+    if (elSkd && st.daysToSKDStart !== null) elSkd.textContent = String(st.daysToSKDStart);
     if (elBadge) {
       var stage = st.activeStage || st.nextStage;
       var label = stage
@@ -239,7 +305,10 @@
   function init(engine) {
     engine = engine || (typeof window !== 'undefined' ? window.CPNSEngine : null);
     if (!engine) return;
-    renderCountdown(engine);
+    // Fase 1: countdown dari data/jadwal.json; fallback ke engine bila fetch gagal
+    loadJadwalConfig()
+      .then(function (j) { renderJadwal(j); })
+      .catch(function () { renderCountdown(engine); });
     initChecklist();
     var dataPromise = loadFormasiData(engine);
 
@@ -269,6 +338,8 @@
     trackEvent: trackEvent,
     formatMoney: formatMoney,
     renderCountdown: renderCountdown,
+    renderJadwal: renderJadwal,
+    loadJadwalConfig: loadJadwalConfig,
     renderFormasiList: renderFormasiList,
     loadFormasiData: loadFormasiData,
     initChecklist: initChecklist,

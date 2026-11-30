@@ -18,7 +18,7 @@
 </header>
 
 <main>
-<h1>Mini TryOut SKD</h1>
+<h1>Simulasi Mini (30 soal)</h1>
 
 <div class="toggle-row" role="group" aria-label="Pilih mode">
   <label for="tab-mode-cat"><input type="radio" id="tab-mode-cat" name="mode" checked> Simulasi Mini CAT 30 Soal</label>
@@ -26,7 +26,8 @@
 </div>
 
 <div class="card" id="cat-intro-card">
-  <p>30 soal orisinal mengikuti pola CAT SKD: 9 TWK, 10 TIU, 11 TKP. Timer 27 menit, navigasi nomor soal, tandai ragu-ragu, skor proporsional + skala penuh mengikuti Passing Grade KepmenPANRB 674/2026. Dikerjakan langsung di browser.</p>
+  <p>30 soal orisinal mengikuti pola CAT SKD: 9 TWK, 10 TIU, 11 TKP. Timer 27 menit, navigasi nomor soal, tandai ragu-ragu. TWK, TIU, dan TKP semuanya ikut dihitung dan ditampilkan di hasil. Dikerjakan langsung di browser.</p>
+  <p class="notice"><strong>Disclaimer estimasi:</strong> skor skala penuh hanyalah <strong>estimasi</strong> yang diperoleh dari 30 soal — SKD asli berisi 110 soal. Hasil ini <strong>bukan prediksi kelulusan</strong>.</p>
   <div class="breakdown-row"><span class="label">1 set percobaan</span><span class="badge badge-success">GRATIS</span></div>
   <div class="breakdown-row"><span class="label">Akses penuh 5 kuota tryout + audit berkas</span><span class="money-value">Rp 29.000</span></div>
   <button class="btn" id="btn-start-cat">Mulai Mini CAT</button>
@@ -68,7 +69,7 @@
 
 <div class="card" id="calc-skd-panel" hidden>
   <h2>Kalkulator Passing Grade 2026</h2>
-  <p class="notice">Batas per KepmenPANRB 674/2026: UMUM TWK 65 · TIU 80 · TKP 166. CUMLAUDE/Diaspora kumulatif 311 dengan TIU 85. Disabilitas/Papua kumulatif 286 dengan TIU 60. Skala penuh: TWK 150, TIU 175, TKP 225.</p>
+  <p class="notice">Batas per KepmenPANRB 674/2026: UMUM TWK 65 · TIU 80 · TKP 166. CUMLAUDE/Diaspora kumulatif 311 dengan TIU 85. Disabilitas/Papua kumulatif 286 dengan TIU 60. Skala penuh: TWK 150, TIU 175, TKP 225. Dasar hukum: <a href="https://jdih.menpan.go.id" rel="noopener">KepmenPANRB No. 674 Tahun 2026 (JDIH KemenPANRB)</a> — angka tetap kami verifikasi ulang ke teks resmi saat tersedia.</p>
   <div class="toggle-row"><label for="input-score-twk">Skor TWK (0–150)</label><input type="number" id="input-score-twk" inputmode="numeric" min="0" max="150" value="0"></div>
   <div class="toggle-row"><label for="input-score-tiu">Skor TIU (0–175)</label><input type="number" id="input-score-tiu" inputmode="numeric" min="0" max="175" value="0"></div>
   <div class="toggle-row"><label for="input-score-tkp">Skor TKP (0–225)</label><input type="number" id="input-score-tkp" inputmode="numeric" min="0" max="225" value="0"></div>
@@ -83,7 +84,7 @@
   <button class="btn" id="btn-evaluate-pg">Cek Kelulusan</button>
   <p id="skd-pg-result" class="notice" aria-live="polite"></p>
   <h3>Cek Kelayakan Memakai Nilai SKD 2024</h3>
-  <p>Jika kamu pernah mengikuti SKD 2024, centang syarat berikut untuk cek kelayakan (skor di atas dipakai sebagai nilai SKD 2024). Peringatan resmi: peserta yang memakai nilai SKD 2024 tidak diperbolehkan mengikuti ujian SKD 2026.</p>
+  <p>Jika kamu pernah mengikuti SKD 2024, centang syarat berikut untuk cek kelayakan (skor di atas dipakai sebagai nilai SKD 2024). Peringatan resmi: peserta yang memakai nilai SKD 2024 tidak diperbolehkan mengikuti ujian SKD 2026. Ketentuan resmi: <a href="https://www.bkn.go.id" rel="noopener">pengumuman BKN tentang pemanfaatan nilai SKD 2024</a>.</p>
   <div id="skd-2024-check">
     <div class="toggle-row"><label><input type="checkbox" id="chk-same-nik"> NIK sama (single account) dengan 2024</label></div>
     <div class="toggle-row"><label><input type="checkbox" id="chk-same-edu"> Jenjang pendidikan formasi sama</label></div>
@@ -94,12 +95,13 @@
 </div>
 
 <div class="notice" id="privacy-local-notice">
-  <strong>Privasi lokal:</strong> seluruh jawaban dan skor tryout diproses di perangkatmu. Riwayat terakhir disimpan di localStorage (<code>cp_last_skd_v1</code>) perangkatmu sendiri — 0 KV write, tidak dikirim ke server.
+  <strong>Privasi:</strong> seluruh jawaban dan skor simulasi diproses di perangkatmu dan tidak dikirim ke server kami. Riwayat terakhir disimpan di browser-mu (penyimpanan lokal perangkat) dan bisa dihapus kapan saja dari browser.
 </div>
 
 </main>
 <footer id="app-footer">
   <p>CPNS Kita — alat bantu persiapan CPNS 2026. Independen, bukan bagian dari BKN/SSCASN/KemenPANRB.</p>
+  <p>Bantuan &amp; pertanyaan: <a href="mailto:kode@cvkita.id">kode@cvkita.id</a></p>
   <p><a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
 </footer>
 
