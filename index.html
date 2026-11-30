@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Formasi CPNS 2026 & Anti-TMS — CPNSCVKita</title>
-  <meta name="description" content="Cari formasi CPNS 2026 dan hindari TMS dengan analisis berkas yang teliti.">
-  <link rel="stylesheet" href="css/styles.css?v=1">
+  <title>Formasi CPNS 2026 & Anti-TMS — CPNS Kita</title>
+  <meta name="description" content="Cari formasi CPNS 2026 dan hindari TMS dengan checklist berkas yang teliti — CPNS Kita.">
+  <link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
 <header id="app-header">
-  <a class="brand" href="index.html">CPNS<span class="brand-sub">CVKita</span></a>
+  <a class="brand" href="index.html">CPNS<span class="brand-sub">&nbsp;Kita</span></a>
+  <span class="badge badge-warning">CPNS 2026</span>
   <nav class="tab-nav" aria-label="Navigasi utama">
     <a href="index.html" aria-current="page">Formasi</a>
     <a href="tryout.html" aria-current="">TryOut</a>
@@ -19,26 +20,102 @@
 
 <main>
 <h1>Formasi 2026 &amp; Anti-TMS</h1>
-<div class="card">
-  <p>Temukan formasi CPNS 2026 yang cocok dengan latar belakangmu, lalu pastikan berkasmu lolos batas usia, pendidikan, dan jurusan — sebelum panik di TMS.</p>
-  <a class="btn" href="audit-berkas.html">Audit Berkas Sekarang</a>
+
+<div class="card" id="countdown-banner">
+  <h2>Countdown Seleksi CPNS 2026</h2>
+  <div class="countdown-grid">
+    <div class="countdown-box">
+      <span class="countdown-num" id="countdown-pendaftaran-days">–</span>
+      <span class="countdown-label">hari lagi tutup pendaftaran (21 Des 2026)</span>
+    </div>
+    <div class="countdown-box">
+      <span class="countdown-num" id="countdown-skd-days">–</span>
+      <span class="countdown-label">hari lagi SKD dimulai (2 Feb 2027)</span>
+    </div>
+  </div>
+  <p><span class="badge badge-success" id="active-stage-badge">Memuat jadwal…</span></p>
 </div>
-<div class="card">
-  <h2>Fitur utama</h2>
-  <div class="breakdown-row"><span class="label">Pencari formasi 2026</span><span class="badge badge-success">GRATIS</span></div>
-  <div class="breakdown-row"><span class="label">Mini TryOut SKD (30 soal orisinal)</span><span class="badge badge-warning">PRO</span></div>
-  <div class="breakdown-row"><span class="label">AI Audit Berkas Anti-TMS</span><span class="badge badge-warning">PRO</span></div>
-  <div class="breakdown-row"><span class="label">Harga akses penuh</span><span class="money-value">Rp 29.000</span></div>
-</div>
+
+<section class="card" id="nav-formasi">
+  <h2>Pencari Formasi 2026</h2>
+  <div class="filter-grid">
+    <div class="filter-field">
+      <label for="input-search-formasi">Kata kunci (jabatan/jurusan)</label>
+      <input type="search" id="input-search-formasi" placeholder="mis. Akuntansi, Auditor">
+    </div>
+    <div class="filter-field">
+      <label for="select-jenjang">Jenjang pendidikan</label>
+      <select id="select-jenjang">
+        <option value="">Semua jenjang</option>
+        <option value="SMA">SMA</option>
+        <option value="D-III">D-III</option>
+        <option value="D-IV">D-IV</option>
+        <option value="S-1">S-1</option>
+        <option value="Profesi">Profesi</option>
+        <option value="S-2">S-2</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="select-instansi">Instansi</label>
+      <select id="select-instansi">
+        <option value="">Memuat instansi…</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="select-wajib-str">Syarat STR</label>
+      <select id="select-wajib-str">
+        <option value="">Semua</option>
+        <option value="TRUE">Wajib STR</option>
+        <option value="FALSE">Tanpa STR</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="select-sort-formasi">Urutkan</label>
+      <select id="select-sort-formasi">
+        <option value="kuota_desc">Kuota terbanyak</option>
+        <option value="gaji_desc">Gaji tertinggi</option>
+        <option value="instansi_asc">Instansi A-Z</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <button type="button" class="btn btn-ghost" id="btn-reset-filter">Reset Filter</button>
+    </div>
+  </div>
+  <p id="formasi-result-count">Memuat formasi…</p>
+  <div id="formasi-result-list"></div>
+</section>
+
+<section class="card checklist-card" id="nav-checklist">
+  <h2>Checklist Berkas Anti-TMS SSCASN 2026</h2>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="checklist-progress-bar" style="width:0%"></div>
+  </div>
+  <p id="checklist-progress-text">0/8 siap (0%)</p>
+  <div id="checklist-items-list"></div>
+  <div class="checklist-actions">
+    <button type="button" class="btn btn-ghost" id="btn-copy-checklist">Salin Ringkasan Progres</button>
+    <button type="button" class="btn btn-ghost" id="btn-reset-checklist">Reset Checklist</button>
+  </div>
+</section>
+
 <div class="notice" id="privacy-local-notice">
-  <strong>Privasi lokal:</strong> analisis formasi berjalan sepenuhnya di perangkatmu — data lulusan dan berkas tidak dikirim ke server tanpa izinmu.
+  <strong>Privasi lokal:</strong> 100% pemrosesan data berjalan di browser-mu — pencarian formasi dan checklist tidak dikirim ke server (0 data tersimpan di backend).
+</div>
+
+<div class="card">
+  <p>Selesai cek formasi dan berkas? Lanjutkan persiapanmu:</p>
+  <p><a href="tryout.html">Cek Peluang SKD di Mini TryOut -&gt;</a></p>
+  <p><a href="audit-berkas.html">Cek Risiko TMS Surat Lamaran dengan AI -&gt;</a></p>
+  <div class="breakdown-row"><span class="label">Harga akses penuh</span><span class="money-value">Rp&nbsp;29.000</span></div>
 </div>
 
 </main>
 <footer id="app-footer">
-  <p>CPNSCVKita — alat bantu persiapan CPNS 2026. Independen, bukan bagian dari BKN/SSCASN/KemenPANRB.</p>
+  <p>CPNS Kita — alat bantu persiapan CPNS 2026. Independen, bukan bagian dari BKN/SSCASN/KemenPANRB.</p>
   <p><a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
 </footer>
 
+<script src="js/cpns-engine.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
 </body>
 </html>

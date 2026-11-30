@@ -54,6 +54,7 @@ a { color: var(--color-primary); display: inline-flex; align-items: center; min-
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  padding: 0 4px;
 }
 .brand .brand-sub { color: var(--color-text-secondary); font-weight: 600; }
 
@@ -207,6 +208,111 @@ main { max-width: 720px; margin: 0 auto; padding: 16px; }
 .badge-warning { background: #FFFBEB; color: var(--color-warning); }
 .badge-danger { background: var(--color-primary-soft); color: var(--color-danger); }
 
+/* ---------- CP-003: countdown, filter, formasi card, checklist ---------- */
+#app-header .badge { vertical-align: middle; }
+
+.countdown-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.countdown-box {
+  flex: 1 1 0;
+  min-width: 140px;
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.countdown-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--color-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.countdown-label { font-size: 0.8rem; color: var(--color-text-secondary); }
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.filter-field { display: flex; flex-direction: column; gap: 4px; }
+.filter-field label { font-size: 0.78rem; font-weight: 600; color: var(--color-text-secondary); }
+.filter-field input,
+.filter-field select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+  width: 100%;
+}
+.filter-field input:focus-visible,
+.filter-field select:focus-visible { outline: 2px solid #B91C1C; outline-offset: 2px; }
+@media (max-width: 480px) { .filter-grid { grid-template-columns: 1fr; } }
+
+#formasi-result-count { font-size: 0.85rem; font-weight: 600; }
+.formasi-card { margin: 12px 0; }
+.formasi-card .breakdown-row { flex-wrap: wrap; row-gap: 2px; }
+.formasi-card .breakdown-row .label { min-width: 0; }
+.formasi-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.formasi-head h3 { margin: 0; font-size: 1rem; min-width: 0; overflow-wrap: break-word; }
+.formasi-head .badge { white-space: nowrap; flex-shrink: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.formasi-instansi { font-size: 0.85rem; margin: 4px 0 8px; font-weight: 600; }
+.formasi-pendidikan { font-size: 0.82rem; margin: 8px 0; overflow-wrap: anywhere; }
+.tag-str {
+  display: inline-block;
+  background: #FFFBEB;
+  color: var(--color-warning);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-right: 6px;
+}
+.formasi-syarat { font-size: 0.82rem; margin: 6px 0; overflow-wrap: anywhere; }
+.formasi-sumber { font-size: 0.72rem; color: var(--color-text-secondary); margin: 8px 0 0; overflow-wrap: anywhere; word-break: break-word; }
+.money-na { font-size: 0.8rem; color: var(--color-text-secondary); }
+.badge-muted { background: var(--color-bg); color: var(--color-text-secondary); }
+.empty-state { color: var(--color-text-secondary); }
+
+.progress-track {
+  height: 10px;
+  background: var(--color-bg);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--color-success);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+.checklist-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+#checklist-items-list .toggle-row { margin: 6px 0; }
+
+footer#app-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  margin: 0 -8px;
+}
 code, .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
