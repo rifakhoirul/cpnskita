@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Audit Berkas Anti-TMS — CPNS Kita</title>
-  <meta name="description" content="Audit berkas lamaran CPNS dengan AI lokal: cek kelengkapan dan potongan TMS sebelum daftar.">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <meta name="description" content="Audit berkas lamaran CPNS dengan AI: PDF dibaca lokal di browser (PDF.js, maks 5 MB), PII disamarkan, persetujuan UU PDP eksplisit sebelum analisis.">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
 <header id="app-header">
@@ -19,18 +19,69 @@
 
 <main>
 <h1>AI Audit Berkas Anti-TMS</h1>
-<div class="card">
-  <p>Unggah atau tempel isian berkas lamaranmu, AI memeriksa kelengkapan dan potongan TMS: batas usia, ijazah, akreditasi, hingga ketentuan khusus formasi.</p>
-  <label class="toggle-row"><input type="checkbox" id="consent-ai"><span>Saya setuju berkas diproses AI untuk audit</span></label>
-  <button class="btn" type="button">Mulai Audit</button>
+<div class="card" id="audit-input-card">
+  <p>Unggah PDF atau tempel isian berkas lamaranmu. PDF dibaca 100% di browser (PDF.js lokal, maks 5 MB, tidak diunggah), data pribadi bisa disamarkan dulu sebelum analisis AI.</p>
+
+  <div id="pdf-dropzone" tabindex="0" role="button" aria-label="Klik atau jatuhkan file PDF di sini">
+    <p>Drop / klik untuk pilih file PDF (maks 5 MB)</p>
+    <input type="file" id="input-pdf-file" accept="application/pdf,.pdf">
+  </div>
+
+  <label for="textarea-doc-text">Isi berkas / surat lamaran</label>
+  <textarea id="textarea-doc-text" rows="8" placeholder="Contoh: Surat pernyataan bermaterai — Saya yang bertanda tangan di bawah ini, NIK 3204010101900001, email nama@email.com, HP 0812-3456-7890, menyatakan data lamaran CPNS 2026 saya benar..."></textarea>
+
+  <label for="input-target-instansi">Instansi/jabatan target (opsional)</label>
+  <input type="text" id="input-target-instansi" placeholder="BPKP - Auditor Ahli Pertama">
+
+  <div class="opt-scores">
+    <label for="input-opt-twk">SKD TWK (opsional)</label>
+    <input type="text" id="input-opt-twk" inputmode="numeric" placeholder="0-150">
+    <label for="input-opt-tiu">SKD TIU (opsional)</label>
+    <input type="text" id="input-opt-tiu" inputmode="numeric" placeholder="0-175">
+    <label for="input-opt-tkp">SKD TKP (opsional)</label>
+    <input type="text" id="input-opt-tkp" inputmode="numeric" placeholder="0-225">
+  </div>
+
+  <button class="btn btn-ghost" type="button" id="btn-mask-pii">Samarkan Data Pribadi (PII)</button>
+
+  <label class="toggle-row" for="checkbox-pdp-consent">
+    <input type="checkbox" id="checkbox-pdp-consent">
+    <span>Saya setuju teks berkas dikirim terenkripsi sesaat ke AI untuk dianalisis dan TIDAK disimpan di server/database CPNS Kita (sesuai prinsip UU PDP No. 27/2022).</span>
+  </label>
+
+  <button class="btn" type="button" id="btn-run-teaser" disabled>Cek 3 Risiko TMS Gratis</button>
+  <button class="btn" type="button" id="btn-run-pro" disabled>Audit Penuh, Draft Surat &amp; Strategi SKD (Pro)</button>
 </div>
-<div class="card">
-  <h2>Biaya audit</h2>
-  <div class="breakdown-row"><span class="label">Preview audit</span><span class="badge badge-success">GRATIS</span></div>
-  <div class="breakdown-row"><span class="label">Audit penuh (5 kuota)</span><span class="money-value">Rp 29.000</span></div>
+
+<div class="card" id="teaser-result-card" hidden>
+  <h2>Hasil Cek Risiko TMS (Gratis)</h2>
+  <div class="breakdown-row"><span class="label">Skor kesiapan berkas</span><span id="teaser-score" class="badge badge-success">-</span></div>
+  <div id="teaser-risks"></div>
 </div>
+
+<div class="card" id="pro-result-card" hidden>
+  <h2>Hasil Audit Penuh (Pro)</h2>
+  <div id="pro-result-body"></div>
+</div>
+
+<div class="card" id="paywall-card">
+  <h2>CPNS Kita Pro</h2>
+  <div class="breakdown-row"><span class="label">Audit penuh + draft surat + strategi SKD</span><span class="money-value">Rp&nbsp;29.000</span></div>
+  <ul class="pro-benefits">
+    <li>Audit penuh kelengkapan &amp; risiko TMS berkas lamaran</li>
+    <li>Draft surat pernyataan/lamaran siap pakai</li>
+    <li>Strategi SKD berbasis skor opsional TWK/TIU/TKP</li>
+    <li>1x bayar, 5 kuota audit — tanpa langganan</li>
+  </ul>
+  <label for="input-license-code">Punya kode lisensi?</label>
+  <input type="text" id="input-license-code" placeholder="CP-XXXX-XXXX" autocomplete="off">
+  <button class="btn" type="button" id="btn-activate-license">Aktifkan Kode</button>
+  <button class="btn" type="button" id="btn-buy-pro">Beli Pro Rp 29.000</button>
+  <p id="license-quota-badge" class="badge badge-success">Kuota: belum aktif</p>
+</div>
+
 <div class="notice" id="privacy-ai-notice">
-  <strong>Privasi AI:</strong> berkas hanya diproses AI setelah kamu mencentang persetujuan. Preview berjalan lokal di perangkatmu tanpa mengirim data ke server.
+  <strong>Privasi AI:</strong> file PDF tidak pernah diunggah — dibaca lokal via PDF.js di browsermu. Teks berkas hanya dikirim terenkripsi sesaat ke AI setelah persetujuan, dan tidak disimpan di server/database. <strong>Disclaimer:</strong> CPNS Kita independen, bukan bagian dari BKN/SSCASN/KemenPANRB; hasil analisis AI bersifat edukatif, bukan keputusan resmi.
 </div>
 
 </main>
@@ -39,5 +90,7 @@
   <p><a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
 </footer>
 
+<script src="js/cpns-engine.js?v=1"></script>
+<script src="js/analyzer.js?v=1"></script>
 </body>
 </html>

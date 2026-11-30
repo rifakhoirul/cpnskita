@@ -15,7 +15,7 @@ test.describe('CP-003: formasi, countdown & checklist', () => {
       expect(body).not.toContain('CPNSCVKita');
       expect(body).toContain('CPNS Kita');
       const html = await p.content();
-      expect(html).toContain('css/styles.css?v=3');
+      expect(html).toContain('css/styles.css?v=4');
     });
   }
 

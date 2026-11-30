@@ -336,3 +336,12 @@ code, .mono {
 #cat-options-list { display: flex; flex-direction: column; gap: 8px; }
 .exam-controls { flex-wrap: wrap; }
 input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; }
+
+/* CP-005 audit-berkas: tap target >=44px untuk input & tombol kartu audit/paywall */
+#audit-input-card input[type="text"],
+#audit-input-card textarea,
+#paywall-card input[type="text"]{min-height:44px;padding:10px 12px;font-size:16px}
+#input-pdf-file{min-height:44px;padding:10px 12px;font-size:14px}
+#audit-input-card button,#paywall-card button{min-height:44px}
+.opt-scores label{display:block;margin-top:10px}
+#audit-input-card .toggle-row{min-height:44px}
