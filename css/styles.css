@@ -1,21 +1,31 @@
-/* CPNSCVKita Design System (CP-001) — palet merah #B91C1C
-   UTF-8 murni, tanpa Tailwind/Bootstrap CDN. Font: Plus Jakarta Sans + JetBrains Mono. */
+/* CPNS Kita Design System v2 (Fase 2) — teal-tinta #0E7490; merah HANYA risiko TMS.
+   UTF-8 murni, tanpa Tailwind/Bootstrap CDN. Font: Plus Jakarta Sans (Google Fonts). */
 
 :root {
-  --color-primary: #B91C1C;
-  --color-primary-hover: #991B1B;
-  --color-primary-soft: #FEF2F2;
-  --color-bg: #F8FAFC;
+  /* Token warna (6 hex bernama) — lihat PLAN-FASE2.md */
+  --paper: #F7FAFC;            /* latar putih kebiruan sangat muda */
+  --ink: #1F3A54;              /* teks biru-tinta gelap */
+  --accent: #0E7490;           /* teal-tinta: tombol/tautan/fokus */
+  --status-amber: #B45309;     /* HANYA tenggat/mendesak */
+  --status-green: #15803D;     /* HANYA siap/lolos */
+  --status-red: #B91C1C;       /* HANYA risiko TMS */
+
+  /* Alias lama (dipertahankan agar seluruh CSS existing tetap hidup) */
+  --color-primary: var(--accent);
+  --color-primary-hover: #0C637B;
+  --color-primary-soft: #E8F4F7;
+  --color-bg: var(--paper);
   --color-surface: #FFFFFF;
-  --color-border: #E2E8F0;
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #475569;
-  --color-success: #059669;
-  --color-warning: #D97706;
-  --color-danger: #DC2626;
+  --color-border: #DBE4EC;
+  --color-text-primary: var(--ink);
+  --color-text-secondary: #4A6076;
+  --color-success: var(--status-green);
+  --color-warning: var(--status-amber);
+  --color-danger: var(--status-red);
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --radius: 10px;
+  --radius-lg: 14px;
 }
 
 * { box-sizing: border-box; }
@@ -30,10 +40,21 @@ html, body {
   line-height: 1.55;
 }
 
+/* Skala tipografi 14/16/20/28/40 */
 h1, h2, h3 { line-height: 1.25; color: var(--color-text-primary); }
-h1 { font-size: 1.55rem; margin: 0.6em 0; }
-h2 { font-size: 1.2rem; margin: 1.2em 0 0.5em; }
+h1 { font-size: 2rem; margin: 0.5em 0; letter-spacing: -0.01em; }
+h2 { font-size: 1.25rem; margin: 1.2em 0 0.5em; }
+h3 { font-size: 1rem; }
+main { max-width: 46rem; }   /* ±70 karakter per baris */
+main > p, .card p, .notice { max-width: 70ch; }
 p { color: var(--color-text-secondary); }
+
+/* Fokus keyboard terlihat di semua halaman */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
 
 a { color: var(--color-primary); display: inline-flex; align-items: center; min-height: 44px; }
 
@@ -257,7 +278,7 @@ main { max-width: 720px; margin: 0 auto; padding: 16px; }
   width: 100%;
 }
 .filter-field input:focus-visible,
-.filter-field select:focus-visible { outline: 2px solid #B91C1C; outline-offset: 2px; }
+.filter-field select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 480px) { .filter-grid { grid-template-columns: 1fr; } }
 
 #formasi-result-count { font-size: 0.85rem; font-weight: 600; }
@@ -357,4 +378,62 @@ input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; }
   #privacy-ai-notice, #app-footer, button, input, select, textarea, .btn { display: none !important; }
   #pro-result-card { display: block !important; border: none; box-shadow: none; }
   body { background: #fff; color: #000; }
+}
+
+/* ============ Fase 2: redesain tenang/tepercaya ============ */
+
+/* Hero tenggat: satu angka dominan. Amber HANYA saat mendesak. */
+#countdown-banner { border-radius: var(--radius-lg); }
+.countdown-num { font-size: 2.5rem; color: var(--ink); }
+#countdown-banner[data-urgent="true"] .countdown-num { color: var(--status-amber); }
+#countdown-banner[data-urgent="false"] .countdown-num { color: var(--status-green); }
+.countdown-label { font-size: 0.875rem; }
+
+/* Kartu lebih tenang: radius besar, tanpa bayangan dekoratif */
+.card { border-radius: var(--radius-lg); box-shadow: none; }
+.btn { border-radius: var(--radius); font-weight: 600; }
+
+/* Baris hasil formasi padat & mudah dipindai */
+.formasi-card { border-radius: var(--radius); }
+.formasi-card h3 { font-size: 0.9375rem; }
+
+/* Bottom tab bar mobile (3 item) + top bar desktop */
+.bottom-tab-bar {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px));
+}
+.bottom-tab-bar a {
+  flex: 1 1 0;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 44px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius);
+  padding: 4px 0;
+}
+.bottom-tab-bar a[aria-current="page"] { color: var(--accent); font-weight: 800; }
+@media (max-width: 719px) {
+  .bottom-tab-bar { display: flex; }
+  body { padding-bottom: 64px; }
+  nav.tab-nav { display: none; }
+}
+
+/* Gerak minim: hanya transisi fungsional; hormati reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
