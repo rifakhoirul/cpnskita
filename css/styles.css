@@ -345,3 +345,16 @@ input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; }
 #audit-input-card button,#paywall-card button{min-height:44px}
 .opt-scores label{display:block;margin-top:10px}
 #audit-input-card .toggle-row{min-height:44px}
+
+/* CP-007: tap target 44px utk seluruh input di paywall-card (termasuk email) */
+#paywall-card input[type="email"]{min-height:44px;padding:10px 12px;font-size:16px}
+#checkout-status{min-height:44px;display:flex;align-items:center}
+#pro-result-card button{min-height:44px}
+
+/* CP-007: mode cetak laporan Pro — hanya kartu hasil + disclaimer yang tampil */
+@media print {
+  #app-header, nav, #audit-input-card, #paywall-card, #teaser-result-card,
+  #privacy-ai-notice, #app-footer, button, input, select, textarea, .btn { display: none !important; }
+  #pro-result-card { display: block !important; border: none; box-shadow: none; }
+  body { background: #fff; color: #000; }
+}

@@ -21,6 +21,40 @@
   var PDFJS_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   var MAX_PDF_BYTES = 5 * 1024 * 1024; // 5 MB
   var LICENSE_RE = /^CP-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+  var EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+  /* ---- CP-007 trackEvent: whitelist ketat, 0 KV write, 0 network, TANPA PII ---- */
+  var TRACK_EVENT_NAMES = ['formasi_searched', 'checklist_completed', 'tryout_finished',
+    'teaser_started', 'checkout_clicked', 'license_activated'];
+  var TRACK_PROP_WHITELIST = ['source', 'valid', 'total_questions', 'duration_seconds', 'item_count'];
+  var PII_EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+  var PII_NIK_RE = /\b\d{16}\b/;
+  var PII_LICENSE_RE = /CP-[A-Z0-9]{4}-[A-Z0-9]{4}/;
+
+  function trackEvent(name, props) {
+    if (TRACK_EVENT_NAMES.indexOf(name) === -1) return null;
+    var clean = {};
+    props = props || {};
+    Object.keys(props).forEach(function (k) {
+      if (TRACK_PROP_WHITELIST.indexOf(k) === -1) return;
+      var v = props[k];
+      if (v == null) return;
+      if (typeof v === 'number' || typeof v === 'boolean') { clean[k] = v; return; }
+      if (typeof v === 'string') {
+        if (v.length > 64) return; // buang teks panjang (potensi isi berkas)
+        if (PII_EMAIL_RE.test(v) || PII_NIK_RE.test(v) || PII_LICENSE_RE.test(v)) return;
+        clean[k] = v;
+      }
+    });
+    var evt = { name: name, props: clean, ts: Date.now() };
+    if (typeof window !== 'undefined') {
+      if (!window.__cpEvents) window.__cpEvents = [];
+      window.__cpEvents.push(evt);
+      if (typeof window.gtag === 'function') window.gtag('event', name, clean);
+      if (typeof window.plausible === 'function') window.plausible(name, { props: clean });
+    }
+    return evt;
+  }
 
   /* ---- maskBasicPII: deterministik, di browser ---- */
   function maskBasicPII(text) {
@@ -119,26 +153,16 @@
     $('btn-run-teaser').addEventListener('click', runFreeTeaser);
     $('btn-run-pro').addEventListener('click', runProAnalysis);
     $('btn-activate-license').addEventListener('click', function () {
-      var code = ($('input-license-code').value || '').trim().toUpperCase();
-      if (!LICENSE_RE.test(code)) {
-        $('license-quota-badge').textContent = 'Format kode tidak valid (CP-XXXX-XXXX)';
-        $('license-quota-badge').className = 'badge badge-danger';
-        return;
-      }
-      try { localStorage.setItem(LICENSE_STORAGE_KEY, code); } catch (e) { /* noop */ }
-      $('license-quota-badge').textContent = 'Kuota: 5 audit tersisa';
-      $('license-quota-badge').className = 'badge badge-success';
+      activateLicenseCode($('input-license-code').value);
     });
-    $('btn-buy-pro').addEventListener('click', function () {
-      alert('Pembayaran Pro (Rp 29.000) akan dibuka via Midtrans — fitur ini menyusul di integrasi paywall.');
-    });
+    $('btn-buy-pro').addEventListener('click', function () { startMidtransCheckout(); });
 
-    /* state awal lisensi */
+    /* CP-007: auto-sync kuota saat halaman dimuat & kode lisensi sudah tersimpan */
     try {
       var saved = localStorage.getItem(LICENSE_STORAGE_KEY);
       if (saved && LICENSE_RE.test(saved)) {
         $('input-license-code').value = saved;
-        $('license-quota-badge').textContent = 'Kuota: 5 audit tersisa';
+        activateLicenseCode(saved);
       }
     } catch (e) { /* noop */ }
   }
@@ -167,6 +191,7 @@
     var text = $('textarea-doc-text').value;
     if (!consent.checked) { alert('Centang persetujuan UU PDP terlebih dahulu.'); return Promise.resolve(null); }
     if (text.trim().length < 30) { alert('Isi berkas minimal 30 karakter.'); return Promise.resolve(null); }
+    trackEvent('teaser_started', { source: 'audit-berkas' });
     var p = collectPayload();
     return fetch(API_BASE + '/api/cp/preview-audit', {
       method: 'POST',
@@ -235,9 +260,8 @@
     })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        var card = $('pro-result-card');
-        card.hidden = false;
-        $('pro-result-body').innerHTML = '<p>' + String(d.message || 'Audit penuh diterima. Hasil lengkap menyusul setelah pemrosesan.') + '</p>';
+        if (d && d.ok === false) throw new Error('analyze-gagal');
+        renderProReport(d);
         return d;
       })
       .catch(function () {
@@ -246,6 +270,164 @@
         $('pro-result-body').innerHTML = '<p>Layanan Pro belum live / jaringan bermasalah. Coba lagi nanti ya.</p>';
         return null;
       });
+  }
+
+  /* ---- CP-007: startMidtransCheckout (Midtrans Snap) ---- */
+  function byId(id) { return (typeof document !== 'undefined' && document.getElementById(id)) || null; }
+
+  function setCheckoutStatus(text, cls) {
+    var el = byId('checkout-status');
+    if (el) { el.hidden = false; el.textContent = text; el.className = cls || ''; }
+  }
+
+  function startMidtransCheckout(emailOverride) {
+    var emailEl = byId('input-buyer-email');
+    var email = String(emailOverride || ((emailEl && emailEl.value) || '')).trim();
+    if (!EMAIL_RE.test(email)) {
+      setCheckoutStatus('Format email belum valid. Isi email yang benar untuk menerima kode Pro.', 'badge badge-danger');
+      return Promise.resolve(false);
+    }
+    trackEvent('checkout_clicked', { source: 'paywall' });
+    setCheckoutStatus('Membuka pembayaran Midtrans…', 'badge');
+    return fetch(API_BASE + '/api/cp/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    })
+      .then(function (r) { if (!r.ok) throw new Error('checkout-http-' + r.status); return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok || (!d.snapToken && !d.redirectUrl)) throw new Error('checkout-invalid');
+        setCheckoutStatus('Halaman pembayaran dibuka di tab/jendela Snap. Selesaikan bayar Rp 29.000, kode Pro dikirim ke emailmu.', 'badge badge-success');
+        if (typeof window !== 'undefined' && window.snap && typeof window.snap.pay === 'function' && d.snapToken) {
+          window.snap.pay(d.snapToken);
+        } else if (typeof window !== 'undefined' && d.redirectUrl) {
+          window.location.href = d.redirectUrl;
+        }
+        return true;
+      })
+      .catch(function () {
+        setCheckoutStatus('Maaf, pembayaran Pro sementara gagal dibuka. Coba lagi beberapa saat ya.', 'badge badge-danger');
+        return false;
+      });
+  }
+
+  /* ---- CP-007: activateLicenseCode (validasi server, kuota real) ---- */
+  function updateQuotaBadge(quota) {
+    var b = byId('license-quota-badge');
+    if (!b) return;
+    b.textContent = 'Sisa kuota Pro: ' + (quota == null ? 0 : quota) + '/5';
+    b.className = 'badge badge-success';
+  }
+
+  function activateLicenseCode(code) {
+    code = String(code || '').trim().toUpperCase();
+    if (!LICENSE_RE.test(code)) {
+      var b = byId('license-quota-badge');
+      if (b) { b.textContent = 'Format kode tidak valid (CP-XXXX-XXXX)'; b.className = 'badge badge-danger'; }
+      return Promise.resolve({ valid: false, quota: 0 });
+    }
+    return fetch(API_BASE + '/api/cp/license-status?code=' + encodeURIComponent(code))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.valid) {
+          try { localStorage.setItem(LICENSE_STORAGE_KEY, code); } catch (e) { /* noop */ }
+          updateQuotaBadge(d.quota);
+          trackEvent('license_activated', { valid: true });
+          return { valid: true, quota: d.quota };
+        }
+        var b = byId('license-quota-badge');
+        if (b) { b.textContent = 'Kode lisensi tidak ditemukan / tidak aktif.'; b.className = 'badge badge-danger'; }
+        return { valid: false, quota: 0 };
+      })
+      .catch(function () {
+        var b = byId('license-quota-badge');
+        if (b) { b.textContent = 'Gagal memeriksa kode lisensi (jaringan). Coba lagi ya.'; b.className = 'badge badge-danger'; }
+        return { valid: false, quota: 0 };
+      });
+  }
+
+  /* ---- CP-007: buildProReportHtml (pure, dapat diuji unit) ---- */
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  var CP_DISCLAIMER_TEXT = 'Disclaimer: CPNS Kita independen, bukan bagian dari BKN/SSCASN/KemenPANRB. Hasil analisis AI bersifat edukatif, bukan keputusan resmi seleksi CPNS.';
+
+  function buildProReportHtml(data) {
+    data = data || {};
+    var a = data.analysis || data; // dukung field di root (fallback)
+    var out = [];
+    out.push('<div class="breakdown-row"><span class="label">Skor Kesiapan Berkas</span><span class="badge badge-success">' + escHtml(a.readinessScore != null ? a.readinessScore : '-') + '</span></div>');
+    out.push('<div class="breakdown-row"><span class="label">Tingkat Risiko TMS</span><span class="badge badge-warning">' + escHtml(a.riskLevel || '-') + '</span></div>');
+    if (a.summary) out.push('<p>' + escHtml(a.summary) + '</p>');
+    var flags = a.tmsRedFlags || [];
+    if (flags.length) {
+      out.push('<h3>Red Flag TMS</h3><ul class="pro-benefits">');
+      flags.forEach(function (f) {
+        var t = typeof f === 'string' ? f : [f.title, f.detail].filter(Boolean).join(' — ');
+        out.push('<li>' + escHtml(t) + '</li>');
+      });
+      out.push('</ul>');
+    }
+    var drafts = a.letterDrafts || {};
+    out.push('<h3>Draft Surat Lamaran</h3><pre id="draft-surat-lamaran">' + escHtml(drafts.suratLamaran || '') + '</pre>');
+    out.push('<button class="btn btn-ghost" type="button" id="btn-copy-surat-lamaran">Salin Draft Surat Lamaran</button>');
+    out.push('<h3>Draft Surat Pernyataan</h3><pre id="draft-surat-pernyataan">' + escHtml(drafts.suratPernyataan || '') + '</pre>');
+    out.push('<button class="btn btn-ghost" type="button" id="btn-copy-surat-pernyataan">Salin Draft Surat Pernyataan</button>');
+    var st = a.skdStrategy || {};
+    var focus = st.focusSubtests || [];
+    if (focus.length) {
+      out.push('<h3>Strategi SKD — Fokus</h3><ul class="pro-benefits">');
+      focus.forEach(function (f) { out.push('<li>' + escHtml(typeof f === 'string' ? f : (f.subtest || '') + ': ' + (f.note || '')) + '</li>'); });
+      out.push('</ul>');
+    }
+    var plan = st.weeklyPlan || [];
+    if (plan.length) {
+      out.push('<h3>Rencana Belajar Mingguan</h3><ul class="pro-benefits">');
+      plan.forEach(function (w) { out.push('<li>' + escHtml(typeof w === 'string' ? w : 'Minggu ' + (w.week || '-') + ': ' + (w.focus || w.plan || '')) + '</li>'); });
+      out.push('</ul>');
+    }
+    if (st.passingGradeNotes) out.push('<p><strong>Catatan passing grade:</strong> ' + escHtml(st.passingGradeNotes) + '</p>');
+    var cl = a.preSubmitChecklist || [];
+    if (cl.length) {
+      out.push('<h3>Checklist Pra-Submit</h3><ul class="pro-benefits">');
+      cl.forEach(function (c) { out.push('<li>' + escHtml(typeof c === 'string' ? c : (c.label || c.item || '')) + '</li>'); });
+      out.push('</ul>');
+    }
+    out.push('<p class="notice">' + escHtml(data.disclaimer || CP_DISCLAIMER_TEXT) + '</p>');
+    out.push('<button class="btn" type="button" id="btn-print-report">Cetak Laporan Pro</button>');
+    return out.join('');
+  }
+
+  function copyElementText(id) {
+    var el = byId(id);
+    if (!el) return;
+    var text = el.textContent || '';
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).catch(function () { /* noop */ });
+    }
+  }
+
+  function printProReport() {
+    if (typeof window !== 'undefined' && typeof window.print === 'function') window.print();
+  }
+
+  function renderProReport(data) {
+    var card = byId('pro-result-card');
+    var body = byId('pro-result-body');
+    if (!card || !body) return null;
+    card.hidden = false;
+    body.innerHTML = buildProReportHtml(data);
+    if (data && typeof data.quotaRemaining === 'number') updateQuotaBadge(data.quotaRemaining);
+    var wiring = [['btn-copy-surat-lamaran', 'draft-surat-lamaran'], ['btn-copy-surat-pernyataan', 'draft-surat-pernyataan']];
+    wiring.forEach(function (w) {
+      var btn = byId(w[0]);
+      if (btn) btn.addEventListener('click', function () { copyElementText(w[1]); });
+    });
+    var btnPrint = byId('btn-print-report');
+    if (btnPrint) btnPrint.addEventListener('click', printProReport);
+    return data;
   }
 
   return {
@@ -257,6 +439,15 @@
     extractPdfTextClientSide: extractPdfTextClientSide,
     runFreeTeaser: runFreeTeaser,
     runProAnalysis: runProAnalysis,
+    trackEvent: trackEvent,
+    TRACK_EVENT_NAMES: TRACK_EVENT_NAMES,
+    TRACK_PROP_WHITELIST: TRACK_PROP_WHITELIST,
+    EMAIL_RE: EMAIL_RE,
+    startMidtransCheckout: startMidtransCheckout,
+    activateLicenseCode: activateLicenseCode,
+    buildProReportHtml: buildProReportHtml,
+    renderProReport: renderProReport,
+    printProReport: printProReport,
     init: init
   };
 });

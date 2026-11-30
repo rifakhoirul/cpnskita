@@ -96,6 +96,32 @@
     listEl.innerHTML = html.join('');
   }
 
+  /* ---- CP-007 trackEvent ringan: whitelist, tanpa PII, 0 network wajib ---- */
+  var TRACK_EVENT_NAMES_APP = ['formasi_searched', 'checklist_completed'];
+  var TRACK_PROP_WHITELIST_APP = ['source', 'valid', 'total_questions', 'duration_seconds', 'item_count'];
+  var PII_EMAIL_RE_APP = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+  var PII_NIK_RE_APP = /\b\d{16}\b/;
+  function trackEvent(name, props) {
+    if (TRACK_EVENT_NAMES_APP.indexOf(name) === -1) return null;
+    var clean = {};
+    props = props || {};
+    Object.keys(props).forEach(function (k) {
+      if (TRACK_PROP_WHITELIST_APP.indexOf(k) === -1) return;
+      var v = props[k];
+      if (v == null) return;
+      if (typeof v === 'number' || typeof v === 'boolean') { clean[k] = v; return; }
+      if (typeof v === 'string' && v.length <= 64 && !PII_EMAIL_RE_APP.test(v) && !PII_NIK_RE_APP.test(v)) clean[k] = v;
+    });
+    var evt = { name: name, props: clean, ts: Date.now() };
+    if (typeof window !== 'undefined') {
+      if (!window.__cpEvents) window.__cpEvents = [];
+      window.__cpEvents.push(evt);
+      if (typeof window.gtag === 'function') window.gtag('event', name, clean);
+    }
+    return evt;
+  }
+  var LAST_SEARCH_SIG = '';
+
   function applyFilters(data, engine) {
     var get = function (id) { return document.getElementById(id); };
     var filters = {
@@ -107,6 +133,12 @@
     };
     var out = engine.filterFormasi(data.formasi, filters);
     renderFormasiList(out);
+    /* CP-007: event formasi_searched hanya saat user benar-benar mencari/memfilter */
+    var sig = [filters.query, filters.instansi, filters.jenjang, filters.wajibStr].join('|');
+    if ((filters.query.trim() || filters.instansi || filters.jenjang || filters.wajibStr) && sig !== LAST_SEARCH_SIG) {
+      LAST_SEARCH_SIG = sig;
+      trackEvent('formasi_searched', { source: 'index', item_count: out.length });
+    }
   }
 
   function loadFormasiData(engine) {
@@ -234,6 +266,7 @@
   return {
     CHECKLIST_STORAGE_KEY: CHECKLIST_STORAGE_KEY,
     CHECKLIST_ITEMS: CHECKLIST_ITEMS,
+    trackEvent: trackEvent,
     formatMoney: formatMoney,
     renderCountdown: renderCountdown,
     renderFormasiList: renderFormasiList,

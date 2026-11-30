@@ -171,6 +171,7 @@
           scores: scores, lulus: res.lulus, jalur: res.jalur, answers: state.answers
         }));
       } catch (e) { /* localStorage tidak tersedia: tetap lanjut, 0 KV write */ }
+      trackEvent('tryout_finished', { source: 'tryout', total_questions: state.bank.length });
     }
 
     function runCalculator() {
@@ -229,5 +230,26 @@
     $('btn-check-2024').addEventListener('click', runEligibility);
   }
 
-  return { init: init, scoreExam: scoreExam, fmtClock: fmtClock, LS_KEY: LS_KEY, DURATION_S: DURATION_S };
+  /* ---- CP-007 trackEvent ringan: whitelist, tanpa PII ---- */
+  var TRACK_EVENT_NAMES_TRYOUT = ['tryout_finished'];
+  var TRACK_PROP_WHITELIST_TRYOUT = ['source', 'valid', 'total_questions', 'duration_seconds', 'item_count'];
+  function trackEvent(name, props) {
+    if (TRACK_EVENT_NAMES_TRYOUT.indexOf(name) === -1) return null;
+    var clean = {};
+    props = props || {};
+    Object.keys(props).forEach(function (k) {
+      if (TRACK_PROP_WHITELIST_TRYOUT.indexOf(k) === -1) return;
+      var v = props[k];
+      if (typeof v === 'number' || typeof v === 'boolean') clean[k] = v;
+    });
+    var evt = { name: name, props: clean, ts: Date.now() };
+    if (typeof window !== 'undefined') {
+      if (!window.__cpEvents) window.__cpEvents = [];
+      window.__cpEvents.push(evt);
+      if (typeof window.gtag === 'function') window.gtag('event', name, clean);
+    }
+    return evt;
+  }
+
+  return { init: init, scoreExam: scoreExam, fmtClock: fmtClock, LS_KEY: LS_KEY, DURATION_S: DURATION_S, trackEvent: trackEvent };
 });
