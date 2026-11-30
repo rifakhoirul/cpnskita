@@ -8,7 +8,7 @@
     module.exports = factory();
   } else {
     root.CPNSTryout = factory();
-    if (typeof document !== 'undefined' && document.getElementById('panel-exam')) {
+    if (typeof document !== 'undefined' && document.getElementById('cat-exam-panel')) {
       document.addEventListener('DOMContentLoaded', function () { root.CPNSTryout.init(root.CPNSEngine); });
     }
   }
@@ -50,12 +50,25 @@
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
+  function clampInt(v, lo, hi) {
+    var n = parseInt(v, 10);
+    if (isNaN(n)) return lo;
+    return Math.min(hi, Math.max(lo, n));
+  }
+
   function init(engine) {
     var state = { bank: [], answers: {}, idx: 0, timerId: null, remaining: DURATION_S, flagged: {}, startedAt: null };
     var $ = function (id) { return document.getElementById(id); };
 
     function fetchBank() {
       return fetch('data/skd-mini-bank.json').then(function (r) { return r.json(); });
+    }
+
+    function showPanel(id) {
+      ['cat-intro-card', 'cat-exam-panel', 'cat-result-card', 'calc-skd-panel'].forEach(function (p) {
+        var el = $(p);
+        if (el) el.hidden = (p !== id);
+      });
     }
 
     function renderNav() {
@@ -67,6 +80,7 @@
         b.id = 'nav-q-' + q.id;
         b.className = 'cat-nav-btn';
         b.textContent = String(i + 1);
+        b.setAttribute('aria-label', 'Soal nomor ' + (i + 1));
         if (state.answers[q.id] != null) b.classList.add('answered');
         if (state.flagged[q.id]) b.classList.add('flagged');
         if (i === state.idx) b.classList.add('current');
@@ -77,10 +91,10 @@
 
     function renderQuestion() {
       var q = state.bank[state.idx];
-      $('exam-progress-label').textContent = 'Soal ' + (state.idx + 1) + ' dari ' + state.bank.length;
-      $('exam-subtest').textContent = q.subtest;
-      $('exam-question-text').textContent = q.id + '. ' + q.question;
-      var box = $('exam-options');
+      $('cat-question-counter').textContent = 'Soal ' + (state.idx + 1) + ' dari ' + state.bank.length;
+      $('cat-subtest-badge').textContent = q.subtest;
+      $('cat-question-text').textContent = q.id + '. ' + q.question;
+      var box = $('cat-options-list');
       box.innerHTML = '';
       q.options.forEach(function (o) {
         var label = document.createElement('label');
@@ -96,22 +110,23 @@
         label.appendChild(document.createTextNode(' ' + o.key + '. ' + o.text));
         box.appendChild(label);
       });
+      $('btn-flag-q').textContent = state.flagged[q.id] ? 'Ragu-Ragu ✓' : 'Ragu-Ragu';
+      $('btn-prev-q').disabled = state.idx === 0;
+      $('btn-next-q').disabled = state.idx === state.bank.length - 1;
       renderNav();
     }
 
     function tick() {
       state.remaining--;
-      $('exam-timer').textContent = fmtClock(Math.max(state.remaining, 0));
+      $('cat-timer').textContent = fmtClock(Math.max(state.remaining, 0));
       if (state.remaining <= 0) finish();
     }
 
     function start() {
       state.answers = {}; state.flagged = {}; state.idx = 0; state.remaining = DURATION_S;
       state.startedAt = new Date().toISOString();
-      $('card-intro').hidden = true;
-      $('panel-result').hidden = true;
-      $('panel-exam').hidden = false;
-      $('exam-timer').textContent = fmtClock(state.remaining);
+      showPanel('cat-exam-panel');
+      $('cat-timer').textContent = fmtClock(state.remaining);
       if (state.timerId) clearInterval(state.timerId);
       state.timerId = setInterval(tick, 1000);
       renderQuestion();
@@ -120,23 +135,19 @@
     function finish() {
       if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
       var scores = scoreExam(state.bank, state.answers);
-      var jalur = $('calc-jalur') ? $('calc-jalur').value : 'UMUM';
+      var jalur = $('select-skd-jalur') ? $('select-skd-jalur').value : 'UMUM';
       var res = engine.evaluateSKDScore({ twk: scores.TWK, tiu: scores.TIU, tkp: scores.TKP, jalur: jalur });
       res.lulus = res.passed;
-      res.gaps = res.summaryText.match(/kurang [^.;]+/g) || [];
-      $('panel-exam').hidden = true;
-      $('panel-result').hidden = false;
-      $('result-twk').textContent = String(scores.TWK);
-      $('result-tiu').textContent = String(scores.TIU);
-      $('result-tkp').textContent = String(scores.TKP);
-      $('result-total').textContent = String(scores.total);
-      $('result-status').textContent = res.lulus ? 'LULUS' : 'BELUM LULUS';
-      $('result-status').className = 'badge ' + (res.lulus ? 'badge-success' : 'badge-warning');
-      $('result-jalur').textContent = res.jalur;
-      $('result-gap').textContent = res.gaps.length
-        ? 'Belum lolos: ' + res.gaps.join(', ')
-        : 'Semua batas Passing Grade terpenuhi.';
-      var rev = $('result-review');
+      showPanel('cat-result-card');
+      $('cat-result-twk').textContent = String(scores.TWK);
+      $('cat-result-tiu').textContent = String(scores.TIU);
+      $('cat-result-tkp').textContent = String(scores.TKP);
+      $('cat-result-total').textContent = String(scores.total);
+      $('cat-result-status').textContent = res.lulus ? 'LULUS' : 'BELUM LULUS';
+      $('cat-result-status').className = 'badge ' + (res.lulus ? 'badge-success' : 'badge-warning');
+      $('cat-result-jalur').textContent = res.jalur;
+      $('cat-result-note').textContent = res.summaryText || '';
+      var rev = $('cat-result-review');
       rev.innerHTML = '';
       state.bank.forEach(function (q, i) {
         var a = state.answers[q.id] || '-';
@@ -164,56 +175,58 @@
 
     function runCalculator() {
       var s = {
-        TWK: Math.max(0, Math.min(150, Number($('calc-twk').value) || 0)),
-        TIU: Math.max(0, Math.min(175, Number($('calc-tiu').value) || 0)),
-        TKP: Math.max(0, Math.min(225, Number($('calc-tkp').value) || 0))
+        twk: clampInt($('input-score-twk').value, 0, 150),
+        tiu: clampInt($('input-score-tiu').value, 0, 175),
+        tkp: clampInt($('input-score-tkp').value, 0, 225)
       };
-      s.total = s.TWK + s.TIU + s.TKP;
-      s.jalur = $('calc-jalur').value;
+      s.jalur = $('select-skd-jalur').value;
       var res = engine.evaluateSKDScore(s);
-      $('calc-result').textContent = res.summaryText;
+      var gaps = res.gaps || {};
+      var gapTxt = '';
+      ['twk', 'tiu', 'tkp'].forEach(function (k) {
+        if (gaps[k] < 0) gapTxt += ' · ' + k.toUpperCase() + ' kurang ' + Math.abs(gaps[k]) + ' poin';
+      });
+      var out = $('skd-pg-result');
+      out.innerHTML = '<span class="badge ' + (res.passed ? 'badge-success' : 'badge-danger') + '">' +
+        (res.passed ? 'LULUS' : 'TIDAK LULUS') + '</span> ' + (res.summaryText || '') + gapTxt;
+      return res;
     }
 
     function runEligibility() {
-      var bd = $('calc-birthdate').value;
-      var ageOk = false;
-      if (bd) {
-        var b = new Date(bd);
-        var cutoff = new Date('2026-12-01');
-        var age = cutoff.getFullYear() - b.getFullYear();
-        var mm = cutoff.getMonth() - b.getMonth();
-        if (mm < 0 || (mm === 0 && cutoff.getDate() < b.getDate())) age--;
-        ageOk = age >= 16;
-      }
-      var problems = [];
-      if (!ageOk) problems.push('usia belum 16 tahun per 1 Desember 2026');
       var r = engine.checkSKD2024Eligibility({
-        sameNik: $('calc-tick-nik').checked,
-        sameEducationLevel: $('calc-tick-jenjang').checked,
-        passedAdmin2026: $('calc-tick-administrasi').checked && $('calc-tick-skdbelum').checked,
-        jalur: $('calc-jalur').value
+        sameNik: $('chk-same-nik').checked,
+        sameEducationLevel: $('chk-same-edu').checked,
+        passedAdmin2026: $('chk-passed-admin').checked,
+        twk2024: clampInt($('input-score-twk').value, 0, 150),
+        tiu2024: clampInt($('input-score-tiu').value, 0, 175),
+        tkp2024: clampInt($('input-score-tkp').value, 0, 225),
+        jalur: $('select-skd-jalur').value
       });
-      problems = problems.concat(r.reasons);
-      var line = 'Eligibilitas SKD 2024: ' + (problems.length === 0 ? 'ELEGIBLE' : 'BELUM ELEGIBLE — ' + problems.join('; '));
-      line += ' ' + r.warning;
-      $('eligibility-result').textContent = line;
+      var out = $('skd-2024-result');
+      var badge = r.eligible
+        ? '<span class="badge badge-success">ELEGIBLE</span> '
+        : '<span class="badge badge-danger">BELUM ELEGIBLE</span> ';
+      var reasons = (r.reasons || []).join('; ');
+      out.innerHTML = badge + (reasons ? reasons + ' ' : '') + (r.warning || '');
+      return r;
     }
 
-    $('btn-start-exam').addEventListener('click', function () {
+    $('btn-start-cat').addEventListener('click', function () {
       fetchBank().then(function (d) { state.bank = d.soal; start(); });
     });
-    $('btn-retry').addEventListener('click', start);
-    $('btn-open-calculator').addEventListener('click', function () { $('panel-calculator').hidden = false; });
-    $('btn-prev').addEventListener('click', function () { if (state.idx > 0) { state.idx--; renderQuestion(); } });
-    $('btn-next').addEventListener('click', function () { if (state.idx < state.bank.length - 1) { state.idx++; renderQuestion(); } });
-    $('btn-flag').addEventListener('click', function () {
+    $('btn-retry-cat').addEventListener('click', start);
+    $('tab-mode-cat').addEventListener('change', function () { if (this.checked) showPanel('cat-intro-card'); });
+    $('tab-mode-calc').addEventListener('change', function () { if (this.checked) showPanel('calc-skd-panel'); });
+    $('btn-prev-q').addEventListener('click', function () { if (state.idx > 0) { state.idx--; renderQuestion(); } });
+    $('btn-next-q').addEventListener('click', function () { if (state.idx < state.bank.length - 1) { state.idx++; renderQuestion(); } });
+    $('btn-flag-q').addEventListener('click', function () {
       var q = state.bank[state.idx];
       state.flagged[q.id] = !state.flagged[q.id];
-      renderNav();
+      renderQuestion();
     });
-    $('btn-finish').addEventListener('click', finish);
-    $('btn-calc-evaluate').addEventListener('click', runCalculator);
-    $('btn-calc-eligibility').addEventListener('click', runEligibility);
+    $('btn-finish-cat').addEventListener('click', finish);
+    $('btn-evaluate-pg').addEventListener('click', runCalculator);
+    $('btn-check-2024').addEventListener('click', runEligibility);
   }
 
   return { init: init, scoreExam: scoreExam, fmtClock: fmtClock, LS_KEY: LS_KEY, DURATION_S: DURATION_S };

@@ -317,3 +317,22 @@ code, .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
+
+/* CP-004 tryout: tap target >=44px (opsi A-E, tombol nomor CAT) */
+.exam-option {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  gap: 10px;
+}
+.cat-nav-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+#cat-nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+#cat-timer { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+#cat-options-list { display: flex; flex-direction: column; gap: 8px; }
+.exam-controls { flex-wrap: wrap; }
+input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; }

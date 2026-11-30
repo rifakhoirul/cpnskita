@@ -4,93 +4,97 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mini TryOut SKD — CPNS Kita</title>
-  <meta name="description" content="Mini TryOut CAT SKD orisinal: 30 soal TWK, TIU, TKP dengan timer 27 menit, navigasi CAT, dan pembahasan.">
+  <meta name="description" content="Mini TryOut CAT SKD orisinal 30 soal (9 TWK, 10 TIU, 11 TKP), timer 27 menit, kalkulator Passing Grade KepmenPANRB 674/2026, cek kelayakan nilai SKD 2024.">
   <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
 <header id="app-header">
   <a class="brand" href="index.html">CPNS<span class="brand-sub">&nbsp;Kita</span></a>
   <nav class="tab-nav" aria-label="Navigasi utama">
-    <a href="index.html" aria-current="">Formasi</a>
+    <a href="index.html">Formasi</a>
     <a href="tryout.html" aria-current="page">TryOut</a>
-    <a href="audit-berkas.html" aria-current="">Audit Berkas</a>
+    <a href="audit-berkas.html">Audit Berkas</a>
   </nav>
 </header>
 
 <main>
 <h1>Mini TryOut SKD</h1>
 
-<div class="card" id="card-intro">
-  <p>30 soal orisinal mengikuti pola CAT SKD: 9 TWK, 10 TIU, 11 TKP. Timer 27 menit, navigasi antar soal, skor proporsional mengikuti Passing Grade KepmenPANRB 674/2026. Dikerjakan langsung di browser.</p>
-  <button class="btn" id="btn-start-exam">Mulai TryOut</button>
-  <button class="btn btn-ghost" id="btn-open-calculator">Kalkulator Passing Grade</button>
+<div class="toggle-row" role="group" aria-label="Pilih mode">
+  <label for="tab-mode-cat"><input type="radio" id="tab-mode-cat" name="mode" checked> Simulasi Mini CAT 30 Soal</label>
+  <label for="tab-mode-calc"><input type="radio" id="tab-mode-calc" name="mode"> Cek Passing Grade &amp; SKD 2024</label>
+</div>
+
+<div class="card" id="cat-intro-card">
+  <p>30 soal orisinal mengikuti pola CAT SKD: 9 TWK, 10 TIU, 11 TKP. Timer 27 menit, navigasi nomor soal, tandai ragu-ragu, skor proporsional + skala penuh mengikuti Passing Grade KepmenPANRB 674/2026. Dikerjakan langsung di browser.</p>
   <div class="breakdown-row"><span class="label">1 set percobaan</span><span class="badge badge-success">GRATIS</span></div>
   <div class="breakdown-row"><span class="label">Akses penuh 5 kuota tryout + audit berkas</span><span class="money-value">Rp 29.000</span></div>
+  <button class="btn" id="btn-start-cat">Mulai Mini CAT</button>
 </div>
 
-<div class="card" id="panel-exam" hidden>
-  <div class="breakdown-row" id="exam-timer-row">
-    <span class="label">Waktu tersisa</span>
-    <span class="money-value" id="exam-timer">27:00</span>
-  </div>
-  <div class="breakdown-row"><span class="label" id="exam-progress-label">Soal 1 dari 30</span><span class="badge" id="exam-subtest">TWK</span></div>
-  <p id="exam-question-text" aria-live="polite"></p>
-  <div id="exam-options"></div>
+<div class="card" id="cat-exam-panel" hidden>
   <div class="breakdown-row">
-    <button class="btn btn-ghost" id="btn-prev">&#8592; Sebelumnya</button>
-    <button class="btn" id="btn-next">Berikutnya &#8594;</button>
+    <span class="label" id="cat-question-counter">Soal 1 dari 30</span>
+    <span class="badge" id="cat-subtest-badge">TWK</span>
+    <span class="money-value" id="cat-timer">27:00</span>
   </div>
-  <div class="breakdown-row">
-    <button class="btn btn-ghost" id="btn-flag">Tandai Ragu-ragu</button>
-    <button class="btn" id="btn-finish">Selesai &amp; Hitung Skor</button>
+  <div id="cat-question-card">
+    <p id="cat-question-text" aria-live="polite"></p>
+    <div id="cat-options-list"></div>
   </div>
-  <h2>Navigasi soal (CAT)</h2>
-  <div id="cat-nav-grid" role="group" aria-label="Navigasi nomor soal"></div>
+  <div class="breakdown-row exam-controls">
+    <button class="btn btn-ghost" id="btn-prev-q">&#8592; Sebelumnya</button>
+    <button class="btn btn-ghost" id="btn-flag-q">Ragu-Ragu</button>
+    <button class="btn" id="btn-next-q">Berikutnya &#8594;</button>
+  </div>
+  <button class="btn" id="btn-finish-cat">Selesai &amp; Hitung Skor</button>
+  <h2>Navigasi nomor soal (CAT)</h2>
+  <div id="cat-nav-grid" role="group" aria-label="Navigasi nomor soal 1 sampai 30"></div>
 </div>
 
-<div class="card" id="panel-result" hidden>
-  <h2>Hasil TryOut</h2>
-  <div class="breakdown-row"><span class="label">TWK</span><span class="money-value" id="result-twk">0</span></div>
-  <div class="breakdown-row"><span class="label">TIU</span><span class="money-value" id="result-tiu">0</span></div>
-  <div class="breakdown-row"><span class="label">TKP</span><span class="money-value" id="result-tkp">0</span></div>
-  <div class="breakdown-row"><span class="label">Total</span><span class="money-value" id="result-total">0</span></div>
-  <div class="breakdown-row"><span class="label">Status</span><span class="badge" id="result-status">-</span></div>
-  <div class="breakdown-row"><span class="label">Jalur</span><span class="badge" id="result-jalur">-</span></div>
-  <p id="result-gap" class="notice"></p>
+<div class="card" id="cat-result-card" hidden>
+  <h2>Hasil Mini CAT</h2>
+  <div class="breakdown-row"><span class="label">TWK (skala 150)</span><span class="money-value" id="cat-result-twk">0</span></div>
+  <div class="breakdown-row"><span class="label">TIU (skala 175)</span><span class="money-value" id="cat-result-tiu">0</span></div>
+  <div class="breakdown-row"><span class="label">TKP (skala 225)</span><span class="money-value" id="cat-result-tkp">0</span></div>
+  <div class="breakdown-row"><span class="label">Total</span><span class="money-value" id="cat-result-total">0</span></div>
+  <div class="breakdown-row"><span class="label">Status</span><span class="badge" id="cat-result-status">-</span></div>
+  <div class="breakdown-row"><span class="label">Jalur</span><span class="badge" id="cat-result-jalur">-</span></div>
+  <p id="cat-result-note" class="notice"></p>
   <h3>Pembahasan</h3>
-  <div id="result-review"></div>
-  <button class="btn btn-ghost" id="btn-retry">Ulangi TryOut</button>
+  <div id="cat-result-review"></div>
+  <button class="btn btn-ghost" id="btn-retry-cat">Ulangi Mini CAT</button>
 </div>
 
-<div class="card" id="panel-calculator" hidden>
-  <h2>Kalkulator Passing Grade</h2>
-  <p id="calc-passing-note">Batas nilai per KepmenPANRB 674/2026: UMUM TWK 65 · TIU 80 · TKP 166 (total 311). CUMLAUDE &amp; Diaspora: total 311 dengan TIU 85. Disabilitas &amp; Papua: total 286 dengan TIU 60.</p>
-  <div class="toggle-row"><label for="calc-twk">Skor TWK (0–150)</label><input type="number" id="calc-twk" min="0" max="150" value="0"></div>
-  <div class="toggle-row"><label for="calc-tiu">Skor TIU (0–175)</label><input type="number" id="calc-tiu" min="0" max="175" value="0"></div>
-  <div class="toggle-row"><label for="calc-tkp">Skor TKP (0–225)</label><input type="number" id="calc-tkp" min="0" max="225" value="0"></div>
+<div class="card" id="calc-skd-panel" hidden>
+  <h2>Kalkulator Passing Grade 2026</h2>
+  <p class="notice">Batas per KepmenPANRB 674/2026: UMUM TWK 65 · TIU 80 · TKP 166. CUMLAUDE/Diaspora kumulatif 311 dengan TIU 85. Disabilitas/Papua kumulatif 286 dengan TIU 60. Skala penuh: TWK 150, TIU 175, TKP 225.</p>
+  <div class="toggle-row"><label for="input-score-twk">Skor TWK (0–150)</label><input type="number" id="input-score-twk" inputmode="numeric" min="0" max="150" value="0"></div>
+  <div class="toggle-row"><label for="input-score-tiu">Skor TIU (0–175)</label><input type="number" id="input-score-tiu" inputmode="numeric" min="0" max="175" value="0"></div>
+  <div class="toggle-row"><label for="input-score-tkp">Skor TKP (0–225)</label><input type="number" id="input-score-tkp" inputmode="numeric" min="0" max="225" value="0"></div>
   <div class="toggle-row">
-    <label for="calc-jalur">Jalur</label>
-    <select id="calc-jalur">
+    <label for="select-skd-jalur">Jalur</label>
+    <select id="select-skd-jalur">
       <option value="UMUM">Umum</option>
       <option value="CUMLAUDE_DIASPORA">CUMLAUDE / Diaspora</option>
       <option value="DISABILITAS_PAPUA">Disabilitas / Papua</option>
     </select>
   </div>
-  <button class="btn" id="btn-calc-evaluate">Cek Kelulusan</button>
-  <p id="calc-result" class="notice" aria-live="polite"></p>
-  <h3>Cek Kesempatan SKD 2024</h3>
-  <p>Jika kamu sudah pernah mengikuti SKD 2024 (usia minimal 16 tahun per 1 Des 2026), cek status eligibilitas. Untuk perhitungan usia, masukkan tanggal lahir.</p>
-  <div class="toggle-row"><label for="calc-birthdate">Tanggal lahir (YYYY-MM-DD)</label><input type="date" id="calc-birthdate"></div>
-  <div class="toggle-row"><label><input type="checkbox" id="calc-tick-nik"> NIK sesuai KTP &amp; single account</label></div>
-  <div class="toggle-row"><label><input type="checkbox" id="calc-tick-jenjang"> Memenuhi jenjang pendidikan formasi</label></div>
-  <div class="toggle-row"><label><input type="checkbox" id="calc-tick-administrasi"> Tidak bermasalah Administrasi (UTBK/bug/free account duplikat)</label></div>
-  <div class="toggle-row"><label><input type="checkbox" id="calc-tick-skdbelum"> Tidak pernah dinyatakan lulus SKD 2024 sebelumnya</label></div>
-  <button class="btn btn-ghost" id="btn-calc-eligibility">Cek Eligibilitas SKD 2024</button>
-  <p id="eligibility-result" class="notice" aria-live="polite"></p>
+  <button class="btn" id="btn-evaluate-pg">Cek Kelulusan</button>
+  <p id="skd-pg-result" class="notice" aria-live="polite"></p>
+  <h3>Cek Kelayakan Memakai Nilai SKD 2024</h3>
+  <p>Jika kamu pernah mengikuti SKD 2024, centang syarat berikut untuk cek kelayakan (skor di atas dipakai sebagai nilai SKD 2024). Peringatan resmi: peserta yang memakai nilai SKD 2024 tidak diperbolehkan mengikuti ujian SKD 2026.</p>
+  <div id="skd-2024-check">
+    <div class="toggle-row"><label><input type="checkbox" id="chk-same-nik"> NIK sama (single account) dengan 2024</label></div>
+    <div class="toggle-row"><label><input type="checkbox" id="chk-same-edu"> Jenjang pendidikan formasi sama</label></div>
+    <div class="toggle-row"><label><input type="checkbox" id="chk-passed-admin"> Lolos administrasi CPNS 2026</label></div>
+  </div>
+  <button class="btn btn-ghost" id="btn-check-2024">Cek Kelayakan Nilai SKD 2024</button>
+  <p id="skd-2024-result" class="notice" aria-live="polite"></p>
 </div>
 
 <div class="notice" id="privacy-local-notice">
-  <strong>Privasi lokal:</strong> jawaban tryout diproses di perangkatmu. Hasil terakhir disimpan di localStorage (<code>cp_last_skd_v1</code>) perangkatmu sendiri, tidak dikirim ke server.
+  <strong>Privasi lokal:</strong> seluruh jawaban dan skor tryout diproses di perangkatmu. Riwayat terakhir disimpan di localStorage (<code>cp_last_skd_v1</code>) perangkatmu sendiri — 0 KV write, tidak dikirim ke server.
 </div>
 
 </main>
@@ -99,7 +103,7 @@
   <p><a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
 </footer>
 
-<script src="js/cpns-engine.js"></script>
-<script src="js/tryout.js"></script>
+<script src="js/cpns-engine.js?v=1"></script>
+<script src="js/tryout.js?v=1"></script>
 </body>
 </html>

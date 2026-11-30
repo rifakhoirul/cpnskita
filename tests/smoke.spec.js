@@ -52,7 +52,7 @@ for (const vp of VIEWPORTS) {
           );
           for (const el of els) {
             // checkbox di dalam .toggle-row dinilai lewat wrapper (col-H: wrapper >=44px)
-            if (el.tagName === 'INPUT' && el.type === 'checkbox' && el.closest('.toggle-row')) continue;
+            if ((el.type === 'checkbox' || el.type === 'radio') && el.closest('.toggle-row')) continue;
             if (el.offsetParent === null && getComputedStyle(el).position !== 'fixed') continue;
             const r = el.getBoundingClientRect();
             if (r.width === 0 && r.height === 0) continue;
