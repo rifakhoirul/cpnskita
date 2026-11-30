@@ -1,7 +1,9 @@
 /* CPNS Kita — Pure Engine SKD 2026 & Formasi (CP-002)
    UMD + CommonJS: root = typeof window !== "undefined" ? window : globalThis
-   Passing grade: KepmenPANRB No. 674 Tahun 2026 (angka 65/80/166 perlu verifikasi
-   ke teks resmi JDIH — tampilkan bersama link sumber di UI).
+   Passing grade: KepmenPANRB No. 674 Tahun 2026 (ditetapkan 20 Nov 2026; SKD 110 soal:
+   TWK 30, TIU 35, TKP 45). Angka 65/80/166 di bawah = VERIFIKASI: perlu dicek ulang ke
+   teks resmi. JANGAN pakai angka KepmenPANRB 406/2026 — itu khusus sekolah kedinasan
+   (TKP 156), bukan jalur CPNS reguler. Tampilkan angka bersama link sumber di UI.
    Jadwal: hanya tanggal yang terverifikasi. Tanggal belum pasti = null → UI
    menampilkan "Menunggu pengumuman resmi" + link sumber (lihat data/jadwal.json).
    100% client-side; teks berkas tidak pernah disimpan. */

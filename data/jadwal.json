@@ -17,8 +17,8 @@
       "id": "tutup_pendaftaran",
       "label": "Pendaftaran ditutup",
       "tanggal": null,
-      "status": "menunggu-pengumuman",
-      "catatan": "Sumber resmi menyebut pendaftaran berlangsung sampai awal Desember 2026; tanggal pasti belum diumumkan. Pantau SSCASN dan pengumuman instansi.",
+      "status": "indikasi-resmi",
+      "catatan": "Pendaftaran resmi dibuka sejak 27 Nov 2026 dan ditutup awal Desember 2026. Cek tanggal pastinya di sscasn.bkn.go.id.",
       "sumber_url": "https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/",
       "terakhir_diperbarui": "2026-11-30"
     },

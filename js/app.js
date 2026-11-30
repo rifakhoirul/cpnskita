@@ -81,7 +81,7 @@
       var stage = st.activeStage || st.nextStage;
       var label = tutup.tanggal
         ? (stage ? ((st.activeStage ? 'Tahap aktif: ' : 'Tahap berikutnya: ') + stage.tahap) : 'Seleksi 2026 telah selesai')
-        : 'Pendaftaran berlangsung — menunggu pengumuman tanggal tutup resmi';
+        : 'Pendaftaran berlangsung — ditutup awal Desember 2026';
       elBadge.textContent = label;
     }
     // Warna = informasi: amber saat tenggat ≤7 hari, hijau saat belum mendesak
@@ -94,7 +94,7 @@
       var buka = byId['buka_pendaftaran'] || {};
       var parts = [];
       if (buka.tanggal) parts.push('Pendaftaran dibuka ' + fmtTanggalID(buka.tanggal));
-      parts.push(tutup.tanggal ? 'ditutup ' + fmtTanggalID(tutup.tanggal) : 'tanggal tutup: ' + (tutup.catatan || 'menunggu pengumuman resmi'));
+      parts.push(tutup.tanggal ? 'ditutup ' + fmtTanggalID(tutup.tanggal) : (tutup.catatan || 'ditutup awal Desember 2026 — cek sscasn.bkn.go.id'));
       parts.push(skd.catatan ? 'SKD: ' + skd.catatan : '');
       parts.push('Terakhir diperbarui: ' + (jadwal.terakhir_diperbarui || '-'));
       elNote.textContent = parts.filter(Boolean).join(' · ');
