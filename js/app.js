@@ -41,7 +41,9 @@
   // Tanggal belum diumumkan resmi (null) → tampilkan "Menunggu pengumuman resmi"
   // + link sumber. Dilarang menampilkan angka tebakan.
   function loadJadwalConfig() {
-    return fetch('./data/jadwal.json?v=1')
+    // GitHub Pages memaksa Cache-Control max-age=600 (tanpa dukungan _headers),
+    // jadi fetch selalu dibust agar jadwal.json (sumber tunggal tanggal) segar.
+    return fetch('./data/jadwal.json?cb=' + Date.now())
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
 
