@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mini TryOut SKD — CPNS Kita</title>
-  <meta name="description" content="Mini TryOut CAT SKD orisinal: 30 soal TWK, TIU, TKP dengan pembahasan.">
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <meta name="description" content="Mini TryOut CAT SKD orisinal: 30 soal TWK, TIU, TKP dengan timer 27 menit, navigasi CAT, dan pembahasan.">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
 <header id="app-header">
@@ -19,17 +19,78 @@
 
 <main>
 <h1>Mini TryOut SKD</h1>
-<div class="card">
-  <p>30 soal orisinal mengikuti pola CAT SKD: Tes Wawasan Kebangsaan, Tes Intelegensia Umum, dan Tes Karakteristik Pribadi. Dikerjakan langsung di browser.</p>
-  <a class="btn btn-ghost" href="index.html">Lihat formasi dulu</a>
-</div>
-<div class="card">
-  <h2>Paket tryout</h2>
+
+<div class="card" id="card-intro">
+  <p>30 soal orisinal mengikuti pola CAT SKD: 9 TWK, 10 TIU, 11 TKP. Timer 27 menit, navigasi antar soal, skor proporsional mengikuti Passing Grade KepmenPANRB 674/2026. Dikerjakan langsung di browser.</p>
+  <button class="btn" id="btn-start-exam">Mulai TryOut</button>
+  <button class="btn btn-ghost" id="btn-open-calculator">Kalkulator Passing Grade</button>
   <div class="breakdown-row"><span class="label">1 set percobaan</span><span class="badge badge-success">GRATIS</span></div>
   <div class="breakdown-row"><span class="label">Akses penuh 5 kuota tryout + audit berkas</span><span class="money-value">Rp 29.000</span></div>
 </div>
+
+<div class="card" id="panel-exam" hidden>
+  <div class="breakdown-row" id="exam-timer-row">
+    <span class="label">Waktu tersisa</span>
+    <span class="money-value" id="exam-timer">27:00</span>
+  </div>
+  <div class="breakdown-row"><span class="label" id="exam-progress-label">Soal 1 dari 30</span><span class="badge" id="exam-subtest">TWK</span></div>
+  <p id="exam-question-text" aria-live="polite"></p>
+  <div id="exam-options"></div>
+  <div class="breakdown-row">
+    <button class="btn btn-ghost" id="btn-prev">&#8592; Sebelumnya</button>
+    <button class="btn" id="btn-next">Berikutnya &#8594;</button>
+  </div>
+  <div class="breakdown-row">
+    <button class="btn btn-ghost" id="btn-flag">Tandai Ragu-ragu</button>
+    <button class="btn" id="btn-finish">Selesai &amp; Hitung Skor</button>
+  </div>
+  <h2>Navigasi soal (CAT)</h2>
+  <div id="cat-nav-grid" role="group" aria-label="Navigasi nomor soal"></div>
+</div>
+
+<div class="card" id="panel-result" hidden>
+  <h2>Hasil TryOut</h2>
+  <div class="breakdown-row"><span class="label">TWK</span><span class="money-value" id="result-twk">0</span></div>
+  <div class="breakdown-row"><span class="label">TIU</span><span class="money-value" id="result-tiu">0</span></div>
+  <div class="breakdown-row"><span class="label">TKP</span><span class="money-value" id="result-tkp">0</span></div>
+  <div class="breakdown-row"><span class="label">Total</span><span class="money-value" id="result-total">0</span></div>
+  <div class="breakdown-row"><span class="label">Status</span><span class="badge" id="result-status">-</span></div>
+  <div class="breakdown-row"><span class="label">Jalur</span><span class="badge" id="result-jalur">-</span></div>
+  <p id="result-gap" class="notice"></p>
+  <h3>Pembahasan</h3>
+  <div id="result-review"></div>
+  <button class="btn btn-ghost" id="btn-retry">Ulangi TryOut</button>
+</div>
+
+<div class="card" id="panel-calculator" hidden>
+  <h2>Kalkulator Passing Grade</h2>
+  <p id="calc-passing-note">Batas nilai per KepmenPANRB 674/2026: UMUM TWK 65 · TIU 80 · TKP 166 (total 311). CUMLAUDE &amp; Diaspora: total 311 dengan TIU 85. Disabilitas &amp; Papua: total 286 dengan TIU 60.</p>
+  <div class="toggle-row"><label for="calc-twk">Skor TWK (0–150)</label><input type="number" id="calc-twk" min="0" max="150" value="0"></div>
+  <div class="toggle-row"><label for="calc-tiu">Skor TIU (0–175)</label><input type="number" id="calc-tiu" min="0" max="175" value="0"></div>
+  <div class="toggle-row"><label for="calc-tkp">Skor TKP (0–225)</label><input type="number" id="calc-tkp" min="0" max="225" value="0"></div>
+  <div class="toggle-row">
+    <label for="calc-jalur">Jalur</label>
+    <select id="calc-jalur">
+      <option value="UMUM">Umum</option>
+      <option value="CUMLAUDE_DIASPORA">CUMLAUDE / Diaspora</option>
+      <option value="DISABILITAS_PAPUA">Disabilitas / Papua</option>
+    </select>
+  </div>
+  <button class="btn" id="btn-calc-evaluate">Cek Kelulusan</button>
+  <p id="calc-result" class="notice" aria-live="polite"></p>
+  <h3>Cek Kesempatan SKD 2024</h3>
+  <p>Jika kamu sudah pernah mengikuti SKD 2024 (usia minimal 16 tahun per 1 Des 2026), cek status eligibilitas. Untuk perhitungan usia, masukkan tanggal lahir.</p>
+  <div class="toggle-row"><label for="calc-birthdate">Tanggal lahir (YYYY-MM-DD)</label><input type="date" id="calc-birthdate"></div>
+  <div class="toggle-row"><label><input type="checkbox" id="calc-tick-nik"> NIK sesuai KTP &amp; single account</label></div>
+  <div class="toggle-row"><label><input type="checkbox" id="calc-tick-jenjang"> Memenuhi jenjang pendidikan formasi</label></div>
+  <div class="toggle-row"><label><input type="checkbox" id="calc-tick-administrasi"> Tidak bermasalah Administrasi (UTBK/bug/free account duplikat)</label></div>
+  <div class="toggle-row"><label><input type="checkbox" id="calc-tick-skdbelum"> Tidak pernah dinyatakan lulus SKD 2024 sebelumnya</label></div>
+  <button class="btn btn-ghost" id="btn-calc-eligibility">Cek Eligibilitas SKD 2024</button>
+  <p id="eligibility-result" class="notice" aria-live="polite"></p>
+</div>
+
 <div class="notice" id="privacy-local-notice">
-  <strong>Privasi lokal:</strong> jawaban tryout diproses di perangkatmu. Skor tetap tersimpan lokal, tidak diunggah ke server.
+  <strong>Privasi lokal:</strong> jawaban tryout diproses di perangkatmu. Hasil terakhir disimpan di localStorage (<code>cp_last_skd_v1</code>) perangkatmu sendiri, tidak dikirim ke server.
 </div>
 
 </main>
@@ -38,5 +99,7 @@
   <p><a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
 </footer>
 
+<script src="js/cpns-engine.js"></script>
+<script src="js/tryout.js"></script>
 </body>
 </html>
