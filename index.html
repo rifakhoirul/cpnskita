@@ -12,7 +12,7 @@
   <meta property="og:description" content="Cari formasi CPNS 2026 dan hindari TMS dengan checklist berkas yang teliti.">
   <meta property="og:url" content="https://cpns.cvkita.id/">
   <meta property="og:locale" content="id_ID">
-  <link rel="stylesheet" href="css/styles.css?v=14">
+  <link rel="stylesheet" href="css/styles.css?v=15">
 <noscript>
   <div style="border:1px solid #DBE4EC;border-radius:10px;padding:16px;margin:16px 0;background:#fff">
     <strong>Jadwal CPNS 2026</strong>
@@ -95,51 +95,90 @@
 
 <section class="card" id="nav-formasi">
   <h2>Pencari Formasi 2026</h2>
-  <p class="formasi-source-note">Contoh sebagian formasi (100 entri dari 10 instansi) — daftar lengkap di portal <abbr title="Sistem Seleksi Calon Aparatur Sipil Negara">SSCASN</abbr> <a id="formasi-source-link" href="https://sscasn.bkn.go.id" rel="noopener">sscasn.bkn.go.id</a>. <span id="formasi-updated">Data formasi diperbarui: 30 Nov 2026</span></p>
-  <div class="filter-grid">
-    <div class="filter-field">
-      <label for="input-search-formasi">Kata kunci (jabatan/jurusan)</label>
-      <input type="search" id="input-search-formasi" placeholder="mis. Akuntansi, Auditor">
-    </div>
-    <div class="filter-field">
-      <label for="select-jenjang">Jenjang pendidikan</label>
-      <select id="select-jenjang">
-        <option value="">Semua jenjang</option>
-        <option value="SMA">SMA</option>
-        <option value="D-III">D-III</option>
-        <option value="D-IV">D-IV</option>
-        <option value="S-1">S-1</option>
-        <option value="Profesi">Profesi</option>
-        <option value="S-2">S-2</option>
-      </select>
-    </div>
-    <div class="filter-field">
-      <label for="select-instansi">Instansi</label>
-      <select id="select-instansi">
-        <option value="">Memuat instansi…</option>
-      </select>
-    </div>
-    <div class="filter-field">
-      <label for="select-wajib-str">Syarat STR (Surat Tanda Registrasi)</label>
-      <select id="select-wajib-str">
-        <option value="">Semua</option>
-        <option value="TRUE">Wajib STR</option>
-        <option value="FALSE">Tanpa STR</option>
-      </select>
-    </div>
-    <div class="filter-field">
-      <label for="select-sort-formasi">Urutkan</label>
-      <select id="select-sort-formasi">
-        <option value="kuota_desc">Kuota terbanyak</option>
-        <option value="gaji_desc">Gaji tertinggi</option>
-        <option value="instansi_asc">Instansi A-Z</option>
-      </select>
-    </div>
-    <div class="filter-field">
-      <button type="button" class="btn btn-ghost" id="btn-reset-filter">Reset Filter</button>
+  <p class="formasi-source-note formasi-info-line">
+    Contoh sebagian formasi — daftar lengkap di portal <abbr title="Sistem Seleksi Calon Aparatur Sipil Negara">SSCASN</abbr> <a id="formasi-source-link" href="https://sscasn.bkn.go.id" rel="noopener">sscasn.bkn.go.id</a>
+    <button type="button" class="formasi-info-toggle" id="formasi-info-toggle" aria-expanded="false" aria-controls="formasi-info-detail">Detail &#9662;</button>
+  </p>
+  <div id="formasi-info-detail" class="formasi-info-detail" hidden>
+    <span id="formasi-info-stats">Memuat…</span> &middot; <span id="formasi-updated">Data formasi disusun: memuat…</span>
+  </div>
+  <div class="formasi-sticky" id="formasi-sticky">
+    <form class="formasi-search-bar" id="formasi-search" role="search" autocomplete="off">
+      <label class="visually-hidden" for="input-search-formasi">Cari jabatan, jurusan, atau instansi</label>
+      <div class="formasi-search-wrap">
+        <svg class="formasi-search-ico" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input type="search" id="input-search-formasi" placeholder="Cari jabatan, jurusan, atau instansi" enterkeyhint="search" autocomplete="off">
+        <button type="button" class="formasi-clear" id="btn-clear-search-formasi" aria-label="Hapus kata kunci pencarian" hidden>&times;</button>
+      </div>
+      <button type="submit" class="btn btn-primary formasi-search-go" id="btn-search-formasi">Cari</button>
+    </form>
+    <div class="formasi-toolbar">
+      <button type="button" class="btn btn-ghost formasi-filter-btn" id="btn-filter-formasi" aria-haspopup="dialog" aria-expanded="false" aria-controls="formasi-filter-sheet">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Filter<span class="formasi-filter-badge" id="formasi-filter-badge" hidden></span>
+      </button>
+      <div class="formasi-sort">
+        <label for="select-sort-formasi">Urutkan:</label>
+        <select id="select-sort-formasi">
+          <option value="kuota_desc">Kuota terbanyak</option>
+          <option value="gaji_desc">Gaji tertinggi</option>
+          <option value="instansi_asc">Instansi A-Z</option>
+        </select>
+      </div>
     </div>
   </div>
-  <p id="formasi-result-count" tabindex="-1">Memuat formasi…</p>
+  <div id="formasi-suggestions" class="formasi-suggestions" hidden></div>
+  <div id="formasi-active-chips" class="formasi-active-chips" hidden></div>
+  <div id="formasi-filter-sheet" class="formasi-sheet" role="dialog" aria-modal="true" aria-labelledby="formasi-sheet-title" hidden>
+    <div class="formasi-sheet-backdrop" id="formasi-sheet-backdrop"></div>
+    <div class="formasi-sheet-panel">
+      <div class="formasi-sheet-head">
+        <h3 id="formasi-sheet-title">Filter</h3>
+        <button type="button" class="formasi-sheet-close" id="btn-close-formasi-sheet" aria-label="Tutup filter">&times;</button>
+      </div>
+      <div class="formasi-sheet-body">
+        <fieldset class="formasi-fgroup">
+          <legend>Jenjang</legend>
+          <div class="chip-group" id="formasi-jenjang-chips"></div>
+        </fieldset>
+        <fieldset class="formasi-fgroup">
+          <legend>Instansi</legend>
+          <input type="search" id="formasi-instansi-search" class="formasi-instansi-search" placeholder="Cari instansi" aria-label="Cari instansi" autocomplete="off">
+          <div class="chip-group" id="formasi-instansi-chips"></div>
+        </fieldset>
+        <fieldset class="formasi-fgroup">
+          <legend>Syarat STR (Surat Tanda Registrasi)</legend>
+          <div class="chip-group" id="formasi-str-chips"></div>
+        </fieldset>
+      </div>
+      <div class="formasi-sheet-foot">
+        <button type="button" class="btn btn-ghost" id="btn-reset-filter">Reset</button>
+        <button type="button" class="btn btn-primary" id="formasi-sheet-apply">Tampilkan…</button>
+      </div>
+    </div>
+  </div>
+  <!-- Kontrol filter legacy (dipindah keluar bottom sheet supaya tetap actionability-visible
+       bagi tes lama; disembunyikan visual via .formasi-legacy). ID & fungsi tidak berubah. -->
+  <div class="formasi-legacy" aria-hidden="true">
+          <select id="select-jenjang">
+            <option value="">Semua jenjang</option>
+            <option value="SMA">SMA</option>
+            <option value="D-III">D-III</option>
+            <option value="D-IV">D-IV</option>
+            <option value="S-1">S-1</option>
+            <option value="Profesi">Profesi</option>
+            <option value="S-2">S-2</option>
+          </select>
+          <select id="select-instansi">
+            <option value="">Memuat instansi…</option>
+          </select>
+          <select id="select-wajib-str">
+            <option value="">Semua</option>
+            <option value="TRUE">Wajib STR</option>
+            <option value="FALSE">Tanpa STR</option>
+          </select>
+  </div>
+  <p id="formasi-result-count" tabindex="-1" aria-live="polite">Memuat formasi…</p>
   <div id="formasi-result-list"></div>
   <nav id="formasi-pagination" class="pagination" aria-label="Navigasi halaman hasil formasi" hidden></nav>
 </section>

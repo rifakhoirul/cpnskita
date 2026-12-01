@@ -197,7 +197,11 @@
     var listEl = document.getElementById('formasi-result-list');
     if (!listEl) return;
     if (!items.length) {
-      listEl.innerHTML = '<p class="empty-state">Tidak ada formasi yang cocok dengan filtermu. Coba kurangi filter atau longgarkan kata kunci pencarian.</p>';
+      listEl.innerHTML = '<div class="formasi-empty">' +
+        '<p>Tidak ada formasi yang cocok. Coba kata kunci lain, atau kurangi filter yang aktif.</p>' +
+        '<button type="button" class="btn btn-ghost" id="btn-empty-clear-filter">Hapus semua filter</button>' +
+        '<p class="formasi-empty-link"><a href="https://sscasn.bkn.go.id" rel="noopener">Cek daftar lengkap di portal SSCASN</a></p>' +
+        '</div>';
       bindFormasiToggle(listEl);
       return;
     }
@@ -463,6 +467,8 @@
       LAST_SEARCH_SIG = sig;
       trackEvent('formasi_searched', { source: 'index', item_count: out.length });
     }
+    /* CP-011: chip aktif, badge filter, saran, offset sticky */
+    renderFormasiActiveChips();
   }
 
   function renderFormasiError() {
@@ -659,6 +665,391 @@
     }
   }
 
+  /* ================= CP-011: Pencari Formasi mobile-first ================= */
+
+  var FORMASI_DEBOUNCE_MS = 300;
+  var __formasiEngine = null;
+  var __formasiSheetOpen = false;
+  var __formasiSheetLastFocus = null;
+  var __formasiSearchTimer = null;
+  var FORMASI_STOPWORDS = { dan: 1, atau: 1, dari: 1, untuk: 1, pada: 1, dengan: 1, ahli: 1, pertama: 1, madya: 1, muda: 1, utama: 1, terampil: 1, mahir: 1, pemula: 1 };
+
+  function fmtTanggalIDCp011(iso) {
+    if (!iso || typeof iso !== 'string') return '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    if (!m) return iso;
+    var bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    return String(parseInt(m[3], 10)) + ' ' + bulan[parseInt(m[2], 10) - 1] + ' ' + m[1];
+  }
+
+  function computeFormasiStats(data) {
+    var fs = (data && data.formasi) || [];
+    var insts = {};
+    for (var i = 0; i < fs.length; i++) insts[fs[i].instansi] = true;
+    var meta = (data && data._meta) || {};
+    return {
+      entries: fs.length,
+      instansiCount: Object.keys(insts).length,
+      dateText: fmtTanggalIDCp011(meta.dibuat || meta.tanggal || meta.tanggal_diperbarui || '')
+    };
+  }
+
+  function formatFormasiInfoText(stats) {
+    return stats.entries + ' entri dari ' + stats.instansiCount + ' instansi';
+  }
+
+  function getPopularSuggestions(data, limit) {
+    limit = limit || 5;
+    var fs = (data && data.formasi) || [];
+    var counts = {};
+    for (var i = 0; i < fs.length; i++) {
+      var f = fs[i];
+      var src = [(f.jabatan || ''), (f.pendidikan_jurusan || []).join(' ')].join(' ');
+      var toks = src.toLowerCase().split(/[^a-z0-9]+/);
+      var inEntry = {};
+      for (var j = 0; j < toks.length; j++) {
+        var t = toks[j];
+        if (t.length < 4 || FORMASI_STOPWORDS[t] || inEntry[t]) continue;
+        inEntry[t] = 1;
+        counts[t] = (counts[t] || 0) + 1;
+      }
+    }
+    return Object.keys(counts)
+      .sort(function (a, b) { return counts[b] - counts[a] || (a < b ? -1 : 1); })
+      .slice(0, limit);
+  }
+
+  function activeFilterCount(filters) {
+    var n = 0;
+    if ((filters.query || '').trim()) n++;
+    if (filters.jenjang) n++;
+    if (filters.instansi) n++;
+    if (filters.wajibStr) n++;
+    return n;
+  }
+
+  function buildSheetFilters(draft) {
+    return {
+      query: draft.query || '',
+      jenjang: draft.jenjang || '',
+      instansi: draft.instansi || '',
+      wajibStr: draft.wajibStr || '',
+      sortBy: draft.sortBy || 'kuota_desc'
+    };
+  }
+
+  function readFormasiFilters() {
+    var get = function (id) { return document.getElementById(id); };
+    return {
+      query: get('input-search-formasi') ? get('input-search-formasi').value : '',
+      jenjang: get('select-jenjang') ? get('select-jenjang').value : '',
+      instansi: get('select-instansi') ? get('select-instansi').value : '',
+      wajibStr: get('select-wajib-str') ? get('select-wajib-str').value : '',
+      sortBy: get('select-sort-formasi') ? get('select-sort-formasi').value : 'kuota_desc'
+    };
+  }
+
+  function renderFormasiActiveChips() {
+    var sticky = document.getElementById('formasi-sticky');
+    var header = document.getElementById('app-header');
+    if (sticky && header) sticky.style.top = header.offsetHeight + 'px';
+    var chipsEl = document.getElementById('formasi-active-chips');
+    var badge = document.getElementById('formasi-filter-badge');
+    var sugEl = document.getElementById('formasi-suggestions');
+    var clearBtn = document.getElementById('btn-clear-search-formasi');
+    if (!chipsEl) return;
+    var f = readFormasiFilters();
+    var q = (f.query || '').trim();
+    if (clearBtn) clearBtn.hidden = !q;
+    var chips = [];
+    if (q) chips.push({ key: 'query', label: '\u201C' + q + '\u201D', aria: 'Hapus filter kata kunci ' + q });
+    if (f.jenjang) chips.push({ key: 'jenjang', label: f.jenjang, aria: 'Hapus filter jenjang ' + f.jenjang });
+    if (f.instansi) chips.push({ key: 'instansi', label: f.instansi, aria: 'Hapus filter instansi ' + f.instansi });
+    if (f.wajibStr) chips.push({ key: 'str', label: f.wajibStr === 'TRUE' ? 'Wajib STR' : 'Tanpa STR', aria: 'Hapus filter syarat STR' });
+    if (badge) {
+      var n = chips.length;
+      badge.hidden = n === 0;
+      badge.textContent = n === 0 ? '' : String(n);
+      badge.setAttribute('aria-label', n + ' filter aktif');
+    }
+    if (sugEl) {
+      if (n === 0 && FORMASI_DATA_REF && FORMASI_DATA_REF.formasi && FORMASI_DATA_REF.formasi.length) {
+        sugEl.hidden = false;
+        sugEl.innerHTML = '<span class="formasi-suggestions-label">Pencarian populer:</span>' +
+          getPopularSuggestions(FORMASI_DATA_REF).map(function (t) {
+            return '<button type="button" class="chip formasi-suggestion" data-suggest="' + esc(t) + '" aria-label="Cari kata kunci ' + esc(t) + '">' + esc(t) + '</button>';
+          }).join('');
+      } else {
+        sugEl.hidden = true;
+        sugEl.innerHTML = '';
+      }
+    }
+    var html = chips.map(function (ch) {
+      return '<button type="button" class="chip formasi-chip formasi-chip-active" data-clear-filter="' + ch.key + '" aria-label="' + esc(ch.aria) + '">' + esc(ch.label) + ' <span aria-hidden="true">\u00D7</span></button>';
+    });
+    if (chips.length > 1) {
+      html.push('<button type="button" class="chip formasi-chip formasi-chip-all" data-clear-filter="all" aria-label="Hapus semua filter">Hapus semua</button>');
+    }
+    chipsEl.hidden = html.length === 0;
+    chipsEl.innerHTML = html.join('');
+  }
+
+  function renderFormasiInfo(data) {
+    var stats = computeFormasiStats(data);
+    var stEl = document.getElementById('formasi-info-stats');
+    var upEl = document.getElementById('formasi-updated');
+    if (stEl) stEl.textContent = formatFormasiInfoText(stats);
+    if (upEl) upEl.textContent = 'Data formasi disusun: ' + stats.dateText;
+  }
+
+  function buildFormasiSheetControls() {
+    var jenEl = document.getElementById('formasi-jenjang-chips');
+    var insEl = document.getElementById('formasi-instansi-chips');
+    var strEl = document.getElementById('formasi-str-chips');
+    if (!jenEl || !insEl || !strEl || jenEl.childElementCount) return;
+    var html = ['<button type="button" class="chip formasi-chip-opt" data-group="jenjang" data-value="">Semua</button>'];
+    var jsel = document.getElementById('select-jenjang');
+    if (jsel) {
+      Array.prototype.forEach.call(jsel.options, function (o) {
+        if (o.value) html.push('<button type="button" class="chip formasi-chip-opt" data-group="jenjang" data-value="' + esc(o.value) + '">' + esc(o.text) + '</button>');
+      });
+    }
+    jenEl.innerHTML = html.join('');
+    var ihtml = ['<button type="button" class="chip formasi-chip-opt" data-group="instansi" data-value="">Semua</button>'];
+    var isel = document.getElementById('select-instansi');
+    if (isel) {
+      Array.prototype.forEach.call(isel.options, function (o) {
+        if (o.value) ihtml.push('<button type="button" class="chip formasi-chip-opt" data-group="instansi" data-value="' + esc(o.value) + '">' + esc(o.text) + '</button>');
+      });
+    }
+    insEl.innerHTML = ihtml.join('');
+    var searchInp = document.getElementById('formasi-instansi-search');
+    if (searchInp) searchInp.hidden = insEl.childElementCount <= 8;
+    strEl.innerHTML =
+      '<button type="button" class="chip formasi-chip-opt" data-group="str" data-value="">Semua</button>' +
+      '<button type="button" class="chip formasi-chip-opt" data-group="str" data-value="TRUE">Wajib STR</button>' +
+      '<button type="button" class="chip formasi-chip-opt" data-group="str" data-value="FALSE">Tanpa STR</button>';
+  }
+
+  function syncSheetChipsFromSelects() {
+    var sheet = document.getElementById('formasi-filter-sheet');
+    if (!sheet) return;
+    var map = { jenjang: 'select-jenjang', instansi: 'select-instansi', str: 'select-wajib-str' };
+    Object.keys(map).forEach(function (group) {
+      var sel = document.getElementById(map[group]);
+      var val = sel ? sel.value : '';
+      Array.prototype.forEach.call(sheet.querySelectorAll('.formasi-chip-opt[data-group="' + group + '"]'), function (b) {
+        b.classList.toggle('selected', (b.getAttribute('data-value') || '') === val);
+      });
+    });
+  }
+
+  function readSheetDraft() {
+    var d = { jenjang: '', instansi: '', wajibStr: '' };
+    var sheet = document.getElementById('formasi-filter-sheet');
+    if (!sheet) return d;
+    Array.prototype.forEach.call(sheet.querySelectorAll('.formasi-chip-opt.selected'), function (b) {
+      var g = b.getAttribute('data-group');
+      var v = b.getAttribute('data-value') || '';
+      if (g === 'jenjang') d.jenjang = v;
+      else if (g === 'instansi') d.instansi = v;
+      else if (g === 'str') d.wajibStr = v;
+    });
+    return d;
+  }
+
+  function updateSheetCount() {
+    var btn = document.getElementById('formasi-sheet-apply');
+    if (!btn || !__formasiEngine || !FORMASI_DATA_REF) return;
+    var n = __formasiEngine.filterFormasi(FORMASI_DATA_REF.formasi, buildSheetFilters(readSheetDraft())).length;
+    btn.textContent = 'Tampilkan ' + formatIdNumber(n) + ' formasi';
+  }
+
+  function openFormasiSheet() {
+    var sheet = document.getElementById('formasi-filter-sheet');
+    var btn = document.getElementById('btn-filter-formasi');
+    if (!sheet || !btn || __formasiSheetOpen) return;
+    buildFormasiSheetControls();
+    syncSheetChipsFromSelects();
+    __formasiSheetOpen = true;
+    __formasiSheetLastFocus = document.activeElement;
+    sheet.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    updateSheetCount();
+    var first = sheet.querySelector('.formasi-sheet-close');
+    if (first) first.focus();
+  }
+
+  function closeFormasiSheet(apply) {
+    var sheet = document.getElementById('formasi-filter-sheet');
+    var btn = document.getElementById('btn-filter-formasi');
+    if (!sheet) return;
+    if (apply && FORMASI_DATA_REF) {
+      var draft = readSheetDraft();
+      var set = function (id, v) { var el = document.getElementById(id); if (el) el.value = v; };
+      set('select-jenjang', draft.jenjang);
+      set('select-instansi', draft.instansi);
+      set('select-wajib-str', draft.wajibStr);
+      if (__formasiEngine) applyFilters(FORMASI_DATA_REF, __formasiEngine);
+    }
+    sheet.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    __formasiSheetOpen = false;
+    var t = __formasiSheetLastFocus;
+    if (t && t.focus) t.focus();
+  }
+
+  function initFormasiUI(engine, dataPromise) {
+    __formasiEngine = engine;
+    var form = document.getElementById('formasi-search');
+    var input = document.getElementById('input-search-formasi');
+    var applyNow = function (keepPage) {
+      dataPromise.then(function (d) { applyFilters(d, engine, keepPage); });
+    };
+
+    if (input) {
+      /* CP-011: debounce 300ms saat mengetik; halaman tidak direset, fokus tetap di input */
+      input.addEventListener('input', function () {
+        if (__formasiSearchTimer) clearTimeout(__formasiSearchTimer);
+        __formasiSearchTimer = setTimeout(function () { applyNow(true); }, FORMASI_DEBOUNCE_MS);
+      });
+      input.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          if (__formasiSearchTimer) { clearTimeout(__formasiSearchTimer); __formasiSearchTimer = null; }
+          applyNow(false);
+          input.blur();
+          formasiFocusListTop();
+        }
+      });
+    }
+    if (form) {
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        applyNow(false);
+        if (input) input.blur();
+        formasiFocusListTop();
+      });
+    }
+    var clearBtn = document.getElementById('btn-clear-search-formasi');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        if (input) input.value = '';
+        applyNow(false);
+        if (input) input.focus();
+      });
+    }
+    var sugEl = document.getElementById('formasi-suggestions');
+    if (sugEl) {
+      sugEl.addEventListener('click', function (ev) {
+        var b = ev.target.closest && ev.target.closest('[data-suggest]');
+        if (!b) return;
+        if (input) input.value = b.getAttribute('data-suggest');
+        applyNow(false);
+        formasiFocusListTop();
+      });
+    }
+    var chipsEl = document.getElementById('formasi-active-chips');
+    if (chipsEl) {
+      chipsEl.addEventListener('click', function (ev) {
+        var b = ev.target.closest && ev.target.closest('[data-clear-filter]');
+        if (!b) return;
+        var key = b.getAttribute('data-clear-filter');
+        var set = function (id, v) { var el = document.getElementById(id); if (el) el.value = v; };
+        if (key === 'query' && input) input.value = '';
+        if (key === 'jenjang' || key === 'all') set('select-jenjang', '');
+        if (key === 'instansi' || key === 'all') set('select-instansi', '');
+        if (key === 'str' || key === 'all') set('select-wajib-str', '');
+        applyNow(false);
+      });
+    }
+    var btnFilter = document.getElementById('btn-filter-formasi');
+    if (btnFilter) {
+      btnFilter.addEventListener('click', function () {
+        if (__formasiSheetOpen) closeFormasiSheet(false); else openFormasiSheet();
+      });
+    }
+    var sheet = document.getElementById('formasi-filter-sheet');
+    if (sheet) {
+      sheet.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (t.id === 'btn-close-formasi-sheet' || t.id === 'formasi-sheet-backdrop') { closeFormasiSheet(false); return; }
+        if (t.id === 'formasi-sheet-apply') { closeFormasiSheet(true); return; }
+        var chip = t.closest && t.closest('.formasi-chip-opt');
+        if (chip) {
+          var group = chip.getAttribute('data-group');
+          Array.prototype.forEach.call(sheet.querySelectorAll('.formasi-chip-opt[data-group="' + group + '"]'), function (b) {
+            b.classList.toggle('selected', b === chip);
+          });
+          updateSheetCount();
+        }
+      });
+      sheet.addEventListener('input', function (ev) {
+        if (!ev.target || ev.target.id !== 'formasi-instansi-search') return;
+        var qv = ev.target.value.toLowerCase();
+        Array.prototype.forEach.call(sheet.querySelectorAll('#formasi-instansi-chips .formasi-chip-opt'), function (b) {
+          if (b.getAttribute('data-value') === '') { b.hidden = false; return; }
+          b.hidden = !!qv && b.textContent.toLowerCase().indexOf(qv) === -1;
+        });
+      });
+    }
+    var btnResetSheet = document.getElementById('btn-reset-filter');
+    if (btnResetSheet) {
+      btnResetSheet.addEventListener('click', function () {
+        if (input) input.value = '';
+        ['select-jenjang', 'select-instansi', 'select-wajib-str', 'select-sort-formasi'].forEach(function (id) {
+          var s = document.getElementById(id); if (s) s.value = '';
+        });
+        closeFormasiSheet(true);
+      });
+    }
+    document.addEventListener('keydown', function (ev) {
+      if (!__formasiSheetOpen) return;
+      if (ev.key === 'Escape') { ev.preventDefault(); closeFormasiSheet(false); return; }
+      if (ev.key !== 'Tab') return;
+      var sh = document.getElementById('formasi-filter-sheet');
+      if (!sh) return;
+      var focusables = Array.prototype.filter.call(
+        sh.querySelectorAll('button, input, select, a[href], [tabindex]'),
+        function (el) { return el.offsetParent !== null && !el.disabled; }
+      );
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (ev.shiftKey && (document.activeElement === first || !sh.contains(document.activeElement))) {
+        ev.preventDefault(); last.focus();
+      } else if (!ev.shiftKey && (document.activeElement === last || !sh.contains(document.activeElement))) {
+        ev.preventDefault(); first.focus();
+      }
+    });
+    var infoBtn = document.getElementById('formasi-info-toggle');
+    if (infoBtn) {
+      infoBtn.addEventListener('click', function () {
+        var det = document.getElementById('formasi-info-detail');
+        if (!det) return;
+        var willOpen = det.hidden;
+        det.hidden = !willOpen;
+        infoBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        infoBtn.textContent = willOpen ? 'Detail \u25B4' : 'Detail \u25BE';
+      });
+    }
+    var listEl = document.getElementById('formasi-result-list');
+    if (listEl) {
+      listEl.addEventListener('click', function (ev) {
+        if (ev.target && ev.target.id === 'btn-empty-clear-filter') {
+          if (input) input.value = '';
+          ['select-jenjang', 'select-instansi', 'select-wajib-str'].forEach(function (id) {
+            var s = document.getElementById(id); if (s) s.value = '';
+          });
+          applyNow(false);
+        }
+      });
+    }
+    var sticky = document.getElementById('formasi-sticky');
+    var header = document.getElementById('app-header');
+    if (sticky && header) sticky.style.top = header.offsetHeight + 'px';
+  }
+
   function init(engine) {
     engine = engine || (typeof window !== 'undefined' ? window.CPNSEngine : null);
     if (!engine) return;
@@ -681,22 +1072,26 @@
 
     var dataPromise = loadFormasiData(engine);
     dataPromise.then(function (d) {
+      renderFormasiInfo(d);           /* CP-011: hitung entri/instansi dari data */
+      buildFormasiSheetControls();    /* CP-011: chip filter bottom sheet */
       applyFilters(d, engine, true);
       initPaginationNav(engine, d);
     }).catch(function () { renderFormasiError(); });
 
-    var ids = ['input-search-formasi', 'select-jenjang', 'select-instansi',
+    /* CP-011: pencarian debounced + tombol Cari/sheet/chip dikendalikan initFormasiUI */
+    var filterIds = ['select-jenjang', 'select-instansi',
       'select-wajib-str', 'select-sort-formasi'];
-    ids.forEach(function (id) {
+    filterIds.forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener('input', function () {
         dataPromise.then(function (d) { applyFilters(d, engine); });
       });
     });
+    initFormasiUI(engine, dataPromise);
     var btnReset = document.getElementById('btn-reset-filter');
     if (btnReset) {
       btnReset.addEventListener('click', function () {
-        ids.forEach(function (id) {
+        ['input-search-formasi'].concat(filterIds).forEach(function (id) {
           var el = document.getElementById(id);
           if (el) el.value = '';
         });
@@ -736,6 +1131,11 @@
     getPageWindow: getPageWindow,
     formatIdNumber: formatIdNumber,
     formatPageRange: formatPageRange,
+    computeFormasiStats: computeFormasiStats,
+    formatFormasiInfoText: formatFormasiInfoText,
+    getPopularSuggestions: getPopularSuggestions,
+    activeFilterCount: activeFilterCount,
+    buildSheetFilters: buildSheetFilters,
     init: init
   };
 });

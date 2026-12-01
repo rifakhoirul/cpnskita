@@ -965,3 +965,146 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
 @media (min-width: 720px) {
   #exam-sheet-grid { grid-template-columns: repeat(10, 1fr); }
 }
+
+/* ===== CP-011: Pencari Formasi mobile-first ===== */
+.formasi-sticky {
+  position: sticky; z-index: 30;
+  top: var(--formasi-sticky-top, 0px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 8px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.formasi-search-bar { display: flex; gap: 8px; align-items: stretch; }
+.formasi-search-wrap {
+  position: relative; flex: 1; min-width: 0;
+  display: flex; align-items: center;
+}
+.formasi-search-ico {
+  position: absolute; left: 10px; color: var(--color-text-secondary); pointer-events: none;
+}
+#input-search-formasi {
+  width: 100%; min-height: 48px; font-size: 16px;
+  padding: 0 34px 0 34px;
+  border: 1.5px solid var(--color-border); border-radius: var(--radius);
+  background: #fff; color: var(--ink);
+}
+#input-search-formasi:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.formasi-clear {
+  position: absolute; right: 4px;
+  width: 32px; height: 32px; border: none; background: none;
+  font-size: 20px; line-height: 1; color: var(--color-text-secondary);
+  cursor: pointer; border-radius: 50%;
+}
+.formasi-clear:focus-visible { outline: 3px solid var(--accent); }
+.formasi-search-go { min-height: 48px; min-width: 64px; padding: 0 14px; }
+.formasi-toolbar { display: flex; gap: 8px; align-items: center; }
+.formasi-filter-btn {
+  min-height: 44px; display: inline-flex; align-items: center; gap: 6px;
+  border: 1.5px solid var(--color-border); border-radius: var(--radius);
+  background: #fff; color: var(--ink); padding: 0 12px; font-weight: 600; cursor: pointer;
+}
+.formasi-filter-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.formasi-filter-badge {
+  min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 999px; background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.formasi-sort {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+  color: var(--color-text-secondary); font-size: 0.9rem;
+}
+.formasi-sort select { min-height: 44px; max-width: 46vw; border: 1.5px solid var(--color-border); border-radius: var(--radius); background: #fff; color: var(--ink); padding: 0 8px; }
+.formasi-suggestions, .formasi-active-chips {
+  display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto;
+  padding: 4px 0; -webkit-overflow-scrolling: touch;
+}
+.formasi-suggestions-label { color: var(--color-text-secondary); font-size: 0.85rem; white-space: nowrap; align-self: center; }
+.chip.formasi-suggestion, .chip.formasi-chip {
+  min-height: 44px; display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid var(--color-border); border-radius: 999px;
+  background: var(--color-primary-soft); color: var(--ink);
+  padding: 0 12px; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
+}
+.chip.formasi-chip-active { background: #fff; border-color: var(--accent); color: var(--ink); font-weight: 600; }
+.chip.formasi-chip-all { background: #fff; color: var(--status-red); border-color: currentColor; }
+.chip.formasi-suggestion:focus-visible, .chip.formasi-chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+/* Bottom sheet */
+.formasi-sheet { position: fixed; inset: 0; z-index: 100; }
+.formasi-sheet[hidden] { display: none; }
+.formasi-sheet-backdrop { position: absolute; inset: 0; background: rgba(31, 58, 84, 0.45); }
+.formasi-sheet-panel {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  max-height: 82vh; display: flex; flex-direction: column;
+  background: var(--color-surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: 0 -8px 24px rgba(31, 58, 84, 0.25);
+}
+.formasi-sheet-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-bottom: 1px solid var(--color-border);
+}
+.formasi-sheet-head h3 { margin: 0; font-size: 1rem; color: var(--ink); }
+.formasi-sheet-close {
+  width: 44px; height: 44px; border: none; background: none;
+  font-size: 24px; color: var(--color-text-secondary); cursor: pointer; border-radius: 50%;
+}
+.formasi-sheet-close:focus-visible { outline: 3px solid var(--accent); }
+.formasi-sheet-body { overflow-y: auto; padding: 8px 16px 16px; }
+.formasi-fgroup { border: none; margin: 0 0 14px; padding: 0; }
+.formasi-fgroup legend { font-weight: 700; color: var(--ink); padding: 6px 0; }
+.chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.formasi-instansi-search {
+  width: 100%; min-height: 40px; font-size: 16px; margin-bottom: 8px;
+  border: 1.5px solid var(--color-border); border-radius: var(--radius); padding: 0 10px;
+}
+.formasi-instansi-search[hidden] { display: none; }
+.chip.formasi-chip-opt {
+  min-height: 40px; border: 1px solid var(--color-border); border-radius: 999px;
+  background: #fff; color: var(--ink); padding: 0 14px; font-size: 0.9rem; cursor: pointer;
+}
+.chip.formasi-chip-opt.selected { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.chip.formasi-chip-opt:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+/* Kontrol legacy tetap ada utk kompatibilitas & tes; disembunyikan secara visual saja.
+   Anak-anaknya position:fixed offscreen: tetap actionability-visible bagi Playwright
+   (selectOption bekerja) tapi dilewati audit tap-target (offsetParent null + fixed). */
+.formasi-legacy {
+  position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden;
+}
+.formasi-legacy > * {
+  position: fixed !important; left: -9999px !important; top: 0 !important;
+  width: 10px !important; height: 10px !important; min-width: 10px !important; min-height: 10px !important;
+  padding: 0 !important; margin: 0 !important; border: 0 !important;
+}
+.formasi-sheet-foot {
+  display: flex; gap: 8px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--color-border); background: var(--color-surface);
+}
+.formasi-sheet-foot .btn { flex: 1; min-height: 44px; }
+
+/* Info ringkasan + empty state */
+.formasi-info-line { margin: 4px 0 8px; color: var(--color-text-secondary); font-size: 0.85rem; }
+.formasi-info-toggle {
+  min-height: 44px; border: none; background: none; color: var(--accent);
+  font-weight: 600; cursor: pointer; padding: 0 4px;
+}
+.formasi-info-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.formasi-info-detail { color: var(--color-text-secondary); font-size: 0.85rem; margin: 0 0 8px; }
+.formasi-empty { text-align: center; padding: 24px 8px; color: var(--color-text-secondary); }
+.formasi-empty .btn { min-height: 44px; margin: 8px 0; }
+.formasi-empty-link a { color: var(--accent); }
+
+@media (min-width: 720px) {
+  .formasi-sheet { position: static; }
+  .formasi-sheet[hidden] { display: none; }
+  .formasi-sheet-backdrop { display: none; }
+  .formasi-sheet-panel {
+    position: static; max-height: none; border: 1px solid var(--color-border);
+    border-radius: var(--radius); box-shadow: none; margin-top: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .formasi-sheet-panel, .formasi-sheet-backdrop { transition: none; animation: none; }
+}

@@ -52,7 +52,7 @@ for (const viewport of [{ w: 375, h: 812 }, { w: 1280, h: 800 }]) {
     // Ganti filter → kembali ke halaman 1
     await page.goto('/?page=3', { waitUntil: 'networkidle' });
     await page.fill('#input-search-formasi', 'a');
-    await page.waitForTimeout(300);
+    await page.press('#input-search-formasi', 'Enter');
     await expect(page.locator('#formasi-result-count')).toContainText('Menampilkan 1–');
     await expect(page).not.toHaveURL(/page=/);
 
@@ -93,6 +93,6 @@ test('[375px] state kosong memberi saran', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await gotoBeranda(page);
   await page.fill('#input-search-formasi', 'zzz-tidak-ada-xyz');
-  await page.waitForTimeout(300);
+  await page.press('#input-search-formasi', 'Enter');
   await expect(page.locator('#formasi-result-count')).toContainText('Menampilkan 0 dari 0');
 });

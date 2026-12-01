@@ -53,6 +53,8 @@ test.describe('CP-003: formasi, countdown & checklist', () => {
     const firstGaji = await page.locator('#formasi-result-list .chip-gaji').first().innerText();
     expect(firstGaji).toMatch(/Rp \d/);
 
+    // CP-011: Reset ada di footer bottom sheet — buka sheet dulu
+    await page.click('#btn-filter-formasi');
     await page.click('#btn-reset-filter');
     await expect(page.locator('#formasi-result-count')).toContainText('dari 90 formasi');
   });
