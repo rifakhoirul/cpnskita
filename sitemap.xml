@@ -17,6 +17,10 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://cpns.cvkita.id/paket.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://cpns.cvkita.id/privacy.html</loc>
     <changefreq>yearly</changefreq>
   </url>

@@ -1269,3 +1269,57 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
   /* Desktop: konten checklist tetap satu kolom, maks ~720px (main sudah 720px) */
   .chk-progress { top: 109px; } /* di bawah header desktop (brand + tab-nav) */
 }
+
+/* ===== CP-013 — paket.html + kartu harga ringkas beranda ===== */
+.paket-price-big {
+  font-size: 28px; font-weight: 800; color: var(--ink);
+  font-variant-numeric: tabular-nums; margin: 0 0 4px;
+}
+.paket-price-sub { font-size: 14px; color: var(--ink); margin: 0 0 16px; }
+.paket-benefits { list-style: none; margin: 0 0 16px; padding: 0; }
+.paket-benefits li { position: relative; padding: 4px 0 4px 28px; font-size: 14px; color: var(--ink); }
+.paket-benefits li::before {
+  content: "\2713"; position: absolute; left: 0; top: 4px;
+  color: var(--status-green, #15803D); font-weight: 800;
+}
+.paket-buy-btn { height: 48px; line-height: 48px; padding: 0 16px; }
+.paket-activate-line { font-size: 14px; margin: 12px 0 0; }
+.paket-activate-line a { color: var(--accent); font-weight: 600; }
+.paket-trust-row { font-size: 12px; color: var(--ink); margin: 16px 0 0; line-height: 1.5; }
+.paket-compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.paket-compare-table th, .paket-compare-table td {
+  text-align: left; padding: 8px 8px; border-bottom: 1px solid #DBE4EC; color: var(--ink);
+  vertical-align: top;
+}
+.paket-compare-table th { font-weight: 800; }
+.paket-detail-list { list-style: none; margin: 0; padding: 0; }
+.paket-detail-btn {
+  width: 100%; min-height: 44px; text-align: left; padding: 10px 8px;
+  background: none; border: none; border-bottom: 1px solid #DBE4EC;
+  font: inherit; font-weight: 600; color: var(--ink); cursor: pointer;
+}
+.paket-detail-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.paket-detail-panel { padding: 8px 8px 12px; font-size: 14px; color: var(--ink); border-bottom: 1px solid #DBE4EC; }
+.paket-detail-list > li:last-child .paket-detail-panel { border-bottom: none; }
+.paket-sticky-cta {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: var(--paper); border-top: 1px solid #DBE4EC;
+}
+.paket-sticky-cta .paket-buy-btn { max-width: 560px; margin: 0 auto; display: block; }
+@media (min-width: 720px) {
+  .paket-sticky-cta .paket-buy-btn { margin: 0 auto; }
+}
+/* Kartu harga ringkas beranda (maks ~220px) */
+.paket-mini-card { padding: 16px; }
+.paket-mini-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 8px;
+}
+.paket-mini-price { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
+.paket-mini-benefits { list-style: none; margin: 0 0 12px; padding: 0; font-size: 13px; color: var(--ink); }
+.paket-mini-benefits li { padding: 2px 0; }
+
+/* paket.html desktop: satu kolom tengah maks 560px */
+@media (min-width: 720px) {
+  body.paket main { max-width: 560px; margin: 0 auto; }
+}
