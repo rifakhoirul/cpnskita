@@ -21,7 +21,7 @@
     'Nama & tanggal lahir pada KTP konsisten dengan transkrip nilai',
     'e-Meterai Rp\u00A010.000 terpasang di Surat Lamaran & Surat Pernyataan',
     'Format & ukuran berkas PDF/JPG sesuai batas SSCASN',
-    'Transkrip nilai siap diunggah (2026: pengganti ijazah terpisah)',
+    'Transkrip nilai siap diunggah (2026: cukup transkrip, tanpa ijazah — siaran pers BKN)',
     'STR aktif untuk pelamar Tenaga Kesehatan (Nakes)'
   ];
 
