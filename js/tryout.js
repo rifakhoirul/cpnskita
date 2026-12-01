@@ -253,3 +253,42 @@
 
   return { init: init, scoreExam: scoreExam, fmtClock: fmtClock, LS_KEY: LS_KEY, DURATION_S: DURATION_S, trackEvent: trackEvent };
 });
+
+/* ---- CP-008 additive UI wiring (segmented control + disclosures). Tidak mengubah fungsi existing. ---- */
+(function () {
+  if (typeof document === 'undefined') return;
+  function boot() {
+    var segs = [document.getElementById('seg-cat'), document.getElementById('seg-calc')];
+    var radios = [document.getElementById('tab-mode-cat'), document.getElementById('tab-mode-calc')];
+    function select(i) {
+      segs.forEach(function (s, j) {
+        if (!s) return;
+        s.setAttribute('aria-selected', j === i ? 'true' : 'false');
+        s.tabIndex = j === i ? 0 : -1;
+      });
+      if (radios[i]) { radios[i].checked = true; radios[i].dispatchEvent(new Event('change', { bubbles: true })); }
+    }
+    segs.forEach(function (s, i) {
+      if (!s) return;
+      s.addEventListener('click', function () { select(i); });
+      s.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var n = (i + (e.key === 'ArrowRight' ? 1 : segs.length - 1)) % segs.length;
+          select(n); segs[n].focus();
+        }
+      });
+    });
+    document.querySelectorAll('.disc-btn[data-target]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var panel = document.getElementById(btn.getAttribute('data-target'));
+        if (!panel) return;
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        panel.hidden = open;
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

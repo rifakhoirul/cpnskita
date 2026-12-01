@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mini TryOut SKD — CPNS Kita</title>
-  <meta name="description" content="Mini TryOut CAT SKD orisinal 30 soal (9 TWK, 10 TIU, 11 TKP), timer 27 menit, kalkulator Passing Grade KepmenPANRB 674/2026, cek kelayakan nilai SKD 2024.">
+  <meta name="description" content="Mini TryOut CAT SKD orisinal 30 soal terinspirasi format CAT SKD, timer 27 menit, kalkulator Passing Grade KepmenPANRB 674/2026, cek kelayakan nilai SKD 2024.">
     <link rel="canonical" href="https://cpns.cvkita.id/tryout.html>
   <meta property="og:site_name" content="CPNS Kita">
   <meta property="og:type" content="website">
@@ -12,12 +12,15 @@
   <meta property="og:description" content="Cari formasi CPNS 2026 dan hindari TMS dengan checklist berkas yang teliti.">
   <meta property="og:url" content="https://cpns.cvkita.id/">
   <meta property="og:locale" content="id_ID">
-  <link rel="stylesheet" href="css/styles.css?v=11">
+  <link rel="stylesheet" href="css/styles.css?v=12">
 <noscript>Halaman ini membutuhkan JavaScript untuk fitur interaktif. Jadwal inti: pendaftaran dibuka 27 Nov 2026 via sscasn.bkn.go.id; ditutup 21 Des 2026 (Surat Kepala BKN 7758/B-KS.04.01/SD/K/2026); SKD 2–21 Feb 2027; jadwal &amp; lokasi diumumkan 27 Jan – 1 Feb 2027 lewat SSCASN.</noscript>
 </head>
 <body>
 <header id="app-header">
-  <a class="brand" href="index.html">CPNS<span class="brand-sub">&nbsp;Kita</span></a>
+  <div class="head-row">
+    <a class="brand" href="index.html">CPNS<span class="brand-sub">&nbsp;Kita</span></a>
+    <span class="badge badge-warning">CPNS 2026</span>
+  </div>
   <nav class="tab-nav" aria-label="Navigasi utama">
     <a href="index.html">Formasi</a>
     <a href="tryout.html" aria-current="page">TryOut</a>
@@ -27,18 +30,34 @@
 
 <main>
 <h1>Simulasi Mini (30 soal)</h1>
-
-<div class="toggle-row" role="group" aria-label="Pilih mode">
-  <label for="tab-mode-cat"><input type="radio" id="tab-mode-cat" name="mode" checked> Simulasi Mini CAT 30 Soal</label>
-  <label for="tab-mode-calc"><input type="radio" id="tab-mode-calc" name="mode"> Cek Passing Grade &amp; SKD 2024</label>
+<p class="intro-short" id="tryout-intro">30 soal orisinal terinspirasi format CAT SKD — timer 27 menit, skor TWK+TIU+TKP. Skor adalah estimasi dari 30 soal, bukan prediksi kelulusan.</p>
+<button type="button" class="disc-btn" id="btn-intro-more" data-target="tryout-intro-detail" aria-expanded="false" aria-controls="tryout-intro-detail">Selengkapnya &#9662;</button>
+<div class="disc-panel" id="tryout-intro-detail" hidden>
+  <p>Navigasi nomor soal, tandai ragu-ragu, dan semua subtes (TWK, TIU, TKP) ikut dihitung lalu dikonversi ke skala penuh di hasil. Dikerjakan langsung di browser.</p>
+  <p><strong>Disclaimer estimasi:</strong> skor skala penuh hanyalah <strong>estimasi</strong> yang diperoleh dari 30 soal — SKD asli berisi 110 soal. Hasil ini <strong>bukan prediksi kelulusan</strong>.</p>
 </div>
 
+<div class="segmented" role="tablist" aria-label="Pilih mode">
+  <button type="button" role="tab" id="seg-cat" class="seg-btn" aria-selected="true" aria-controls="cat-intro-cat-panel">Mini CAT</button>
+  <button type="button" role="tab" id="seg-calc" class="seg-btn" aria-selected="false" tabindex="-1" aria-controls="calc-skd-panel">Cek Nilai SKD</button>
+</div>
+<!-- radio mode asli dipertahankan (logika tryout.js tidak berubah); dikendalikan segmented control -->
+<input type="radio" id="tab-mode-cat" name="mode" checked class="mode-radio" aria-hidden="true" tabindex="-1">
+<input type="radio" id="tab-mode-calc" name="mode" class="mode-radio" aria-hidden="true" tabindex="-1">
+
 <div class="card" id="cat-intro-card">
-  <p>30 soal orisinal mengikuti pola CAT SKD: 9 TWK, 10 TIU, 11 TKP. Timer 27 menit, navigasi nomor soal, tandai ragu-ragu. TWK, TIU, dan TKP semuanya ikut dihitung dan ditampilkan di hasil. Dikerjakan langsung di browser.</p>
-  <p class="notice"><strong>Disclaimer estimasi:</strong> skor skala penuh hanyalah <strong>estimasi</strong> yang diperoleh dari 30 soal — SKD asli berisi 110 soal. Hasil ini <strong>bukan prediksi kelulusan</strong>.</p>
-  <div class="breakdown-row"><span class="label">1 set percobaan</span><span class="badge badge-success">GRATIS</span></div>
-  <div class="breakdown-row"><span class="label">Akses penuh 5 kuota tryout + audit berkas</span><span class="money-value">Rp 29.000</span></div>
-  <button class="btn" id="btn-start-cat">Mulai Mini CAT</button>
+  <div class="chips" aria-label="Format mini CAT">
+    <span class="chip">30 soal</span>
+    <span class="chip">27 menit</span>
+    <span class="chip">TWK+TIU+TKP</span>
+  </div>
+  <div class="access-row"><span class="label">1 set percobaan</span><span class="badge badge-success">Gratis</span></div>
+  <div class="access-row">
+    <span class="label">Paket penuh — audit berkas AI <strong>5 berkas</strong><br><span class="sub-label">Kuota untuk audit berkas; Mini CAT selalu gratis.</span></span>
+    <span class="access-price">Rp 29.000</span>
+  </div>
+  <button class="btn btn-block" id="btn-start-cat">Mulai Mini CAT</button>
+  <a class="btn btn-ghost btn-block" href="audit-berkas.html#paywall-card">Beli akses</a>
 </div>
 
 <div class="card" id="cat-exam-panel" hidden>
@@ -56,7 +75,7 @@
     <button class="btn btn-ghost" id="btn-flag-q">Ragu-Ragu</button>
     <button class="btn" id="btn-next-q">Berikutnya &#8594;</button>
   </div>
-  <button class="btn" id="btn-finish-cat">Selesai &amp; Hitung Skor</button>
+  <button class="btn btn-block" id="btn-finish-cat">Selesai &amp; Hitung Skor</button>
   <h2>Navigasi nomor soal (CAT)</h2>
   <div id="cat-nav-grid" role="group" aria-label="Navigasi nomor soal 1 sampai 30"></div>
 </div>
@@ -72,17 +91,26 @@
   <p id="cat-result-note" class="notice"></p>
   <h3>Pembahasan</h3>
   <div id="cat-result-review"></div>
-  <button class="btn btn-ghost" id="btn-retry-cat">Ulangi Mini CAT</button>
+  <button class="btn btn-ghost btn-block" id="btn-retry-cat">Ulangi Mini CAT</button>
 </div>
 
 <div class="card" id="calc-skd-panel" hidden>
   <h2>Kalkulator Passing Grade 2026</h2>
   <p class="notice">Dasar hukum: <a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" rel="noopener">KepmenPANRB No. 674 Tahun 2026</a>, ditetapkan 20 November 2026 (MenPANRB Rini Widyantini), berlaku sejak tanggal ditetapkan (Diktum KEEMPAT). SKD berisi 110 soal: TWK 30, TIU 35, TKP 45; durasi 100 menit (130 menit bagi penyandang disabilitas sensorik netra) — Lampiran I hlm. 18. Nilai maksimal kumulatif 550: TWK 150 · TIU 175 · TKP 225 — Lampiran I hlm. 19. KepmenPANRB 406/2026 (TKP 156) hanya berlaku untuk seleksi sekolah kedinasan, bukan jalur ini.</p>
   <p class="notice">Batas nilai (Diktum KETIGA → Lampiran II, KepmenPANRB 674/2026): Kebutuhan umum — TWK 65 · TIU 80 · TKP 166. Khusus cum laude &amp; diaspora — kumulatif 311 dengan TIU 85. Khusus disabilitas &amp; putra/putri Papua — kumulatif 286 dengan TIU 60. Olahragawan berprestasi — nilai terendah pelamar kelompok tersebut. (Lampiran II, hlm. 23–24.)</p>
-  <div class="toggle-row"><label for="input-score-twk">Skor TWK (0–150)</label><input type="number" id="input-score-twk" inputmode="numeric" min="0" max="150" value="0"></div>
-  <div class="toggle-row"><label for="input-score-tiu">Skor TIU (0–175)</label><input type="number" id="input-score-tiu" inputmode="numeric" min="0" max="175" value="0"></div>
-  <div class="toggle-row"><label for="input-score-tkp">Skor TKP (0–225)</label><input type="number" id="input-score-tkp" inputmode="numeric" min="0" max="225" value="0"></div>
-  <div class="toggle-row">
+  <div class="field">
+    <label for="input-score-twk">Skor TWK (0–150)</label>
+    <input type="number" id="input-score-twk" inputmode="numeric" min="0" max="150" value="0">
+  </div>
+  <div class="field">
+    <label for="input-score-tiu">Skor TIU (0–175)</label>
+    <input type="number" id="input-score-tiu" inputmode="numeric" min="0" max="175" value="0">
+  </div>
+  <div class="field">
+    <label for="input-score-tkp">Skor TKP (0–225)</label>
+    <input type="number" id="input-score-tkp" inputmode="numeric" min="0" max="225" value="0">
+  </div>
+  <div class="field">
     <label for="select-skd-jalur">Jalur</label>
     <select id="select-skd-jalur">
       <option value="UMUM">Umum</option>
@@ -90,7 +118,7 @@
       <option value="DISABILITAS_PAPUA">Disabilitas / Papua</option>
     </select>
   </div>
-  <button class="btn" id="btn-evaluate-pg">Cek Kelulusan</button>
+  <button class="btn btn-block" id="btn-evaluate-pg">Cek Kelulusan</button>
   <p id="skd-pg-result" class="notice" aria-live="polite"></p>
   <h3>Cek Kelayakan Memakai Nilai SKD 2024</h3>
   <p>Nilai SKD 2024 bisa dipakai di seleksi 2026 hanya jika semua syarat ini terpenuhi: <strong>NIK sama</strong>, <strong>jenjang pendidikan sama</strong>, <strong>memenuhi nilai ambang batas SKD 2026</strong>, dan <strong>lulus seleksi administrasi</strong>. Peringatan resmi: peserta yang memakai nilai SKD 2024 tidak diperbolehkan mengikuti ujian SKD 2026. Dasar ketentuan: <a href="https://jdih.menpan.go.id" rel="noopener">KepmenPANRB No. 674 Tahun 2026 (JDIH KemenPANRB)</a>.</p>
@@ -99,7 +127,7 @@
     <div class="toggle-row"><label><input type="checkbox" id="chk-same-edu"> Jenjang pendidikan formasi sama</label></div>
     <div class="toggle-row"><label><input type="checkbox" id="chk-passed-admin"> Lolos administrasi CPNS 2026</label></div>
   </div>
-  <button class="btn btn-ghost" id="btn-check-2024">Cek Kelayakan Nilai SKD 2024</button>
+  <button class="btn btn-ghost btn-block" id="btn-check-2024">Cek Kelayakan Nilai SKD 2024</button>
   <p id="skd-2024-result" class="notice" aria-live="polite"></p>
 </div>
 
@@ -115,11 +143,11 @@
 </footer>
 
 <script src="js/cpns-engine.js?v=4"></script>
-<script src="js/tryout.js?v=2"></script>
+<script src="js/tryout.js?v=3"></script>
 <nav class="bottom-tab-bar" aria-label="Navigasi utama">
-  <a href="index.html">Formasi</a>
-  <a href="tryout.html" aria-current="page">TryOut</a>
-  <a href="audit-berkas.html">Audit</a>
+  <a href="index.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 7h7M6.5 10h7M6.5 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Formasi</span></a>
+  <a href="tryout.html" aria-current="page"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>TryOut</span></a>
+  <a href="audit-berkas.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5l6.5 2.6v4.4c0 4-2.7 6.9-6.5 8-3.8-1.1-6.5-4-6.5-8V5.1L10 2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Audit</span></a>
 </nav>
 </body>
 </html>

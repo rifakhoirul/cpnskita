@@ -452,3 +452,40 @@
     init: init
   };
 });
+
+/* ---- CP-008 additive UI wiring (file info + disclosures). Tidak mengubah fungsi existing. ---- */
+(function () {
+  if (typeof document === 'undefined') return;
+  function fmtSize(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+  function boot() {
+    var input = document.getElementById('input-pdf-file');
+    var info = document.getElementById('pdf-file-info');
+    var name = document.getElementById('pdf-file-name');
+    var size = document.getElementById('pdf-file-size');
+    var clear = document.getElementById('btn-pdf-file-clear');
+    if (input && info) {
+      input.addEventListener('change', function () {
+        var f = input.files && input.files[0];
+        if (!f) { info.hidden = true; return; }
+        name.textContent = f.name;
+        size.textContent = fmtSize(f.size);
+        info.hidden = false;
+      });
+    }
+    if (clear) clear.addEventListener('click', function () {
+      input.value = '';
+      info.hidden = true;
+    });
+    document.querySelectorAll('.disc-btn[data-target]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var panel = document.getElementById(btn.getAttribute('data-target'));
+        if (!panel) return;
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        panel.hidden = open;
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
