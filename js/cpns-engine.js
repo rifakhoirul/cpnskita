@@ -160,6 +160,99 @@
   // jadwalOverride (opsional): { pendaftaranMulai, pendaftaranClose, skdStart }
   // — tanggal ISO atau null. null = tanggal belum diumumkan resmi → hari = null,
   // UI menampilkan "Menunggu pengumuman resmi" + link sumber (data/jadwal.json).
+  /* ---- CP-009: util jadwal terstruktur (murni, tanpa DOM) ---- */
+
+  // Format tanggal id-ID ringkas: '2026-12-01' -> '1 Des 2026'.
+  function fmtTanggalID(iso) {
+    if (!iso) return '';
+    var bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
+    var p = String(iso).split('-');
+    return p.length === 3 ? (parseInt(p[2], 10) + ' ' + bulan[parseInt(p[1], 10) - 1] + ' ' + p[0]) : iso;
+  }
+
+  // Rentang id-ID: ('2027-02-02','2027-02-21') -> '2–21 Feb 2027';
+  // beda bulan '27 Jan – 1 Feb 2027'; beda tahun '27 Des 2026 – 2 Jan 2027'.
+  function fmtRangeID(mulai, selesai) {
+    if (!mulai && !selesai) return '';
+    if (!selesai) return fmtTanggalID(mulai);
+    var a = String(mulai || '').split('-'), b = String(selesai).split('-');
+    if (a.length !== 3 || b.length !== 3) return fmtTanggalID(mulai || selesai);
+    var bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
+    var d1 = parseInt(a[2], 10), d2 = parseInt(b[2], 10);
+    if (a[0] === b[0] && a[1] === b[1]) return d1 + '–' + d2 + ' ' + bulan[parseInt(a[1], 10) - 1] + ' ' + a[0];
+    if (a[0] === b[0]) return d1 + ' ' + bulan[parseInt(a[1], 10) - 1] + ' – ' + d2 + ' ' + bulan[parseInt(b[1], 10) - 1] + ' ' + a[0];
+    return fmtTanggalID(mulai) + ' – ' + fmtTanggalID(selesai);
+  }
+
+  // Aturan hitung mundur (dipakai UI & tes): hari = selisih antara `now`
+  // dan AKHIR hari tanggal tujuan (23:59:59 WIB), dibulatkan KE ATAS.
+  // Contoh: 21 Des 2026 pukul 10.00 WIB terhadap target 21 Des → masih 1 hari
+  // (sisa ~14 jam, ceil(0.58)=1) → UI menampilkan "Hari terakhir" saat hasil 0
+  // atau saat now berada pada tanggal yang sama dengan target. Tidak pernah
+  // menampilkan "0 hari lagi".
+  function daysUntilWIB(endIso, nowDate) {
+    if (!endIso) return null;
+    var target = wibDate(String(endIso).slice(0, 10), true);
+    // `now` adalah instan absolut (new Date()); target juga instan absolut
+    // (23:59:59 WIB). Bandingkan langsung — tanpa konversi zona ganda.
+    var now = nowDate || new Date();
+    if (isNaN(now.getTime()) || isNaN(target.getTime())) return null;
+    return Math.max(0, Math.ceil((target.getTime() - now.getTime()) / 86400000));
+  }
+
+  // Pemilihan chip utama (CP-009):
+  // 1. Kandidat = tahap yang rentangnya (tanggal..chip_selesai/tanggal_selesai;
+  //    tahap satu tanggal = aktif hanya pada hari itu) memuat `now` (instan absolut).
+  // 2. Prioritas ditentukan field `prioritas_chip` di data (angka kecil =
+  //    lebih tinggi), BUKAN urutan array.
+  // 3. Pilih kandidat non-paralel (parallel !== true) prioritas terbaik
+  //    — tahap paralel tampil sebagai teks kecil di timeline, bukan chip.
+  // 4. Bila hanya ada kandidat paralel → pakai kandidat paralel itu.
+  // 5. Bila tidak ada kandidat → fallback: tahap terdekat berikutnya
+  //    (return {fallback:true, label}); tanpa kandidat sama sekali →
+  //    {label:'Jadwal berikutnya segera diumumkan', fallback:true}.
+  function pickMainChip(stages, nowDate) {
+    // `now` instan absolut — dibandingkan langsung dengan instan mulai/selesai
+    // tahap (wibDate), tanpa konversi zona ganda.
+    var now = nowDate || new Date();
+    var list = (stages || []).filter(function (s) { return s.tanggal; });
+    if (isNaN(now.getTime())) return { label: null, fallback: true };
+    var sorted = list.slice().sort(function (a, b) { return a.tanggal < b.tanggal ? -1 : 1; });
+    function effEnd(i, s) {
+      // Akhir rentang chip: field chip_selesai (eksplisit di data, mis.
+      // buka_pendaftaran sampai 21 Des) > tanggal_selesai > HANYA hari
+      // tanggnya sendiri (tahap satu tanggal = milestone 1 hari, tidak
+      // diperpanjang sampai tahap berikutnya mulai).
+      if (s.chip_selesai) return wibDate(s.chip_selesai, true);
+      if (s.tanggal_selesai) return wibDate(s.tanggal_selesai, true);
+      return wibDate(s.tanggal, true);
+    }
+    function pri(s) { return typeof s.prioritas_chip === 'number' ? s.prioritas_chip : 99; }
+    var aktif = [];
+    for (var i = 0; i < sorted.length; i++) {
+      var s = sorted[i];
+      var mulai = wibDate(s.tanggal, false);
+      var selesai = effEnd(i, s);
+      if (now >= mulai && (selesai === null || now <= selesai)) aktif.push(s);
+    }
+    var kandidat = aktif.filter(function (s) { return s.parallel !== true; });
+    if (!kandidat.length) kandidat = aktif;
+    if (kandidat.length) {
+      kandidat.sort(function (a, b) { return pri(a) - pri(b); });
+      // chip_label (opsional di data) menimpa label tahap utk tampilan chip
+      var s0 = kandidat[0];
+      return { stage: s0, label: s0.chip_label || s0.label, fallback: false };
+    }
+    var upcoming = sorted.filter(function (s) { return wibDate(s.tanggal, false) > now; });
+    if (upcoming.length) return { stage: upcoming[0], label: upcoming[0].label, fallback: true };
+    return { label: 'Jadwal berikutnya segera diumumkan', fallback: true };
+  }
+
+  function toISODate(d) {
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
   function getCountdownState(nowDate, jadwalOverride) {
     var o = jadwalOverride || {};
     var now = toWIB(nowDate || new Date());
@@ -208,6 +301,10 @@
     evaluateSKDScore: evaluateSKDScore,
     checkSKD2024Eligibility: checkSKD2024Eligibility,
     filterFormasi: filterFormasi,
-    getCountdownState: getCountdownState
+    getCountdownState: getCountdownState,
+    fmtTanggalID: fmtTanggalID,
+    fmtRangeID: fmtRangeID,
+    daysUntilWIB: daysUntilWIB,
+    pickMainChip: pickMainChip
   };
 });

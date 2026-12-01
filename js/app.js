@@ -57,54 +57,91 @@
   function renderJadwal(jadwal) {
     var byId = {};
     (jadwal.jadwal || []).forEach(function (j) { byId[j.id] = j; });
-    var st = window.CPNSEngine.getCountdownState(new Date(), {
-      pendaftaranMulai: '2026-11-27',
-      pendaftaranClose: (byId['tutup_pendaftaran'] || {}).tanggal || null,
-      skdStart: (byId['skd'] || {}).tanggal || null
-    });
+    var stages = jadwal.jadwal || [];
+    var engine = (typeof window !== 'undefined' && window.CPNSEngine) || null;
+    var tutup = byId['tutup_pendaftaran'] || {};
+    var skd = byId['skd'] || {};
+
+    // Tile 1: hitung mundur ke akhir hari tutup pendaftaran (aturan CP-009:
+    // selisih ke 23:59:59 WIB dibulatkan ke atas; hari-H = "Hari terakhir").
     var elPend = document.getElementById('countdown-pendaftaran-days');
     var elSkd = document.getElementById('countdown-skd-days');
     var elBadge = document.getElementById('active-stage-badge');
     var elNote = document.getElementById('countdown-note');
     var elSrc = document.getElementById('countdown-source-link');
-    var tutup = byId['tutup_pendaftaran'] || {};
-    var skd = byId['skd'] || {};
-
-    if (elPend) {
-      if (tutup.tanggal) {
-        elPend.textContent = String(st.daysToPendaftaranClose);
-      } else {
-        // Tanggal tutup belum diumumkan → jangan tampilkan angka tebakan
-        elPend.textContent = '—';
-      }
-    }
-    if (elSkd) elSkd.textContent = skd.tanggal ? String(st.daysToSKDStart) : '—';
-    if (elBadge) {
-      var stage = st.activeStage || st.nextStage;
-      var label = tutup.tanggal
-        ? (stage ? ((st.activeStage ? 'Tahap aktif: ' : 'Tahap berikutnya: ') + stage.tahap) : 'Seleksi 2026 telah selesai')
-        : 'Pendaftaran berlangsung — ditutup 21 Desember 2026';
-      elBadge.textContent = label;
-    }
-    // Warna = informasi: amber saat tenggat ≤7 hari, hijau saat belum mendesak
+    var elSubPend = document.getElementById('tile-pendaftaran-sub');
+    var elSubSkd = document.getElementById('tile-skd-sub');
     var banner = document.getElementById('countdown-banner');
-    if (banner) {
-      var urgent = tutup.tanggal && st.daysToPendaftaranClose !== null && st.daysToPendaftaranClose <= 7;
-      banner.setAttribute('data-urgent', urgent ? 'true' : 'false');
+
+    var hariPend = engine ? engine.daysUntilWIB(tutup.tanggal) : null;
+    var hariSkd = engine ? engine.daysUntilWIB(skd.tanggal) : null;
+    if (elPend) {
+      elPend.textContent = (hariPend === null) ? '—' : (hariPend <= 0 ? 'Hari terakhir' : String(hariPend));
+      if (banner) banner.setAttribute('data-urgent-pend', hariPend !== null && hariPend <= 7 ? 'true' : 'false');
     }
+    if (elSkd) {
+      elSkd.textContent = (hariSkd === null) ? '—' : (hariSkd <= 0 ? 'Hari terakhir' : String(hariSkd));
+      if (banner) banner.setAttribute('data-urgent-skd', hariSkd !== null && hariSkd <= 7 ? 'true' : 'false');
+    }
+    if (elSubPend) elSubPend.textContent = engine ? engine.fmtTanggalID(tutup.tanggal) : '';
+    if (elSubSkd) elSubSkd.textContent = engine ? engine.fmtTanggalID(skd.tanggal) : '';
+
+    // Chip utama: prioritas eksplisit di data (prioritas_chip), tahap paralel
+    // bukan chip. Fallback "Jadwal berikutnya segera diumumkan" bila kosong.
+    if (elBadge && engine) {
+      var chip = engine.pickMainChip(stages, new Date());
+      if (chip.label) elBadge.textContent = chip.label;
+      else elBadge.textContent = 'Memuat jadwal…';
+    }
+    // Satu baris catatan instansi — tanpa duplikasi tanggal (tanggal sudah
+    // ada di tile & timeline).
     if (elNote) {
-      var buka = byId['buka_pendaftaran'] || {};
-      var parts = [];
-      if (buka.tanggal) parts.push('Pendaftaran dibuka ' + fmtTanggalID(buka.tanggal));
-      parts.push(tutup.tanggal ? 'ditutup ' + fmtTanggalID(tutup.tanggal) : (tutup.catatan || 'ditutup 21 Desember 2026 — Surat Kepala BKN 7758/B-KS.04.01/SD/K/2026'));
-      parts.push(skd.catatan ? 'SKD: ' + skd.catatan : '');
-      parts.push('Tutup 21 Des 2026. Jam penutupan dan ketentuan bisa berbeda per instansi — ikuti pengumuman instansi yang kamu lamar.');
-      parts.push('Terakhir diperbarui: ' + (jadwal.terakhir_diperbarui || '-'));
-      elNote.textContent = parts.filter(Boolean).join(' · ');
+      elNote.textContent = 'Jam penutupan dan ketentuan bisa berbeda per instansi — ikuti pengumuman instansi yang kamu lamar.';
     }
+
+    // Timeline 10 tahap: nama + rentang id-ID; tahap berjalan disorot,
+    // tahap lewat dicentang + diredam; tahap paralel diberi teks kecil.
+    var elTimeline = document.getElementById('jadwal-timeline');
+    if (elTimeline && engine) {
+      var now = new Date();
+      var chipNow = engine.pickMainChip(stages, now);
+      var sorted = stages.slice().sort(function (a, b) { return a.tanggal < b.tanggal ? -1 : 1; });
+      var html = sorted.map(function (s) {
+        var mulai = new Date(s.tanggal + 'T00:00:00+07:00');
+        var selesai = s.tanggal_selesai ? new Date(s.tanggal_selesai + 'T23:59:59+07:00') : null;
+        var berjalan = now >= mulai && (!selesai || now <= selesai);
+        // lewat hanya bila ada tanggal_selesai yang sudah terlewati
+        var lewat = !!s.tanggal_selesai && now > selesai;
+        var kelas = lewat ? 'tl-done' : (berjalan ? 'tl-active' : '');
+        var tgl = engine.fmtRangeID(s.tanggal, s.tanggal_selesai);
+        var paralel = s.parallel && berjalan ? ' <span class="tl-parallel">· berjalan (paralel)</span>' : '';
+        var centang = lewat ? '<span class="tl-check" aria-hidden="true">✓</span> ' : '';
+        return '<li class="' + kelas + '"><span class="tl-nama">' + centang + esc(s.label) + paralel +
+          '</span><span class="tl-tgl">' + esc(tgl) + '</span></li>';
+      }).join('');
+      elTimeline.innerHTML = html;
+      // Penanda tahap aktif pada chip dipakai untuk sorot timeline:
+      elTimeline.setAttribute('data-active-chip', chipNow.label || '');
+    }
+
+    // Sumber + satu "diperbarui" (dari jadwal.json, diformat id-ID).
     if (elSrc && jadwal.sumber_utama_url) {
       elSrc.href = jadwal.sumber_utama_url;
-      elSrc.textContent = jadwal.sumber_utama_label || 'Sumber resmi';
+      elSrc.textContent = 'Surat BKN 7758/2026';
+    }
+    var elUpdated = document.getElementById('countdown-updated');
+    if (elUpdated && engine) elUpdated.textContent = engine.fmtTanggalID(jadwal.terakhir_diperbarui);
+
+    // Tombol "Lihat jadwal lengkap ▾"
+    var btn = document.getElementById('btn-jadwal-toggle');
+    if (btn && !btn.__cp009) {
+      btn.__cp009 = true;
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        if (elTimeline) elTimeline.hidden = open;
+        btn.textContent = open ? 'Lihat jadwal lengkap ▾' : 'Tutup jadwal ▴';
+      });
     }
   }
 

@@ -12,7 +12,9 @@
       "status": "terverifikasi",
       "catatan": "Pengumuman seleksi 25 Nov – 9 Des 2026 (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026).",
       "sumber_url": "https://sscasn.bkn.go.id/",
-      "terakhir_diperbarui": "2026-12-01"
+      "terakhir_diperbarui": "2026-12-01",
+      "prioritas_chip": 4,
+      "parallel": true
     },
     {
       "id": "buka_pendaftaran",
@@ -21,16 +23,19 @@
       "status": "terverifikasi",
       "catatan": "Pendaftaran SSCASN dibuka 27 November 2026 (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026).",
       "sumber_url": "https://sscasn.bkn.go.id/",
-      "terakhir_diperbarui": "2026-12-01"
+      "terakhir_diperbarui": "2026-12-01",
+      "prioritas_chip": 1,
+      "chip_selesai": "2026-12-21"
     },
     {
       "id": "tutup_pendaftaran",
       "label": "Pendaftaran ditutup",
       "tanggal": "2026-12-21",
       "status": "terverifikasi",
-      "catatan": "Tutup 21 Des 2026. Jam penutupan dan ketentuan bisa berbeda per instansi — ikuti pengumuman instansi yang kamu lamar.",
+      "catatan": "Jam penutupan dan ketentuan bisa berbeda per instansi — ikuti pengumuman instansi yang kamu lamar.",
       "sumber_url": "https://sscasn.bkn.go.id/",
-      "terakhir_diperbarui": "2026-12-01"
+      "terakhir_diperbarui": "2026-12-01",
+      "prioritas_chip": 2
     },
     {
       "id": "seleksi_administrasi",
@@ -40,7 +45,9 @@
       "status": "terverifikasi",
       "catatan": "Seleksi administrasi 27 Nov 2026 – 4 Jan 2027 (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026).",
       "sumber_url": "https://sscasn.bkn.go.id/",
-      "terakhir_diperbarui": "2026-12-01"
+      "terakhir_diperbarui": "2026-12-01",
+      "prioritas_chip": 3,
+      "parallel": true
     },
     {
       "id": "pengumuman_administrasi",
@@ -50,7 +57,9 @@
       "status": "terverifikasi",
       "catatan": "Pengumuman hasil seleksi administrasi 5–8 Jan 2027 (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026).",
       "sumber_url": "https://sscasn.bkn.go.id/",
-      "terakhir_diperbarui": "2026-12-01"
+      "terakhir_diperbarui": "2026-12-01",
+      "prioritas_chip": 5,
+      "chip_label": "Pengumuman hasil administrasi"
     },
     {
       "id": "masa_sanggah",
@@ -60,7 +69,8 @@
       "status": "terverifikasi",
       "catatan": "Masa sanggah 9–11 Jan 2027; jawab sanggah 9–13 Jan 2027 (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026).",
       "sumber_url": "https://sscasn.bkn.go.id/",
-      "terakhir_diperbarui": "2026-12-01"
+      "terakhir_diperbarui": "2026-12-01",
+      "prioritas_chip": 6
     },
     {
       "id": "pengumuman_pascasanggah",
@@ -70,7 +80,8 @@
       "status": "terverifikasi",
       "catatan": "Pengumuman pasca masa sanggah 14–16 Jan 2027 (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026).",
       "sumber_url": "https://sscasn.bkn.go.id/",
-      "terakhir_diperbarui": "2026-12-01"
+      "terakhir_diperbarui": "2026-12-01",
+      "prioritas_chip": 7
     },
     {
       "id": "pengumuman_jadwal_skd",
@@ -80,7 +91,8 @@
       "status": "terverifikasi",
       "catatan": "Jadwal dan lokasi SKD tiap peserta diumumkan 27 Jan – 1 Feb 2027 lewat SSCASN/instansi (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026).",
       "sumber_url": "https://sscasn.bkn.go.id/",
-      "terakhir_diperbarui": "2026-12-01"
+      "terakhir_diperbarui": "2026-12-01",
+      "prioritas_chip": 8
     },
     {
       "id": "skd",
@@ -90,7 +102,8 @@
       "status": "terverifikasi",
       "catatan": "SKD 2–21 Feb 2027; jadwal dan lokasi kamu diumumkan 27 Jan – 1 Feb 2027 lewat SSCASN.",
       "sumber_url": "https://sscasn.bkn.go.id/",
-      "terakhir_diperbarui": "2026-12-01"
+      "terakhir_diperbarui": "2026-12-01",
+      "prioritas_chip": 9
     },
     {
       "id": "pengumuman_skd",
@@ -100,7 +113,8 @@
       "status": "terverifikasi",
       "catatan": "Pengumuman hasil SKD 1–7 Mar 2027 (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026).",
       "sumber_url": "https://sscasn.bkn.go.id/",
-      "terakhir_diperbarui": "2026-12-01"
+      "terakhir_diperbarui": "2026-12-01",
+      "prioritas_chip": 10
     }
   ]
 }

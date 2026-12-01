@@ -679,3 +679,111 @@ input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; }
 .tab-ico { flex-shrink: 0; }
 
 [hidden] { display: none !important; }
+
+/* ===== CP-009: blok jadwal beranda — compact & scannable ===== */
+.jadwal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.jadwal-head h2 { margin: 0; font-size: 1.125rem; font-weight: 800; }
+#countdown-banner .badge { white-space: nowrap; }
+
+/* Dua tile hitung mundur berdampingan, rata tinggi */
+.countdown-box .countdown-num {
+  font-size: 1.75rem; /* 28px, target CP-009 */
+  font-weight: 800;
+  line-height: 1.15;
+}
+.countdown-sub { font-size: 0.8125rem; color: var(--color-text-secondary); }
+#tile-pendaftaran .countdown-num, #tile-skd .countdown-num { color: var(--status-green); }
+#countdown-banner[data-urgent-pend="true"] #tile-pendaftaran .countdown-num,
+#countdown-banner[data-urgent-skd="true"] #tile-skd .countdown-num { color: var(--status-amber); }
+
+.jadwal-note { font-size: 0.8125rem; color: var(--color-text-secondary); margin: 10px 0 0; }
+
+/* Tombol "Lihat jadwal lengkap ▾" — teks, area sentuh >=44px */
+.jadwal-toggle {
+  background: none;
+  border: none;
+  padding: 10px 0;
+  min-height: 44px;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Timeline vertikal 10 tahap */
+.jadwal-timeline {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  border-left: 2px solid var(--color-border);
+}
+.jadwal-timeline li {
+  position: relative;
+  padding: 8px 0 8px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.jadwal-timeline li::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 14px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+.jadwal-timeline li.tl-active::before { background: var(--accent); }
+.jadwal-timeline li.tl-active .tl-nama { font-weight: 700; color: var(--color-primary); }
+.jadwal-timeline li.tl-done { color: var(--color-text-secondary); opacity: 0.75; }
+.tl-nama { font-size: 0.9375rem; }
+.tl-tgl { font-size: 0.8125rem; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.tl-check { color: var(--status-green); }
+.tl-parallel { font-size: 0.75rem; color: var(--color-text-secondary); font-weight: 400; }
+
+/* Sumber: 12px, tautan pendek tanpa garis bawah berlebihan */
+.jadwal-source { font-size: 0.75rem; color: var(--color-text-secondary); margin: 10px 0 0; }
+.jadwal-source a { color: var(--color-primary); text-decoration: none; font-weight: 600; }
+.jadwal-source a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* H1 beranda 24px di mobile (target CP-009); halaman lain tetap 28px */
+@media (max-width: 480px) {
+  body.home main h1 { font-size: 1.5rem; }
+  main { row-gap: 12px; }
+}
+
+/* CP-009 polish: kompres tinggi banner agar ≤320px @375px */
+.countdown-box { min-width: 130px; padding: 8px 12px; }
+.countdown-box .countdown-label,
+.countdown-box .countdown-sub { line-height: 1.3; }
+.countdown-box .countdown-num { margin-bottom: 2px; }
+.jadwal-note, .jadwal-source { line-height: 1.4; }
+.jadwal-toggle { padding: 8px 0; }
+@media (max-width: 480px) {
+  #countdown-banner { margin: 12px 0; }
+  .jadwal-head { margin-bottom: 8px; }
+  .jadwal-note, .jadwal-source { margin-top: 6px; }
+}
+
+/* CP-009: tautan sumber inline murni (global a = inline-flex bikin tinggi) */
+.jadwal-source a, .jadwal-source a:visited { display: inline; }
+@media (max-width: 480px) {
+  #nav-formasi h2 { margin-bottom: 8px; }
+  #nav-formasi .formasi-source-note { font-size: 0.75rem; line-height: 1.4; margin-bottom: 8px; }
+  #nav-formasi label { margin-bottom: 4px; }
+  #nav-formasi { margin-top: 12px; }
+}
+
+@media (max-width: 480px) {
+  #countdown-banner { padding: 12px 14px; }
+}

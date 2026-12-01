@@ -12,11 +12,11 @@
   <meta property="og:description" content="Cari formasi CPNS 2026 dan hindari TMS dengan checklist berkas yang teliti.">
   <meta property="og:url" content="https://cpns.cvkita.id/">
   <meta property="og:locale" content="id_ID">
-  <link rel="stylesheet" href="css/styles.css?v=12">
+  <link rel="stylesheet" href="css/styles.css?v=13">
 <noscript>
   <div style="border:1px solid #DBE4EC;border-radius:10px;padding:16px;margin:16px 0;background:#fff">
     <strong>Jadwal CPNS 2026</strong>
-    <p>Pendaftaran dibuka 27 November 2026 dan ditutup 21 Desember 2026 melalui SSCASN (sscasn.bkn.go.id) — Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026.    Seleksi administrasi 27 Nov 2026 – 4 Jan 2027; pengumuman hasil 5–8 Jan; SKD 2–21 Feb 2027 (jadwal &amp; lokasi diumumkan 27 Jan – 1 Feb 2027 lewat SSCASN).</p>
+    <p>Pendaftaran: 27 Nov – 21 Des 2026 via SSCASN (sscasn.bkn.go.id) — Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026. Seleksi administrasi 27 Nov 2026 – 4 Jan 2027. SKD 2–21 Feb 2027 (jadwal &amp; lokasi diumumkan 27 Jan – 1 Feb 2027 lewat SSCASN).</p>
     <p><strong>3 langkah mendaftar:</strong> (1) Buat akun di sscasn.bkn.go.id; (2) Pilih formasi dan lengkapi dokumen sebelum tenggat; (3) Pantau pengumuman seleksi administrasi di akun SSCASN-mu.</p>
     <p>Interaksi di halaman ini (pencari formasi, simulasi, audit) membutuhkan JavaScript.</p>
   </div>
@@ -43,13 +43,13 @@
     "@type": "Article",
     "headline": "Formasi CPNS 2026 & Checklist Anti-TMS",
     "inLanguage": "id",
-    "dateModified": "2026-11-30",
+    "dateModified": "2026-12-01",
     "author": {"@type": "Organization", "name": "CPNS Kita"},
     "publisher": {"@type": "Organization", "name": "CPNS Kita"}
   }
   </script>
 </head>
-<body>
+<body class="home">
 <header id="app-header">
   <div class="head-row">
   <a class="brand" href="index.html">CPNS<span class="brand-sub">&nbsp;Kita</span></a>
@@ -66,33 +66,36 @@
 <h1>Formasi 2026 &amp; Anti-TMS</h1>
 
 <div class="card" id="countdown-banner">
-  <h2>Jadwal Seleksi CPNS 2026</h2>
+  <div class="jadwal-head">
+    <h2>Jadwal CPNS 2026</h2>
+    <span class="badge badge-success" id="active-stage-badge">Memuat jadwal…</span>
+  </div>
   <div class="countdown-grid">
-    <div class="countdown-box">
+    <div class="countdown-box" id="tile-pendaftaran">
       <span class="countdown-num" id="countdown-pendaftaran-days">–</span>
-      <span class="countdown-label" id="countdown-pendaftaran-label">hari lagi tutup pendaftaran</span>
+      <span class="countdown-label" id="countdown-pendaftaran-label">hari lagi pendaftaran tutup</span>
+      <span class="countdown-sub" id="tile-pendaftaran-sub">21 Des 2026</span>
     </div>
-    <div class="countdown-box">
+    <div class="countdown-box" id="tile-skd">
       <span class="countdown-num" id="countdown-skd-days">–</span>
       <span class="countdown-label" id="countdown-skd-label">hari lagi SKD dimulai</span>
+      <span class="countdown-sub" id="tile-skd-sub">2 Feb 2027</span>
     </div>
   </div>
-  <p><span class="badge badge-success" id="active-stage-badge">Memuat jadwal…</span></p>
-  <p id="countdown-note">
-    Pendaftaran dibuka 27 Nov 2026, ditutup 21 Des 2026 (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026).
-    SKD 2–21 Feb 2027; jadwal dan lokasi kamu diumumkan 27 Jan – 1 Feb 2027 lewat SSCASN.
-    Tutup 21 Des 2026. Jam penutupan dan ketentuan bisa berbeda per instansi — ikuti pengumuman instansi yang kamu lamar.
-    Cek tanggal pasti di <a href="https://sscasn.bkn.go.id" rel="noopener">sscasn.bkn.go.id</a>.
+  <p id="countdown-note" class="jadwal-note">
+    Jam penutupan dan ketentuan bisa berbeda per instansi — ikuti pengumuman instansi yang kamu lamar.
   </p>
-  <p>
-    Terakhir diperbarui: <span id="countdown-updated">30 Nov 2026</span> ·
-    <a id="countdown-source-link" href="https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/" rel="noopener">Sumber resmi (siaran pers BKN)</a>
+  <button id="btn-jadwal-toggle" class="jadwal-toggle" type="button" aria-expanded="false" aria-controls="jadwal-timeline">Lihat jadwal lengkap ▾</button>
+  <ol id="jadwal-timeline" class="jadwal-timeline" hidden></ol>
+  <p class="jadwal-source">
+    Sumber: <a id="countdown-source-link" href="https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/" rel="noopener" title="Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026">Surat BKN 7758/2026</a>
+    · diperbarui <span id="countdown-updated">1 Des 2026</span>
   </p>
 </div>
 
 <section class="card" id="nav-formasi">
   <h2>Pencari Formasi 2026</h2>
-  <p class="formasi-source-note">Contoh sebagian formasi (100 entri dari 10 instansi) — daftar lengkap di <a id="formasi-source-link" href="https://sscasn.bkn.go.id" rel="noopener">sscasn.bkn.go.id</a>. <span id="formasi-updated">Terakhir diperbarui: 30 Nov 2026</span></p>
+  <p class="formasi-source-note">Contoh sebagian formasi (100 entri dari 10 instansi) — daftar lengkap di <a id="formasi-source-link" href="https://sscasn.bkn.go.id" rel="noopener">sscasn.bkn.go.id</a>. <span id="formasi-updated">Data formasi diperbarui: 30 Nov 2026</span></p>
   <div class="filter-grid">
     <div class="filter-field">
       <label for="input-search-formasi">Kata kunci (jabatan/jurusan)</label>

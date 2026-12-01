@@ -8,8 +8,10 @@ test('beranda: countdown SKD menghitung ke 2 Feb 2027 + catatan jadwal baru', as
   const hari = parseInt(await page.locator('#countdown-skd-days').textContent(), 10);
   expect(hari).toBeGreaterThan(0);
   expect(hari).toBeLessThanOrEqual(70);
-  await expect(page.locator('#countdown-note')).toContainText('SKD 2–21 Feb 2027');
-  await expect(page.locator('#countdown-note')).toContainText('27 Jan – 1 Feb 2027 lewat SSCASN');
+  // CP-009: tanggal lengkap pindah ke timeline (buka dulu)
+  await page.locator('#btn-jadwal-toggle').click();
+  await expect(page.locator('#jadwal-timeline')).toContainText('2–21 Feb 2027');
+  await expect(page.locator('#jadwal-timeline')).toContainText('27 Jan – 1 Feb 2027');
   await expect(page.locator('#countdown-note')).toContainText('Jam penutupan dan ketentuan bisa berbeda per instansi');
 });
 
