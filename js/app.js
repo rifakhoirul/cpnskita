@@ -127,14 +127,10 @@
 
   function renderFormasiList(items) {
     var listEl = document.getElementById('formasi-result-list');
-    var countEl = document.getElementById('formasi-result-count');
     if (!listEl) return;
-    if (countEl) {
-      var total = (window.__CPNS_TOTAL_FORMASI__ || 0);
-      countEl.textContent = 'Menampilkan ' + items.length + ' dari ' + total + ' formasi 2026';
-    }
+    /* Ringkasan "Menampilkan 21–40 dari N formasi" kini diatur renderFormasiPage (pagination). */
     if (!items.length) {
-      listEl.innerHTML = '<p class="empty-state">Tidak ada formasi yang cocok dengan filtermu. Coba longgarkan filter.</p>';
+      listEl.innerHTML = '<p class="empty-state">Tidak ada formasi yang cocok dengan filtermu. Coba kurangi filter atau longgarkan kata kunci pencarian.</p>';
       return;
     }
     var html = [];
@@ -170,7 +166,154 @@
     listEl.innerHTML = html.join('');
   }
 
-  /* ---- CP-007 trackEvent ringan: whitelist, tanpa PII, 0 network wajib ---- */
+  /* ---- Pagination formasi (murni, tanpa DOM — bisa dites) ---- */
+  function clampPage(page, total) {
+    var t = Math.max(1, total || 1);
+    var p = Math.floor(Number(page) || 1);
+    if (p < 1) p = 1;
+    if (p > t) p = t;
+    return p;
+  }
+
+  function getPageWindow(current, total, siblings) {
+    siblings = siblings === undefined ? 1 : siblings;
+    var t = Math.max(1, total || 1);
+    var cur = clampPage(current, t);
+    if (t <= siblings * 2 + 5) {
+      var all = [];
+      for (var i = 1; i <= t; i++) all.push(i);
+      return all;
+    }
+    var pages = [1];
+    var w = siblings * 2 + 3;
+    var lo = Math.max(2, cur - siblings - 1);
+    var hi = Math.min(t - 1, cur + siblings + 1);
+    if (hi - lo + 1 < w) {
+      if (cur - lo <= hi - cur) hi = Math.min(t - 1, lo + w - 1);
+      else lo = Math.max(2, hi - w + 1);
+    }
+    if (lo > 2) pages.push('…');
+    for (var i = lo; i <= hi; i++) pages.push(i);
+    if (hi < t - 1) pages.push('…');
+    pages.push(t);
+    return pages;
+  }
+
+  function formatIdNumber(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  /* "Menampilkan 21–40 dari 1.234 formasi" */
+  function formatPageRange(page, size, total) {
+    var t = Math.max(0, total || 0);
+    if (!t) return 'Menampilkan 0 dari 0 formasi';
+    var start = (clampPage(page, Math.max(1, Math.ceil(t / (size || 20)))) - 1) * (size || 20) + 1;
+    var end = Math.min(t, start + (size || 20) - 1);
+    return 'Menampilkan ' + formatIdNumber(start) + '–' + formatIdNumber(end) +
+      ' dari ' + formatIdNumber(t) + ' formasi';
+  }
+
+  /* ---- Pagination formasi (state + render + URL) ---- */
+  var PAGE_SIZES = [20, 50];
+  var formasiPage = { page: 1, size: 20 };
+
+  function readFormasiUrlState() {
+    try {
+      var q = new URLSearchParams(location.search);
+      return {
+        page: clampPage(parseInt(q.get('page'), 10) || 1, 1e9),
+        size: (parseInt(q.get('size'), 10) === 50) ? 50 : 20,
+        q: q.get('q') || '',
+        jenjang: q.get('jenjang') || '',
+        instansi: q.get('instansi') || '',
+        str: q.get('str') || '',
+        sort: q.get('sort') || ''
+      };
+    } catch (e) { return { page: 1, size: 20 }; }
+  }
+
+  function writeFormasiUrl(filters, page, size, replace) {
+    try {
+      var q = new URLSearchParams();
+      if (filters.query) q.set('q', filters.query);
+      if (filters.jenjang) q.set('jenjang', filters.jenjang);
+      if (filters.instansi) q.set('instansi', filters.instansi);
+      if (filters.wajibStr) q.set('str', filters.wajibStr);
+      if (filters.sortBy && filters.sortBy !== 'kuota_desc') q.set('sort', filters.sortBy);
+      if (page > 1) q.set('page', String(page));
+      if (size !== 20) q.set('size', String(size));
+      var url = location.pathname + (q.toString() ? '?' + q.toString() : '');
+      if (replace) history.replaceState(null, '', url);
+      else history.pushState(null, '', url);
+    } catch (e) {}
+  }
+
+  function formasiFocusListTop() {
+    var countEl = document.getElementById('formasi-result-count');
+    var anchor = document.getElementById('nav-formasi');
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (anchor && anchor.scrollIntoView) {
+      anchor.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+    if (countEl) countEl.focus({ preventScroll: true });
+  }
+
+  function renderPaginationNav(totalPages, page) {
+    var nav = document.getElementById('formasi-pagination');
+    if (!nav) return;
+    if (totalPages <= 1) { nav.hidden = true; nav.innerHTML = ''; return; }
+    nav.hidden = false;
+    var window_ = getPageWindow(page, totalPages, 1);
+    var btn = function (label, targetPage, opts) {
+      opts = opts || {};
+      var cls = 'pagination-btn' + (opts.active ? ' is-active' : '') + (opts.num ? ' pagination-num' : '');
+      var aria = opts.active ? ' aria-current="page"' : '';
+      var dis = opts.disabled ? ' disabled aria-disabled="true"' : '';
+      var lab = opts.aria || ('Ke halaman ' + targetPage);
+      return '<button type="button" class="' + cls + '" data-page="' + targetPage + '"' +
+        aria + dis + ' aria-label="' + esc(lab) + '">' + esc(label) + '</button>';
+    };
+    var html = [];
+    html.push('<div class="pagination-size">' +
+      '<label class="pagination-size-label" for="formasi-page-size">Per halaman</label>' +
+      '<select id="formasi-page-size">' +
+      '<option value="20"' + (formasiPage.size === 20 ? ' selected' : '') + '>20</option>' +
+      '<option value="50"' + (formasiPage.size === 50 ? ' selected' : '') + '>50</option>' +
+      '</select></div>');
+    html.push('<div class="pagination-mobile">');
+    html.push(btn('‹ Sebelumnya', page - 1, { disabled: page <= 1, aria: 'Halaman sebelumnya' }));
+    html.push('<button type="button" class="pagination-status" id="formasi-page-status"' +
+      ' aria-label="Loncat ke halaman" aria-expanded="false">Hal ' + page + ' dari ' + totalPages + '</button>');
+    html.push(btn('Berikutnya ›', page + 1, { disabled: page >= totalPages, aria: 'Halaman berikutnya' }));
+    html.push('<span class="pagination-jump" id="formasi-jump-wrap" hidden>' +
+      '<label for="formasi-jump-input" class="visually-hidden">Loncat ke halaman</label>' +
+      '<input type="number" id="formasi-jump-input" min="1" max="' + totalPages + '" inputmode="numeric" placeholder="Halaman">' +
+      '<button type="button" class="pagination-btn" id="formasi-jump-go">Go</button>' +
+      '</span>');
+    html.push('</div>');
+    html.push('<div class="pagination-desktop" role="group" aria-label="Pilih halaman">');
+    for (var i = 0; i < window_.length; i++) {
+      var p = window_[i];
+      if (p === '…' || p === '…' || p === '…') { html.push('<span class="pagination-ellipsis" aria-hidden="true">…</span>'); continue; }
+      html.push(btn(String(p), p, { active: p === page, num: true }));
+    }
+    html.push('</div>');
+    nav.innerHTML = html.join('');
+  }
+
+  function renderFormasiPage(allItems, page, size) {
+    var totalPages = Math.max(1, Math.ceil(allItems.length / size));
+    formasiPage.page = clampPage(page, totalPages);
+    var start = (formasiPage.page - 1) * size;
+    var slice = allItems.slice(start, start + size);
+    var countEl = document.getElementById('formasi-result-count');
+    if (countEl) countEl.textContent = formatPageRange(formasiPage.page, size, allItems.length);
+    renderFormasiList(slice);
+    renderPaginationNav(totalPages, formasiPage.page);
+    window.__CPNS_TOTAL_FORMASI__ = (window.__CPNS_ALL_FORMASI__ || allItems).length;
+  }
+
   var TRACK_EVENT_NAMES_APP = ['formasi_searched', 'checklist_completed'];
   var TRACK_PROP_WHITELIST_APP = ['source', 'valid', 'total_questions', 'duration_seconds', 'item_count'];
   var PII_EMAIL_RE_APP = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
@@ -195,8 +338,9 @@
     return evt;
   }
   var LAST_SEARCH_SIG = '';
+  var FORMASI_DATA_REF = null;
 
-  function applyFilters(data, engine) {
+  function applyFilters(data, engine, keepPage) {
     var get = function (id) { return document.getElementById(id); };
     var filters = {
       query: get('input-search-formasi') ? get('input-search-formasi').value : '',
@@ -206,7 +350,11 @@
       sortBy: get('select-sort-formasi') ? get('select-sort-formasi').value : 'kuota_desc'
     };
     var out = engine.filterFormasi(data.formasi, filters);
-    renderFormasiList(out);
+    FORMASI_DATA_REF = data;
+    window.__CPNS_FILTERED_FORMASI__ = out;
+    if (!keepPage) formasiPage.page = 1;
+    writeFormasiUrl(filters, formasiPage.page, formasiPage.size, true);
+    renderFormasiPage(out, formasiPage.page, formasiPage.size);
     /* CP-007: event formasi_searched hanya saat user benar-benar mencari/memfilter */
     var sig = [filters.query, filters.instansi, filters.jenjang, filters.wajibStr].join('|');
     if ((filters.query.trim() || filters.instansi || filters.jenjang || filters.wajibStr) && sig !== LAST_SEARCH_SIG) {
@@ -215,10 +363,47 @@
     }
   }
 
+  function renderFormasiError() {
+    var listEl = document.getElementById('formasi-result-list');
+    var countEl = document.getElementById('formasi-result-count');
+    if (countEl) countEl.textContent = 'Gagal memuat formasi';
+    if (listEl) {
+      listEl.innerHTML = '<div class="formasi-error"><p>Maaf, daftar formasi tidak bisa dimuat. Periksa koneksi internetmu, lalu coba lagi.</p>' +
+        '<button type="button" class="btn" id="formasi-retry">Coba lagi</button></div>';
+      var btn = document.getElementById('formasi-retry');
+      if (btn) btn.addEventListener('click', function () {
+        btn.disabled = true;
+        btn.textContent = 'Memuat…';
+        var eng = window.CPNSEngine;
+        loadFormasiData(eng).then(function (d) { applyFilters(d, eng); }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'Coba lagi';
+          renderFormasiError();
+        });
+      });
+    }
+    var nav = document.getElementById('formasi-pagination');
+    if (nav) { nav.hidden = true; nav.innerHTML = ''; }
+  }
+
+  function renderFormasiSkeleton() {
+    var listEl = document.getElementById('formasi-result-list');
+    if (!listEl) return;
+    var rows = [];
+    for (var i = 0; i < 3; i++) {
+      rows.push('<div class="formasi-skeleton" aria-hidden="true">' +
+        '<span class="sk sk-line sk-w60"></span><span class="sk sk-line sk-w40"></span>' +
+        '<span class="sk sk-line sk-w80"></span></div>');
+    }
+    listEl.innerHTML = rows.join('');
+  }
+
   function loadFormasiData(engine) {
+    renderFormasiSkeleton();
     return fetch('./data/formasi-2026.json?v=1')
-      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
+        window.__CPNS_ALL_FORMASI__ = data.formasi || [];
         window.__CPNS_TOTAL_FORMASI__ = (data.formasi || []).length;
         var sel = document.getElementById('select-instansi');
         if (sel) {
@@ -230,9 +415,71 @@
           });
           sel.innerHTML = opts.join('');
         }
-        applyFilters(data, engine);
         return data;
       });
+  }
+
+  function initPaginationNav(engine, data) {
+    var nav = document.getElementById('formasi-pagination');
+    if (!nav) return;
+    function currentFilters() {
+      var get = function (id) { return document.getElementById(id); };
+      return {
+        query: get('input-search-formasi') ? get('input-search-formasi').value : '',
+        jenjang: get('select-jenjang') ? get('select-jenjang').value : '',
+        instansi: get('select-instansi') ? get('select-instansi').value : '',
+        wajibStr: get('select-wajib-str') ? get('select-wajib-str').value : '',
+        sortBy: get('select-sort-formasi') ? get('select-sort-formasi').value : 'kuota_desc'
+      };
+    }
+    function gotoPage(p) {
+      formasiPage.page = clampPage(p, 1e9);
+      writeFormasiUrl(currentFilters(), formasiPage.page, formasiPage.size, false);
+      renderFormasiPage(window.__CPNS_FILTERED_FORMASI__ || [], formasiPage.page, formasiPage.size);
+      formasiFocusListTop();
+    }
+    function doJump() {
+      var inp = document.getElementById('formasi-jump-input');
+      if (!inp || !inp.value) return;
+      gotoPage(parseInt(inp.value, 10));
+      var jump = document.getElementById('formasi-jump-wrap');
+      if (jump) jump.hidden = true;
+      var status = document.getElementById('formasi-page-status');
+      if (status) status.setAttribute('aria-expanded', 'false');
+    }
+    nav.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.id === 'formasi-page-status') {
+        var jump = document.getElementById('formasi-jump-wrap');
+        if (jump.hidden) {
+          jump.hidden = false;
+          t.setAttribute('aria-expanded', 'true');
+          var inp = document.getElementById('formasi-jump-input');
+          if (inp) inp.focus();
+        } else {
+          jump.hidden = true;
+          t.setAttribute('aria-expanded', 'false');
+        }
+        return;
+      }
+      if (t.id === 'formasi-jump-go') { doJump(); return; }
+      var btnEl = t.closest('[data-page]');
+      if (btnEl && !btnEl.disabled) gotoPage(parseInt(btnEl.getAttribute('data-page'), 10));
+    });
+    nav.addEventListener('keydown', function (ev) {
+      if (ev.target && ev.target.id === 'formasi-jump-input' && ev.key === 'Enter') {
+        ev.preventDefault();
+        doJump();
+      }
+    });
+    nav.addEventListener('change', function (ev) {
+      if (ev.target && ev.target.id === 'formasi-page-size') {
+        formasiPage.size = (parseInt(ev.target.value, 10) === 50) ? 50 : 20;
+        formasiPage.page = 1;
+        applyFilters(FORMASI_DATA_REF || data, engine, true);
+      }
+    });
   }
 
   function readChecklistState() {
@@ -318,7 +565,23 @@
       .then(function (j) { renderJadwal(j); })
       .catch(function () { renderCountdown(engine); });
     initChecklist();
+
+    /* Pagination: restore filter + halaman dari URL sebelum fetch pertama */
+    var urlState = readFormasiUrlState();
+    formasiPage.page = urlState.page;
+    formasiPage.size = urlState.size;
+    var setVal = function (id, v) { var el = document.getElementById(id); if (el && v) el.value = v; };
+    setVal('input-search-formasi', urlState.q);
+    setVal('select-jenjang', urlState.jenjang);
+    setVal('select-instansi', urlState.instansi);
+    setVal('select-wajib-str', urlState.str);
+    setVal('select-sort-formasi', urlState.sort);
+
     var dataPromise = loadFormasiData(engine);
+    dataPromise.then(function (d) {
+      applyFilters(d, engine, true);
+      initPaginationNav(engine, d);
+    }).catch(function () { renderFormasiError(); });
 
     var ids = ['input-search-formasi', 'select-jenjang', 'select-instansi',
       'select-wajib-str', 'select-sort-formasi'];
@@ -338,6 +601,18 @@
         dataPromise.then(function (d) { applyFilters(d, engine); });
       });
     }
+    /* Back/forward browser: restore halaman & filter dari URL */
+    window.addEventListener('popstate', function () {
+      var st = readFormasiUrlState();
+      formasiPage.page = st.page;
+      formasiPage.size = st.size;
+      setVal('input-search-formasi', st.q);
+      setVal('select-jenjang', st.jenjang);
+      setVal('select-instansi', st.instansi);
+      setVal('select-wajib-str', st.str);
+      setVal('select-sort-formasi', st.sort);
+      dataPromise.then(function (d) { applyFilters(d, engine, true); });
+    });
   }
 
   return {
@@ -352,6 +627,10 @@
     loadFormasiData: loadFormasiData,
     initChecklist: initChecklist,
     updateChecklistProgress: updateChecklistProgress,
+    clampPage: clampPage,
+    getPageWindow: getPageWindow,
+    formatIdNumber: formatIdNumber,
+    formatPageRange: formatPageRange,
     init: init
   };
 });

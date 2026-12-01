@@ -26,12 +26,15 @@ for (const vp of VIEWPORTS) {
           document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(ov, `overflow ${p}`).toBeLessThanOrEqual(0);
 
-        // struktur DOM: header + 3 tab nav
+        // struktur DOM: header + navigasi utama.
+        // Fase 2: di <720px top nav disembunyikan, navigasi pindah ke .bottom-tab-bar.
         await expect(page.locator('#app-header')).toBeVisible();
-        const tabs = page.locator('nav.tab-nav a');
+        const isMobile = page.viewportSize().width < 720;
+        const navSel = isMobile ? 'nav.bottom-tab-bar a' : 'nav.tab-nav a';
+        const tabs = page.locator(navSel);
         await expect(tabs, `3 nav tab ${p}`).toHaveCount(3);
         for (const t of NAV_TABS) {
-          await expect(page.locator(`nav.tab-nav a[href="${t}"]`)).toBeVisible();
+          await expect(page.locator(`${navSel}[href="${t}"]`)).toBeVisible();
         }
 
         // privacy notice sesuai halaman

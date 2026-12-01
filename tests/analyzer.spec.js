@@ -34,6 +34,12 @@ function mockApi(page) {
         body: JSON.stringify({ message: 'Audit penuh diterima, 5 kuota berkurang.' }),
       });
     }
+    if (url.includes('license-status')) {
+      return route.fulfill({
+        status: 200, contentType: 'application/json',
+        body: JSON.stringify({ valid: true, quota: 5 }),
+      });
+    }
     return route.fulfill({ status: 404, body: '{}' });
   });
 }

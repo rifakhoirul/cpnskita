@@ -15,7 +15,7 @@ test.describe('CP-003: formasi, countdown & checklist', () => {
       expect(body).not.toContain('CPNSCVKita');
       expect(body).toContain('CPNS Kita');
       const html = await p.content();
-      expect(html).toContain('css/styles.css?v=4');
+      expect(html).toMatch(/css\/styles\.css\?v=/);
     });
   }
 
@@ -27,7 +27,8 @@ test.describe('CP-003: formasi, countdown & checklist', () => {
     await expect(page.locator('#countdown-skd-days')).not.toHaveText('–');
     await expect(page.locator('#active-stage-badge')).not.toHaveText('Memuat jadwal…');
     await expect(page.locator('#formasi-result-count')).toContainText('dari 100 formasi');
-    await expect(page.locator('#formasi-result-list .formasi-card')).toHaveCount(100, { timeout: 10000 });
+    // Pagination: hanya satu halaman (20 baris) yang dirender ke DOM
+    await expect(page.locator('#formasi-result-list .formasi-card')).toHaveCount(20, { timeout: 10000 });
     const opts = await page.locator('#select-instansi option').count();
     expect(opts).toBeGreaterThanOrEqual(11); // "Semua instansi" + 10 instansi
   });
