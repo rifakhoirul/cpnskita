@@ -17,6 +17,16 @@ async function startExam(page) {
   await expect(page.locator('#cat-exam-panel')).toBeVisible();
 }
 
+// CP-010: #btn-finish-cat disembunyikan di focus mode — selesai via sheet → dialog.
+async function finishViaSheet(page) {
+  await page.click('#exam-sheet-open');
+  await expect(page.locator('#exam-sheet')).toBeVisible();
+  await page.click('#exam-finish-btn');
+  if (await page.locator('#exam-confirm').isVisible()) {
+    await page.click('#exam-confirm-yes');
+  }
+}
+
 async function answerAllCorrectly(page) {
   const keys = await page.evaluate(async () => {
     const d = await (await fetch('data/skd-mini-bank.json')).json();
@@ -30,7 +40,7 @@ async function answerAllCorrectly(page) {
     await page.click(`#nav-q-${id}`);
     await page.check(`#opt-${id}-${key}`);
   }
-  await page.click('#btn-finish-cat');
+  await finishViaSheet(page);
   await expect(page.locator('#cat-result-card')).toBeVisible();
 }
 
@@ -65,7 +75,7 @@ test.describe('tryout CP-004 (375x812)', () => {
     await page.click('#btn-next-q');
     await page.check('#opt-16-A');
     // selesai (tidak semua dijawab → tetap dihitung)
-    await page.click('#btn-finish-cat');
+    await finishViaSheet(page);
     await expect(page.locator('#cat-result-card')).toBeVisible();
     await expect(page.locator('#cat-result-total')).toHaveText(/\d+/);
     const rows = await page.locator('#cat-result-review .breakdown-row').count();
@@ -140,7 +150,7 @@ test.describe('tryout CP-004 (375x812)', () => {
     const ov = await page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(ov).toBeLessThanOrEqual(0);
-    await page.click('#btn-finish-cat');
+    await finishViaSheet(page);
     const ov2 = await page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(ov2).toBeLessThanOrEqual(0);
@@ -150,7 +160,7 @@ test.describe('tryout CP-004 (375x812)', () => {
     const nonGet = [];
     page.on('request', (r) => { if (r.method() !== 'GET') nonGet.push(r.url()); });
     await startExam(page);
-    await page.click('#btn-finish-cat');
+    await finishViaSheet(page);
     await page.click('#btn-retry-cat');
     await page.check('#tab-mode-calc');
     await page.click('#btn-evaluate-pg');

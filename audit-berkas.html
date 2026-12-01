@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Audit Berkas Anti-TMS — CPNS Kita</title>
   <meta name="description" content="Audit berkas lamaran CPNS dengan AI: PDF dibaca lokal di browser (PDF.js, maks 5 MB), PII disamarkan, persetujuan UU PDP eksplisit sebelum analisis.">
-    <link rel="canonical" href="https://cpns.cvkita.id/audit-berkas.html>
+    <link rel="canonical" href="https://cpns.cvkita.id/audit-berkas.html">
   <meta property="og:site_name" content="CPNS Kita">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Formasi CPNS 2026 & Anti-TMS — CPNS Kita">
   <meta property="og:description" content="Cari formasi CPNS 2026 dan hindari TMS dengan checklist berkas yang teliti.">
   <meta property="og:url" content="https://cpns.cvkita.id/">
   <meta property="og:locale" content="id_ID">
-  <link rel="stylesheet" href="css/styles.css?v=13">
+  <link rel="stylesheet" href="css/styles.css?v=14">
 <noscript>Halaman ini membutuhkan JavaScript untuk fitur interaktif. Jadwal inti: pendaftaran dibuka 27 Nov 2026 via sscasn.bkn.go.id; tanggal tutup 21 Des 2026; SKD 2–21 Feb 2027, jadwal &amp; lokasi diumumkan 27 Jan – 1 Feb 2027 lewat SSCASN.</noscript>
 </head>
 <body>
@@ -23,13 +23,13 @@
   </div>
   <nav class="tab-nav" aria-label="Navigasi utama">
     <a href="index.html">Formasi</a>
-    <a href="tryout.html">TryOut</a>
+    <a href="tryout.html">Tryout</a>
     <a href="audit-berkas.html" aria-current="page">Audit Berkas</a>
   </nav>
 </header>
 
 <main>
-<h1>AI Audit Berkas Anti-TMS</h1>
+<h1>AI Audit Berkas Anti-TMS (Tidak Memenuhi Syarat)</h1>
 <p class="intro-short" id="audit-intro">Unggah PDF atau tempel isian berkas lamaranmu. PDF dibaca 100% di browser (PDF.js lokal, maks 5 MB, tidak diunggah).</p>
 <button type="button" class="disc-btn" id="btn-audit-more" data-target="audit-intro-detail" aria-expanded="false" aria-controls="audit-intro-detail">Selengkapnya &#9662;</button>
 <div class="disc-panel" id="audit-intro-detail" hidden>
@@ -56,7 +56,7 @@
     <textarea id="textarea-doc-text" rows="8" placeholder="Contoh: Surat pernyataan bermaterai — Saya yang bertanda tangan di bawah ini, NIK 3xxxxxxxxxxxxxxx, email contoh@contoh.id, HP 08xx-xxxx-xxxx, menyatakan data lamaran CPNS 2026 saya benar..."></textarea>
   </div>
 
-  <button class="btn btn-ghost btn-block" type="button" id="btn-mask-pii">Samarkan Data Pribadi (NIK, email, HP)</button>
+    <button type="button" class="btn btn-ghost btn-block" id="btn-mask-pii">Samarkan Data Pribadi (<abbr title="Nomor Induk Kependudukan">NIK</abbr>, email, HP)</button>
 
   <details class="extra-fields" id="extra-fields">
     <summary>Data tambahan (opsional) <span aria-hidden="true">&#9662;</span></summary>
@@ -86,7 +86,7 @@
   </label>
 
   <button class="btn btn-block" type="button" id="btn-run-teaser" disabled>Cek 3 Risiko TMS Gratis</button>
-  <button class="btn btn-block" type="button" id="btn-run-pro" disabled>Audit Penuh, Draft Surat &amp; Strategi SKD (Pro)</button>
+  <button class="btn btn-block" type="button" id="btn-run-pro" disabled>Audit Penuh, Draft Surat &amp; Strategi SKD (Seleksi Kompetensi Dasar) (Pro)</button>
   <p class="sub-label privacy-inline">Teks hanya dikirim setelah persetujuanmu — lihat <a href="privacy.html">Kebijakan Privasi</a>.</p>
 </div>
 
@@ -110,7 +110,7 @@
   <ul class="pro-benefits">
     <li>Audit penuh kelengkapan &amp; risiko TMS berkas lamaran</li>
     <li>Draft surat pernyataan/lamaran siap pakai</li>
-    <li>Strategi SKD berbasis skor opsional TWK/TIU/TKP</li>
+    <li>Strategi SKD berbasis skor opsional TWK (Tes Wawasan Kebangsaan)/TIU (Tes Intelegensia Umum)/TKP (Tes Karakteristik Pribadi)</li>
   </ul>
   <div class="field">
     <label for="input-license-code">Punya kode lisensi?</label>
@@ -132,7 +132,7 @@
 
 </main>
 <footer id="app-footer">
-  <p>CPNS Kita — alat bantu persiapan CPNS 2026. Independen, bukan bagian dari BKN/SSCASN/KemenPANRB.</p>
+  <p>CPNS Kita — alat bantu persiapan CPNS (Calon Pegawai Negeri Sipil) 2026. Independen, bukan bagian dari BKN (Badan Kepegawaian Negara)/SSCASN (Sistem Seleksi Calon Aparatur Sipil Negara)/KemenPANRB (Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi).</p>
   <p>Bantuan &amp; pertanyaan: <a href="mailto:kode@cvkita.id">kode@cvkita.id</a></p>
   <p><a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
 </footer>
@@ -141,7 +141,7 @@
 <script src="js/analyzer.js?v=4"></script>
 <nav class="bottom-tab-bar" aria-label="Navigasi utama">
   <a href="index.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 7h7M6.5 10h7M6.5 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Formasi</span></a>
-  <a href="tryout.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>TryOut</span></a>
+  <a href="tryout.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Tryout</span></a>
   <a href="audit-berkas.html" aria-current="page"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5l6.5 2.6v4.4c0 4-2.7 6.9-6.5 8-3.8-1.1-6.5-4-6.5-8V5.1L10 2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Audit</span></a>
 </nav>
 </body>

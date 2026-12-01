@@ -3,19 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mini TryOut SKD — CPNS Kita</title>
-  <meta name="description" content="Mini TryOut CAT SKD orisinal 30 soal terinspirasi format CAT SKD, timer 27 menit, kalkulator Passing Grade KepmenPANRB 674/2026, cek kelayakan nilai SKD 2024.">
-    <link rel="canonical" href="https://cpns.cvkita.id/tryout.html>
+  <title>Mini Tryout SKD — CPNS Kita</title>
+  <meta name="description" content="Mini Tryout CAT SKD orisinal 30 soal terinspirasi format CAT SKD, timer 27 menit, kalkulator Passing Grade KepmenPANRB 674/2026, cek kelayakan nilai SKD 2024.">
+  <link rel="canonical" href="https://cpns.cvkita.id/tryout.html">
   <meta property="og:site_name" content="CPNS Kita">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Formasi CPNS 2026 & Anti-TMS — CPNS Kita">
   <meta property="og:description" content="Cari formasi CPNS 2026 dan hindari TMS dengan checklist berkas yang teliti.">
   <meta property="og:url" content="https://cpns.cvkita.id/">
   <meta property="og:locale" content="id_ID">
-  <link rel="stylesheet" href="css/styles.css?v=13">
+  <link rel="stylesheet" href="css/styles.css?v=14">
 <noscript>Halaman ini membutuhkan JavaScript untuk fitur interaktif. Jadwal inti: pendaftaran dibuka 27 Nov 2026 via sscasn.bkn.go.id; ditutup 21 Des 2026 (Surat Kepala BKN 7758/B-KS.04.01/SD/K/2026); SKD 2–21 Feb 2027; jadwal &amp; lokasi diumumkan 27 Jan – 1 Feb 2027 lewat SSCASN.</noscript>
 </head>
 <body>
+<!-- CP-010: top bar ujian (sticky, safe-area aware). Mirror dari ID lama; ID lama tidak dipindah. -->
+<div id="exam-topbar" hidden>
+  <div class="exam-topbar-row">
+    <span id="exam-counter" class="exam-counter">Soal 1 dari 30</span>
+    <span id="exam-timer" class="exam-timer tone-neutral">27:00</span>
+  </div>
+  <div class="exam-topbar-row">
+    <span id="exam-subtest-chip" class="badge">TWK</span>
+    <button type="button" id="exam-sheet-open" class="exam-grid-btn" aria-label="Daftar soal" aria-haspopup="dialog">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+  </div>
+  <div class="exam-progress" role="progressbar" aria-label="Soal terjawab" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div id="exam-progress-fill"></div>
+  </div>
+  <span id="exam-live" class="sr-only" aria-live="assertive"></span>
+</div>
 <header id="app-header">
   <div class="head-row">
     <a class="brand" href="index.html">CPNS<span class="brand-sub">&nbsp;Kita</span></a>
@@ -23,17 +40,17 @@
   </div>
   <nav class="tab-nav" aria-label="Navigasi utama">
     <a href="index.html">Formasi</a>
-    <a href="tryout.html" aria-current="page">TryOut</a>
+    <a href="tryout.html" aria-current="page">Tryout</a>
     <a href="audit-berkas.html">Audit Berkas</a>
   </nav>
 </header>
 
 <main>
-<h1>Simulasi Mini (30 soal)</h1>
-<p class="intro-short" id="tryout-intro">30 soal orisinal terinspirasi format CAT SKD — timer 27 menit, skor TWK+TIU+TKP. Skor adalah estimasi dari 30 soal, bukan prediksi kelulusan.</p>
+<h1>Simulasi Mini <abbr title="Computer Assisted Test">CAT</abbr> untuk <abbr title="Seleksi Kompetensi Dasar">SKD</abbr></h1>
+<p class="intro-short" id="tryout-intro">30 soal orisinal terinspirasi format CAT SKD — timer 27 menit, skor <abbr title="Tes Wawasan Kebangsaan">TWK</abbr>+<abbr title="Tes Intelegensia Umum">TIU</abbr>+<abbr title="Tes Karakteristik Pribadi">TKP</abbr>. Skor adalah estimasi dari 30 soal, bukan prediksi kelulusan.</p>
 <button type="button" class="disc-btn" id="btn-intro-more" data-target="tryout-intro-detail" aria-expanded="false" aria-controls="tryout-intro-detail">Selengkapnya &#9662;</button>
 <div class="disc-panel" id="tryout-intro-detail" hidden>
-  <p>Navigasi nomor soal, tandai ragu-ragu, dan semua subtes (TWK, TIU, TKP) ikut dihitung lalu dikonversi ke skala penuh di hasil. Dikerjakan langsung di browser.</p>
+  <p>Navigasi nomor soal, tandai ragu-ragu, dan semua subtes (<abbr title="Tes Wawasan Kebangsaan">TWK</abbr>, <abbr title="Tes Intelegensia Umum">TIU</abbr>, <abbr title="Tes Karakteristik Pribadi">TKP</abbr>) ikut dihitung lalu dikonversi ke skala penuh di hasil. Dikerjakan langsung di browser.</p>
   <p><strong>Disclaimer estimasi:</strong> skor skala penuh hanyalah <strong>estimasi</strong> yang diperoleh dari 30 soal — SKD asli berisi 110 soal. Hasil ini <strong>bukan prediksi kelulusan</strong>.</p>
 </div>
 
@@ -71,8 +88,8 @@
     <div id="cat-options-list"></div>
   </div>
   <div class="breakdown-row exam-controls">
-    <button class="btn btn-ghost" id="btn-prev-q">&#8592; Sebelumnya</button>
-    <button class="btn btn-ghost" id="btn-flag-q">Ragu-Ragu</button>
+    <button class="btn btn-ghost" id="btn-prev-q">&#8249;<span class="sr-only">Sebelumnya</span></button>
+    <button class="btn btn-ghost" id="btn-flag-q" aria-pressed="false">Ragu-Ragu</button>
     <button class="btn" id="btn-next-q">Berikutnya &#8594;</button>
   </div>
   <button class="btn btn-block" id="btn-finish-cat">Selesai &amp; Hitung Skor</button>
@@ -85,6 +102,12 @@
   <div class="breakdown-row"><span class="label">TWK (skala 150)</span><span class="money-value" id="cat-result-twk">0</span></div>
   <div class="breakdown-row"><span class="label">TIU (skala 175)</span><span class="money-value" id="cat-result-tiu">0</span></div>
   <div class="breakdown-row"><span class="label">TKP (skala 225)</span><span class="money-value" id="cat-result-tkp">0</span></div>
+  <!-- CP-010: bar hasil dengan nama lengkap subtes (nilai diambil dari ID hasil lama) -->
+  <div class="exam-result-bars">
+    <div class="res-bar"><span class="res-label">TWK · Tes Wawasan Kebangsaan</span><div class="res-bar-track"><div class="res-bar-fill" id="exam-bar-twk-fill" style="width:0%"></div></div><span class="money-value" id="exam-bar-twk-val">0</span></div>
+    <div class="res-bar"><span class="res-label">TIU · Tes Intelegensia Umum</span><div class="res-bar-track"><div class="res-bar-fill" id="exam-bar-tiu-fill" style="width:0%"></div></div><span class="money-value" id="exam-bar-tiu-val">0</span></div>
+    <div class="res-bar"><span class="res-label">TKP · Tes Karakteristik Pribadi</span><div class="res-bar-track"><div class="res-bar-fill" id="exam-bar-tkp-fill" style="width:0%"></div></div><span class="money-value" id="exam-bar-tkp-val">0</span></div>
+  </div>
   <div class="breakdown-row"><span class="label">Total</span><span class="money-value" id="cat-result-total">0</span></div>
   <div class="breakdown-row"><span class="label">Status</span><span class="badge" id="cat-result-status">-</span></div>
   <div class="breakdown-row"><span class="label">Jalur</span><span class="badge" id="cat-result-jalur">-</span></div>
@@ -96,7 +119,7 @@
 
 <div class="card" id="calc-skd-panel" hidden>
   <h2>Kalkulator Passing Grade 2026</h2>
-  <p class="notice">Dasar hukum: <a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" rel="noopener">KepmenPANRB No. 674 Tahun 2026</a>, ditetapkan 20 November 2026 (MenPANRB Rini Widyantini), berlaku sejak tanggal ditetapkan (Diktum KEEMPAT). SKD berisi 110 soal: TWK 30, TIU 35, TKP 45; durasi 100 menit (130 menit bagi penyandang disabilitas sensorik netra) — Lampiran I hlm. 18. Nilai maksimal kumulatif 550: TWK 150 · TIU 175 · TKP 225 — Lampiran I hlm. 19. KepmenPANRB 406/2026 (TKP 156) hanya berlaku untuk seleksi sekolah kedinasan, bukan jalur ini.</p>
+  <p class="notice">Dasar hukum: <a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" rel="noopener"><abbr title="Keputusan Menteri Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi">KepmenPANRB</abbr> No. 674 Tahun 2026</a>, ditetapkan 20 November 2026 (MenPANRB Rini Widyantini), berlaku sejak tanggal ditetapkan (Diktum KEEMPAT). SKD berisi 110 soal: TWK 30, TIU 35, TKP 45; durasi 100 menit (130 menit bagi penyandang disabilitas sensorik netra) — Lampiran I hlm. 18. Nilai maksimal kumulatif 550: TWK 150 · TIU 175 · TKP 225 — Lampiran I hlm. 19. KepmenPANRB 406/2026 (TKP 156) hanya berlaku untuk seleksi sekolah kedinasan, bukan jalur ini.</p>
   <p class="notice">Batas nilai (Diktum KETIGA → Lampiran II, KepmenPANRB 674/2026): Kebutuhan umum — TWK 65 · TIU 80 · TKP 166. Khusus cum laude &amp; diaspora — kumulatif 311 dengan TIU 85. Khusus disabilitas &amp; putra/putri Papua — kumulatif 286 dengan TIU 60. Olahragawan berprestasi — nilai terendah pelamar kelompok tersebut. (Lampiran II, hlm. 23–24.)</p>
   <div class="field">
     <label for="input-score-twk">Skor TWK (0–150)</label>
@@ -121,7 +144,7 @@
   <button class="btn btn-block" id="btn-evaluate-pg">Cek Kelulusan</button>
   <p id="skd-pg-result" class="notice" aria-live="polite"></p>
   <h3>Cek Kelayakan Memakai Nilai SKD 2024</h3>
-  <p>Nilai SKD 2024 bisa dipakai di seleksi 2026 hanya jika semua syarat ini terpenuhi: <strong>NIK sama</strong>, <strong>jenjang pendidikan sama</strong>, <strong>memenuhi nilai ambang batas SKD 2026</strong>, dan <strong>lulus seleksi administrasi</strong>. Peringatan resmi: peserta yang memakai nilai SKD 2024 tidak diperbolehkan mengikuti ujian SKD 2026. Dasar ketentuan: <a href="https://jdih.menpan.go.id" rel="noopener">KepmenPANRB No. 674 Tahun 2026 (JDIH KemenPANRB)</a>.</p>
+  <p>Nilai SKD 2024 bisa dipakai di seleksi 2026 hanya jika semua syarat ini terpenuhi: <strong><abbr title="Nomor Induk Kependudukan">NIK</abbr> sama</strong>, <strong>jenjang pendidikan sama</strong>, <strong>memenuhi nilai ambang batas SKD 2026</strong>, dan <strong>lulus seleksi administrasi</strong>. Peringatan resmi: peserta yang memakai nilai SKD 2024 tidak diperbolehkan mengikuti ujian SKD 2026. Dasar ketentuan: <a href="https://jdih.menpan.go.id" rel="noopener">KepmenPANRB No. 674 Tahun 2026 (<abbr title="Jaringan Dokumentasi dan Informasi Hukum">JDIH</abbr> KemenPANRB)</a>.</p>
   <div id="skd-2024-check">
     <div class="toggle-row"><label><input type="checkbox" id="chk-same-nik"> NIK sama (single account) dengan 2024</label></div>
     <div class="toggle-row"><label><input type="checkbox" id="chk-same-edu"> Jenjang pendidikan formasi sama</label></div>
@@ -136,17 +159,47 @@
 </div>
 
 </main>
+
+<!-- CP-010: dialog konfirmasi selesai + notice waktu habis + bottom sheet daftar soal -->
+<div id="exam-confirm" role="dialog" aria-modal="true" aria-labelledby="exam-confirm-title" hidden>
+  <div class="exam-sheet-backdrop" data-exam-confirm-close></div>
+  <div class="exam-confirm-panel">
+    <h2 id="exam-confirm-title">Selesai sekarang?</h2>
+    <p id="exam-confirm-text">Masih ada soal kosong.</p>
+    <div class="exam-confirm-actions">
+      <button class="btn btn-ghost" id="exam-confirm-cancel" type="button">Lanjut mengerjakan</button>
+      <button class="btn" id="exam-confirm-yes" type="button">Ya, selesai</button>
+    </div>
+  </div>
+</div>
+
+<div id="exam-sheet" role="dialog" aria-modal="true" aria-label="Daftar soal" hidden>
+  <div class="exam-sheet-backdrop" data-exam-sheet-close></div>
+  <div class="exam-sheet-panel">
+    <div class="exam-sheet-head">
+      <h2>Daftar soal</h2>
+      <button type="button" id="exam-sheet-close" class="exam-grid-btn" aria-label="Tutup daftar soal">&times;</button>
+    </div>
+    <div id="exam-sheet-grid"></div>
+    <p id="exam-sheet-summary">Terjawab 0 · Ragu-ragu 0 · Kosong 30</p>
+    <button class="btn btn-block" type="button" id="exam-finish-btn">Selesai &amp; Hitung Skor</button>
+  </div>
+</div>
+
+<p id="exam-timeout-notice" class="notice" hidden>Waktu habis — jawaban dikirim otomatis.</p>
+
 <footer id="app-footer">
-  <p>CPNS Kita — alat bantu persiapan CPNS 2026. Independen, bukan bagian dari BKN/SSCASN/KemenPANRB.</p>
+  <p>CPNS Kita — alat bantu persiapan CPNS (Calon Pegawai Negeri Sipil) 2026. Independen, bukan bagian dari BKN (Badan Kepegawaian Negara)/SSCASN (Sistem Seleksi Calon Aparatur Sipil Negara)/KemenPANRB (Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi).</p>
   <p>Bantuan &amp; pertanyaan: <a href="mailto:kode@cvkita.id">kode@cvkita.id</a></p>
   <p><a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
 </footer>
 
 <script src="js/cpns-engine.js?v=4"></script>
 <script src="js/tryout.js?v=3"></script>
+<script src="js/focus-mode.js?v=1"></script>
 <nav class="bottom-tab-bar" aria-label="Navigasi utama">
   <a href="index.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 7h7M6.5 10h7M6.5 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Formasi</span></a>
-  <a href="tryout.html" aria-current="page"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>TryOut</span></a>
+  <a href="tryout.html" aria-current="page"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Tryout</span></a>
   <a href="audit-berkas.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5l6.5 2.6v4.4c0 4-2.7 6.9-6.5 8-3.8-1.1-6.5-4-6.5-8V5.1L10 2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Audit</span></a>
 </nav>
 </body>
