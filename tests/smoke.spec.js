@@ -6,7 +6,7 @@ const VIEWPORTS = [
   { name: 'desktop-1280x800', width: 1280, height: 800 },
 ];
 const PAGES = ['index.html', 'tryout.html', 'audit-berkas.html', 'privacy.html', 'terms.html', 'disclaimer.html'];
-const NAV_TABS = ['index.html', 'tryout.html', 'audit-berkas.html'];
+const NAV_TABS = ['index.html', 'tryout.html', 'audit-berkas.html', 'checklist.html'];
 
 for (const vp of VIEWPORTS) {
   test.describe(`smoke @${vp.name}`, () => {
@@ -32,7 +32,7 @@ for (const vp of VIEWPORTS) {
         const isMobile = page.viewportSize().width < 720;
         const navSel = isMobile ? 'nav.bottom-tab-bar a' : 'nav.tab-nav a';
         const tabs = page.locator(navSel);
-        await expect(tabs, `3 nav tab ${p}`).toHaveCount(3);
+        await expect(tabs, `4 nav tab ${p}`).toHaveCount(4);
         for (const t of NAV_TABS) {
           await expect(page.locator(`${navSel}[href="${t}"]`)).toBeVisible();
         }

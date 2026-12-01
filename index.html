@@ -12,7 +12,7 @@
   <meta property="og:description" content="Cari formasi CPNS 2026 dan hindari TMS dengan checklist berkas yang teliti.">
   <meta property="og:url" content="https://cpns.cvkita.id/">
   <meta property="og:locale" content="id_ID">
-  <link rel="stylesheet" href="css/styles.css?v=15">
+  <link rel="stylesheet" href="css/styles.css?v=16">
 <noscript>
   <div style="border:1px solid #DBE4EC;border-radius:10px;padding:16px;margin:16px 0;background:#fff">
     <strong>Jadwal CPNS 2026</strong>
@@ -57,6 +57,7 @@
   </div>
   <nav class="tab-nav" aria-label="Navigasi utama">
     <a href="index.html" aria-current="page">Formasi</a>
+    <a href="checklist.html">Checklist</a>
     <a href="tryout.html" aria-current="">Tryout</a>
     <a href="audit-berkas.html" aria-current="">Audit Berkas</a>
   </nav>
@@ -183,17 +184,16 @@
   <nav id="formasi-pagination" class="pagination" aria-label="Navigasi halaman hasil formasi" hidden></nav>
 </section>
 
-<section class="card checklist-card" id="nav-checklist">
-  <h2>Checklist Berkas Anti-TMS SSCASN 2026</h2>
-  <p class="checklist-note">Sesuai siaran pers BKN (27 Nov 2026): dokumen pendidikan cukup transkrip nilai — ijazah dan pasfoto tidak perlu diunggah; surat lamaran &amp; surat pernyataan digabung satu dokumen. Persyaratan detail tiap instansi bisa berbeda: <strong>ikuti pengumuman instansi yang kamu lamar</strong>. <a href="https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/" rel="noopener">Sumber</a></p>
-  <div class="progress-track" aria-hidden="true">
-    <div class="progress-fill" id="checklist-progress-bar" style="width:0%"></div>
+<span id="checklist-legacy-anchor" aria-hidden="true"></span>
+<!-- CP-012: kartu ringkas checklist beranda (detail di checklist.html) -->
+<section class="card checklist-mini-card" id="nav-checklist-card">
+  <h2>Checklist Berkas Anti-TMS</h2>
+  <div class="chk-mini-row">
+    <p id="checklist-card-status" aria-live="polite">Belum dimulai</p>
+    <a class="btn chk-mini-btn" id="btn-checklist-open" href="checklist.html">Mulai</a>
   </div>
-  <p id="checklist-progress-text">0/8 siap (0%)</p>
-  <div id="checklist-items-list"></div>
-  <div class="checklist-actions">
-    <button type="button" class="btn btn-ghost" id="btn-copy-checklist">Salin Ringkasan Progres</button>
-    <button type="button" class="btn btn-ghost" id="btn-reset-checklist">Reset Checklist</button>
+  <div class="progress-track chk-mini-track" aria-hidden="true">
+    <div class="progress-fill" id="checklist-card-bar" style="width:0%"></div>
   </div>
 </section>
 
@@ -248,6 +248,7 @@
 
 <script src="js/cpns-engine.js?v=4"></script>
 <script src="js/app.js?v=9"></script>
+<script src="js/checklist.js?v=1"></script>
 <section class="card" id="faq">
   <h2>Pertanyaan yang sering diajukan</h2>
   <h3>Berapa usia maksimal peserta CPNS 2026?</h3>
@@ -261,6 +262,7 @@
 </section>
 <nav class="bottom-tab-bar" aria-label="Navigasi utama">
   <a href="index.html" aria-current="page"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 7h7M6.5 10h7M6.5 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Formasi</span></a>
+  <a href="checklist.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10.5l2.5 2.5 5-5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Checklist</span></a>
   <a href="tryout.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Tryout</span></a>
   <a href="audit-berkas.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5l6.5 2.6v4.4c0 4-2.7 6.9-6.5 8-3.8-1.1-6.5-4-6.5-8V5.1L10 2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Audit</span></a>
 </nav>

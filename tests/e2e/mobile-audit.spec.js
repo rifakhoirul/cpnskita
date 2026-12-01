@@ -95,6 +95,8 @@ for (const vp of VIEWPORTS) {
             if (r.height <= 0 || r.width <= 0) return false;
             const style = getComputedStyle(el);
             if (style.visibility === 'hidden' || style.display === 'none') return false;
+            // elemen yang disembunyikan visual (aria-hidden atau .formasi-legacy) bukan target tap
+            if (el.closest('[aria-hidden="true"]') || el.closest('.formasi-legacy')) return false;
             // induk toggle-row mewakili input kecil di dalamnya (kolom H: wrapper .toggle-row)
             if (el.closest('.toggle-row') && (el.type === 'radio' || el.type === 'checkbox')) return false;
             return true;

@@ -77,13 +77,14 @@ test.describe('CP-003: formasi, countdown & checklist', () => {
   }
 
   // (e) Checklist persist di localStorage cp_checklist_v1 setelah reload + reset
+  //     CP-012: checklist interaktif pindah ke checklist.html; beranda hanya kartu ringkas.
   test('checklist persist & reset', async ({ page }) => {
-    await page.goto('/index.html');
+    await page.goto('/checklist.html');
     const boxes = page.locator('#checklist-items-list input[type="checkbox"]');
     await expect(boxes).toHaveCount(8);
     await boxes.nth(0).check();
     await boxes.nth(3).check();
-    await expect(page.locator('#checklist-progress-text')).toContainText('2/8 siap (25%)');
+    await expect(page.locator('#checklist-progress-text')).toContainText('2 dari 8 siap');
 
     await page.reload();
     await expect(boxes).toHaveCount(8);
@@ -96,8 +97,9 @@ test.describe('CP-003: formasi, countdown & checklist', () => {
     expect(parsed['3']).toBe(true);
 
     await page.click('#btn-reset-checklist');
+    await page.click('#btn-reset-confirm');
     await expect(boxes.nth(0)).not.toBeChecked();
-    await expect(page.locator('#checklist-progress-text')).toContainText('0/8 siap (0%)');
+    await expect(page.locator('#checklist-progress-text')).toContainText('0 dari 8 siap');
     expect(await page.evaluate(() => localStorage.getItem('cp_checklist_v1'))).toBeNull();
   });
 
