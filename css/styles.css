@@ -471,7 +471,9 @@ input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; }
 .pagination-ellipsis { align-self: center; padding: 0 4px; color: var(--ink); }
 .pagination-desktop { display: none; }
 @media (min-width: 720px) {
-  .pagination-mobile { display: none; }
+  .pagination-mobile { display: flex; }
+  .pagination-mobile .pagination-status,
+  .pagination-mobile .pagination-jump { display: none; }
   .pagination-desktop { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 }
 /* Skeleton & error */
