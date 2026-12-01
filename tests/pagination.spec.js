@@ -47,7 +47,7 @@ for (const viewport of [{ w: 375, h: 812 }, { w: 1280, h: 800 }]) {
 
     // Halaman di luar rentang → clamp ke halaman valid
     await page.goto('/?page=999', { waitUntil: 'networkidle' });
-    await expect(page.locator('#formasi-result-count')).toContainText('Menampilkan 81–100');
+    await expect(page.locator('#formasi-result-count')).toContainText('Menampilkan 81–90');
 
     // Ganti filter → kembali ke halaman 1
     await page.goto('/?page=3', { waitUntil: 'networkidle' });
@@ -75,9 +75,11 @@ test('[1280px] nomor halaman dengan elipsis saat banyak halaman', async ({ page 
   // Mock 1000 formasi → 50 halaman, supaya elipsis muncul
   const data = await page.request.get('http://localhost:8096/data/formasi-2026.json').then((r) => r.json());
   const big = [];
-  for (let i = 0; i < 10; i++) {
-    data.formasi.forEach((f) => big.push({ ...f, kode: f.kode + '-' + i }));
+  const base = data.formasi;
+  while (big.length < 1000) {
+    base.forEach((f) => big.push({ ...f, kode: f.kode + '-' + big.length }));
   }
+  big.length = 1000;
   await page.route('**/data/formasi-2026.json*', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ formasi: big }) }));
   await gotoBeranda(page, '/?page=25');

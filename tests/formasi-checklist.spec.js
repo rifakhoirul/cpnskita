@@ -26,7 +26,7 @@ test.describe('CP-003: formasi, countdown & checklist', () => {
     await expect(page.locator('#countdown-pendaftaran-days')).not.toHaveText('–');
     await expect(page.locator('#countdown-skd-days')).not.toHaveText('–');
     await expect(page.locator('#active-stage-badge')).not.toHaveText('Memuat jadwal…');
-    await expect(page.locator('#formasi-result-count')).toContainText('dari 100 formasi');
+    await expect(page.locator('#formasi-result-count')).toContainText('dari 90 formasi');
     // Pagination: hanya satu halaman (20 baris) yang dirender ke DOM
     await expect(page.locator('#formasi-result-list .formasi-card')).toHaveCount(20, { timeout: 10000 });
     const opts = await page.locator('#select-instansi option').count();
@@ -46,16 +46,15 @@ test.describe('CP-003: formasi, countdown & checklist', () => {
     const strCards = page.locator('#formasi-result-list .formasi-card');
     const count = await strCards.count();
     expect(count).toBeGreaterThan(0);
-    await expect(page.locator('#formasi-result-list .tag-str').first()).toBeVisible();
+    await expect(page.locator('#formasi-result-list .chip-str').first()).toBeVisible();
 
     await page.selectOption('#select-wajib-str', '');
     await page.selectOption('#select-sort-formasi', 'gaji_desc');
-    const firstMoney = await page.locator('#formasi-result-list .money-value').first().innerText();
-    // gaji tertinggi harus bukan "Tidak dirinci"
-    expect(firstMoney).not.toContain('Tidak dirinci');
+    const firstGaji = await page.locator('#formasi-result-list .chip-gaji').first().innerText();
+    expect(firstGaji).toMatch(/Rp \d/);
 
     await page.click('#btn-reset-filter');
-    await expect(page.locator('#formasi-result-count')).toContainText('dari 100 formasi');
+    await expect(page.locator('#formasi-result-count')).toContainText('dari 90 formasi');
   });
 
   // (d) .money-value 1 baris & tidak ada horizontal overflow (375x812 & 1280x800)
@@ -65,10 +64,10 @@ test.describe('CP-003: formasi, countdown & checklist', () => {
       const page = await ctx.newPage();
       await page.goto('/index.html');
       await expect(page.locator('#formasi-result-list .formasi-card').first()).toBeVisible();
-      const box = await page.locator('#formasi-result-list .money-value').first().boundingBox();
+      const box = await page.locator('#formasi-result-list .chip-gaji').first().boundingBox();
       if (box) {
         expect(box.height).toBeLessThan(30);
-        expect(await page.locator('#formasi-result-list .money-value').first().evaluate(el => getComputedStyle(el).whiteSpace)).toBe('nowrap');
+        expect(await page.locator('#formasi-result-list .chip-gaji').first().evaluate(el => getComputedStyle(el).whiteSpace)).toBe('nowrap');
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(vp.width);
       await ctx.close();

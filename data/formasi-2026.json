@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "versi": 1,
-  "dibuat": "2026-11-29",
+  "versi": 2,
+  "dibuat": "2026-12-01",
   "task": "CP-002",
   "sumber": "Pengumuman resmi formasi CPNS 2026 (10 instansi) dari folder Drive Formasi 2026 + Surat BKN 7758/B-KS.04.01/SD/K/2026 + KepmenPANRB 674/2026",
   "instansi": [
@@ -17,7 +17,19 @@
    "Kepolisian Negara Republik Indonesia (PNS Polri)"
   ],
   "jumlah_entri": 100,
-  "catatan": "Data dikurasi dari PDF resmi, tanpa mengarang angka. Kuota/gaji=0 bila tidak dirinci di dokumen. Tidak ada isi scanbook berhak cipta yang disalin."
+  "catatan": "Data dikurasi dari PDF resmi, tanpa mengarang angka. Kuota/gaji=0 bila tidak dirinci di dokumen. Tidak ada isi scanbook berhak cipta yang disalin.",
+  "duplikat_dihapus": [
+   "BPKP-001",
+   "BPKP-002",
+   "BPKP-003",
+   "BPKP-004",
+   "BPKP-005",
+   "BPKP-006",
+   "BPKP-007",
+   "BPKP-008",
+   "BPKP-009",
+   "BPKP-012"
+  ]
  },
  "formasi": [
   {
@@ -1495,305 +1507,6 @@
    "sumber_dokumen": "2026_FORMASI_KEMENKOP.txt"
   },
   {
-   "id": "BPKP-001",
-   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
-   "kode_instansi": "BPKP",
-   "jabatan": "Auditor Ahli Pertama (Rumpun Akuntansi)",
-   "kuota": 1050,
-   "gaji_min": 9600000,
-   "gaji_max": 11500000,
-   "pendidikan_jenjang": [
-    "D-IV",
-    "S-1"
-   ],
-   "pendidikan_jurusan": [
-    "D-IV Akuntansi",
-    "D-IV Akuntansi Bank Syariah",
-    "D-IV Akuntansi dan Perbankan",
-    "D-IV Akuntansi Keuangan",
-    "D-IV Akuntansi Keuangan Perusahaan",
-    "D-IV Akuntansi Keuangan Publik",
-    "D-IV Akuntansi Komputer",
-    "D-IV Akuntansi Lembaga Keuangan Syariah",
-    "D-IV Akuntansi Manajemen",
-    "D-IV Akuntansi Perpajakan",
-    "D-IV Akuntansi Sektor Publik",
-    "D-IV Analisis Keuangan",
-    "D-IV Ekonomi",
-    "D-IV Ekonomi Akuntansi",
-    "D-IV Ekonomi Keuangan",
-    "D-IV Ekonomi Pembangunan",
-    "D-IV Ekonomi Publik",
-    "D-IV Ekonomi Syariah",
-    "D-IV Ekonomi Terapan",
-    "D-IV Ilmu Akuntansi",
-    "D-IV Ilmu Ekonomi",
-    "D-IV Keuangan Daerah",
-    "D-IV Komputer Akuntansi",
-    "D-IV Komputerisasi Akuntansi",
-    "S-1 Akuntansi",
-    "S-1 Akuntansi Keuangan Publik",
-    "S-1 Akuntansi Komputer",
-    "S-1 Akuntansi Manajemen",
-    "S-1 Akuntansi Negara",
-    "S-1 Akuntansi Perpajakan",
-    "S-1 Akuntansi Sektor Publik",
-    "S-1 Akuntansi Syariah",
-    "S-1 Ekonomi Pembangunan",
-    "S-1 Ilmu Akuntansi",
-    "S-1 Komputerisasi Akuntansi",
-    "S-1 Sistem Informasi Akuntansi"
-   ],
-   "wajib_str": false,
-   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
-   "sumber_dokumen": "2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
-  },
-  {
-   "id": "BPKP-002",
-   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
-   "kode_instansi": "BPKP",
-   "jabatan": "Auditor Ahli Pertama (Rumpun Manajemen)",
-   "kuota": 150,
-   "gaji_min": 9600000,
-   "gaji_max": 11500000,
-   "pendidikan_jenjang": [
-    "D-IV",
-    "S-1"
-   ],
-   "pendidikan_jurusan": [
-    "D-IV Ekonomi Manajemen",
-    "D-IV Manajemen",
-    "D-IV Manajemen Akuntansi",
-    "D-IV Manajemen Aset",
-    "D-IV Manajemen Bisnis",
-    "D-IV Manajemen Keuangan",
-    "D-IV Manajemen Keuangan Negara",
-    "S-1 Bisnis dan Manajemen",
-    "S-1 Ilmu Manajemen",
-    "S-1 Manajemen",
-    "S-1 Manajemen Akuntansi",
-    "S-1 Manajemen Aset",
-    "S-1 Manajemen Bisnis",
-    "S-1 Manajemen Keuangan",
-    "S-1 Manajemen Keuangan Negara",
-    "S-1 Manajemen Pembangunan",
-    "S-1 Manajemen Pemerintahan",
-    "S-1 Manajemen Perusahaan"
-   ],
-   "wajib_str": false,
-   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
-   "sumber_dokumen": "2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
-  },
-  {
-   "id": "BPKP-003",
-   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
-   "kode_instansi": "BPKP",
-   "jabatan": "Auditor Ahli Pertama (Rumpun Teknologi Informasi)",
-   "kuota": 225,
-   "gaji_min": 9600000,
-   "gaji_max": 11500000,
-   "pendidikan_jenjang": [
-    "D-IV",
-    "S-1"
-   ],
-   "pendidikan_jurusan": [
-    "D-IV Ilmu Komputer",
-    "D-IV Informatika",
-    "D-IV Manajemen Informasi",
-    "D-IV Manajemen Informatika",
-    "D-IV Manajemen Sistem Informasi",
-    "D-IV Sistem Informatika",
-    "D-IV Teknik Informatika",
-    "D-IV Teknik Komputer dan Informatika",
-    "S-1 Ilmu Komputer",
-    "S-1 Informatika",
-    "S-1 Manajemen Informasi",
-    "S-1 Sistem Informatika",
-    "S-1 Teknik Informatika",
-    "S-1 Teknik Komputer dan Informatika"
-   ],
-   "wajib_str": false,
-   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
-   "sumber_dokumen": "2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
-  },
-  {
-   "id": "BPKP-004",
-   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
-   "kode_instansi": "BPKP",
-   "jabatan": "Auditor Ahli Pertama (Rumpun Teknik Sipil)",
-   "kuota": 75,
-   "gaji_min": 9600000,
-   "gaji_max": 11500000,
-   "pendidikan_jenjang": [
-    "D-IV",
-    "S-1"
-   ],
-   "pendidikan_jurusan": [
-    "D-IV Konstruksi Bangunan",
-    "D-IV Konstruksi Sipil",
-    "D-IV Manajemen Konstruksi",
-    "D-IV Teknik Konstruksi",
-    "D-IV Teknik Sipil",
-    "D-IV Teknik Sipil Bangunan Gedung",
-    "D-IV Teknik Sipil dan Perencanaan",
-    "S-1 Konstruksi Sipil",
-    "S-1 Manajemen Rekayasa Konstruksi",
-    "S-1 Teknik Sipil",
-    "S-1 Teknik Sipil Bangunan Gedung",
-    "S-1 Teknik Sipil dan Perencanaan"
-   ],
-   "wajib_str": false,
-   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
-   "sumber_dokumen": "2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
-  },
-  {
-   "id": "BPKP-005",
-   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
-   "kode_instansi": "BPKP",
-   "jabatan": "Arsiparis Ahli Pertama",
-   "kuota": 10,
-   "gaji_min": 9600000,
-   "gaji_max": 11500000,
-   "pendidikan_jenjang": [
-    "D-IV",
-    "S-1"
-   ],
-   "pendidikan_jurusan": [
-    "D-IV Kearsipan",
-    "D-IV Kearsipan dan Informasi Digital",
-    "D-IV Kearsipan Digital",
-    "D-IV Manajemen Rekod dan Arsip",
-    "S-1 Ilmu Informasi dan Perpustakaan",
-    "S-1 Ilmu Perpustakaan",
-    "S-1 Kearsipan",
-    "S-1 Perpustakaan dan Sains Informasi",
-    "S-1 Studi Pemerintahan"
-   ],
-   "wajib_str": false,
-   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
-   "sumber_dokumen": "2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
-  },
-  {
-   "id": "BPKP-006",
-   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
-   "kode_instansi": "BPKP",
-   "jabatan": "Pranata Hubungan Masyarakat Ahli Pertama",
-   "kuota": 67,
-   "gaji_min": 9600000,
-   "gaji_max": 11500000,
-   "pendidikan_jenjang": [
-    "D-IV",
-    "S-1"
-   ],
-   "pendidikan_jurusan": [
-    "D-IV Desain Komunikasi Visual",
-    "D-IV Hubungan Masyarakat",
-    "D-IV Ilmu Komunikasi",
-    "D-IV Komunikasi",
-    "D-IV Komunikasi Digital",
-    "D-IV Komunikasi Massa",
-    "D-IV Teknik Informatika",
-    "S-1 Desain Komunikasi Visual",
-    "S-1 Hubungan Masyarakat",
-    "S-1 Ilmu Hubungan Masyarakat",
-    "S-1 Ilmu Komunikasi",
-    "S-1 Jurnalistik",
-    "S-1 Komunikasi",
-    "S-1 Komunikasi Publik",
-    "S-1 Sains Komunikasi"
-   ],
-   "wajib_str": false,
-   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
-   "sumber_dokumen": "2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
-  },
-  {
-   "id": "BPKP-007",
-   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
-   "kode_instansi": "BPKP",
-   "jabatan": "Analis Anggaran Ahli Pertama",
-   "kuota": 5,
-   "gaji_min": 9600000,
-   "gaji_max": 11500000,
-   "pendidikan_jenjang": [
-    "D-IV",
-    "S-1"
-   ],
-   "pendidikan_jurusan": [
-    "D-IV Administrasi Keuangan Negara",
-    "D-IV Akuntansi",
-    "D-IV Keuangan",
-    "D-IV Komputerisasi Akuntansi",
-    "D-IV Manajemen Keuangan",
-    "D-IV Manajemen Keuangan Negara",
-    "S-1 Administrasi Keuangan",
-    "S-1 Akuntansi",
-    "S-1 Manajemen Keuangan",
-    "S-1 Manajemen Keuangan Negara",
-    "S-1 Manajemen Perbendaharaan",
-    "S-1 Sistem Informasi Akuntansi"
-   ],
-   "wajib_str": false,
-   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
-   "sumber_dokumen": "2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
-  },
-  {
-   "id": "BPKP-008",
-   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
-   "kode_instansi": "BPKP",
-   "jabatan": "Statistisi Ahli Pertama",
-   "kuota": 8,
-   "gaji_min": 9600000,
-   "gaji_max": 11500000,
-   "pendidikan_jenjang": [
-    "D-IV",
-    "S-1"
-   ],
-   "pendidikan_jurusan": [
-    "D-IV Ilmu Statistik",
-    "D-IV Komputasi Statistik",
-    "D-IV Statistik",
-    "D-IV Statistika",
-    "D-IV Statistika Bisnis",
-    "D-IV Statistika Ekonomi",
-    "S-1 Ilmu Statistik",
-    "S-1 Komputasi Statistika",
-    "S-1 Statistik",
-    "S-1 Statistika",
-    "S-1 Statistika Bisnis",
-    "S-1 Statistika dan Sains Data",
-    "S-1 Statistika Ekonomi",
-    "S-1 Statistika Keuangan"
-   ],
-   "wajib_str": false,
-   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
-   "sumber_dokumen": "2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
-  },
-  {
-   "id": "BPKP-009",
-   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
-   "kode_instansi": "BPKP",
-   "jabatan": "Analis Hukum Ahli Pertama",
-   "kuota": 5,
-   "gaji_min": 9600000,
-   "gaji_max": 11500000,
-   "pendidikan_jenjang": [
-    "D-IV",
-    "S-1"
-   ],
-   "pendidikan_jurusan": [
-    "D-IV Hukum",
-    "D-IV Hukum Tata Negara",
-    "D-IV Ilmu Hukum",
-    "S-1 Hukum",
-    "S-1 Hukum Administrasi Negara",
-    "S-1 Hukum Tata Negara",
-    "S-1 Ilmu Hukum"
-   ],
-   "wajib_str": false,
-   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
-   "sumber_dokumen": "2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
-  },
-  {
    "id": "BPKP-010",
    "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
    "kode_instansi": "BPKP",
@@ -1844,28 +1557,6 @@
     "S-1 Manajemen Keuangan Negara",
     "S-1 Manajemen Perbendaharaan",
     "S-1 Sistem Informasi Akuntansi"
-   ],
-   "wajib_str": false,
-   "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",
-   "sumber_dokumen": "2026_BPKP_RINCIAN_JABATAN_DAN_KUALIFIKASI_PENDIDIKAN.txt"
-  },
-  {
-   "id": "BPKP-012",
-   "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
-   "kode_instansi": "BPKP",
-   "jabatan": "Pengolah Data dan Informasi (Pengelola Keuangan)",
-   "kuota": 43,
-   "gaji_min": 7700000,
-   "gaji_max": 9200000,
-   "pendidikan_jenjang": [
-    "D-III"
-   ],
-   "pendidikan_jurusan": [
-    "D-III Administrasi Keuangan",
-    "D-III Administrasi Keuangan Negara",
-    "D-III Administrasi Perpajakan",
-    "D-III Manajemen Administrasi Akuntansi",
-    "D-III Manajemen Administrasi Keuangan"
    ],
    "wajib_str": false,
    "syarat_khusus": "Tidak ada syarat khusus tambahan selain persyaratan umum seleksi PNS BPKP TA 2026 (Pengumuman KP.00.01/PENG-2/SU/02/2026)",

@@ -126,45 +126,108 @@
     }
   }
 
+  /* ---- Kartu formasi ringkas (expand/collapse) ---- */
+  var openFormasiCards = {};   /* id -> true; dibersihkan saat ganti halaman/filter */
+  var GAJI_ESTIMASI_BASIS = 'Estimasi: gaji pokok PNS golongan III/I + tunjangan kinerja ' +
+    '(kelas jabatan) — angka tidak dirinci dalam dokumen instansi. Bandingkan di sscasn.bkn.go.id.';
+
+  function formatSalaryJt(min, max) {
+    function jt(n) {
+      var v = Math.round(n / 100000) / 10; /* 1 desimal, tanpa float-drift */
+      return String(v).replace('.', ',');
+    }
+    if (min > 0 && max > 0 && min !== max) return 'Rp ' + jt(min) + '\u2013' + jt(max) + ' jt';
+    if (max > 0) return 'Rp ' + jt(max) + ' jt';
+    return null;
+  }
+
+  function formatSumberLabel(f) {
+    var s = String(f.sumber_dokumen || '').trim();
+    var m = s.match(/^(20\d\d)\s*\(([^)]+)\)\s*Lampiran\s*(I|II|I dan II)/i);
+    if (m) {
+      var nama = (f.kode_instansi && f.kode_instansi.length <= 12 && f.kode_instansi.indexOf(' ') === -1)
+        ? f.kode_instansi : 'Instansi';
+      return 'Pengumuman Seleksi CPNS ' + nama + ' TA 2026 (' + m[2] + '), Lampiran I dan II';
+    }
+    return s.replace(/\.txt$/i, '').replace(/_/g, ' ') || 'Dokumen resmi instansi 2026';
+  }
+
+  function splitSyarat(s) {
+    return String(s || '').split(/;\s*/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+
   function renderFormasiList(items) {
     var listEl = document.getElementById('formasi-result-list');
     if (!listEl) return;
-    /* Ringkasan "Menampilkan 21–40 dari N formasi" kini diatur renderFormasiPage (pagination). */
     if (!items.length) {
       listEl.innerHTML = '<p class="empty-state">Tidak ada formasi yang cocok dengan filtermu. Coba kurangi filter atau longgarkan kata kunci pencarian.</p>';
+      bindFormasiToggle(listEl);
       return;
     }
     var html = [];
     for (var i = 0; i < items.length; i++) {
       var f = items[i];
-      var money;
-      if (f.gaji_min > 0 && f.gaji_max > 0) {
-        money = '<span class="money-value">' + esc(formatMoney(f.gaji_min)) + ' \u2013 ' + esc(formatMoney(f.gaji_max)) + '</span>';
-      } else if (f.gaji_max > 0) {
-        money = '<span class="money-value">' + esc(formatMoney(f.gaji_max)) + '</span>';
-      } else {
-        money = '<span class="money-value money-na">Tidak dirinci di dokumen</span>';
-      }
+      var fid = String(f.id || ('F' + i));
+      var gaji = formatSalaryJt(f.gaji_min, f.gaji_max);
       var kuota = (f.kuota || 0) > 0
-        ? '<span class="badge badge-success">Kuota ' + f.kuota + '</span>'
-        : '<span class="badge badge-muted">Lihat Pengumuman</span>';
-      var jur = (f.pendidikan_jurusan || []).slice(0, 6).map(esc).join(', ');
-      var jns = (f.pendidikan_jenjang || []).map(esc).join(', ');
-      var strTag = f.wajib_str ? '<span class="tag-str">Wajib STR</span>' : '';
-      var syarat = f.syarat_khusus ? '<p class="formasi-syarat">' + esc(f.syarat_khusus) + '</p>' : '';
+        ? '<span class="chip chip-kuota">Kuota ' + formatIdNumber(f.kuota) + '</span>'
+        : '<span class="chip chip-kuota">Kuota lihat pengumuman</span>';
+      var jns = (f.pendidikan_jenjang || []).join(', ');
+      var chips = kuota +
+        (jns ? '<span class="chip">' + esc(jns) + '</span>' : '') +
+        (gaji ? '<span class="chip chip-gaji">' + esc(gaji) + '</span>' : '') +
+        (f.wajib_str ? '<span class="chip chip-str">Wajib STR</span>' : '');
+      var jur = f.pendidikan_jurusan || [];
+      var syarat = splitSyarat(f.syarat_khusus);
+      var hasDetail = jur.length > 0 || syarat.length > 0;
+      var isOpen = !!openFormasiCards[fid];
+      var jurChips = jur.map(function (j) { return '<span class="chip chip-jurusan">' + esc(j) + '</span>'; }).join('');
+      var syaratItems = syarat.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+      var detail =
+        (jur.length ? '<h4>Jurusan</h4><div class="formasi-jurusan-wrap">' + jurChips + '</div>' : '') +
+        (syarat.length ? '<h4>Persyaratan</h4><ul class="formasi-syarat-list">' + syaratItems + '</ul>' : '') +
+        (gaji ? '<p class="formasi-gaji-note"><strong>' + esc(gaji) + '</strong> \u2014 ' + esc(GAJI_ESTIMASI_BASIS) + '</p>' : '') +
+        '<p class="formasi-sumber">Sumber: ' + esc(formatSumberLabel(f)) + '</p>';
       html.push(
-        '<article class="formasi-card card">' +
-          '<div class="formasi-head"><h3 class="formasi-jabatan">' + esc(f.jabatan) + '</h3>' + kuota + '</div>' +
-          '<p class="formasi-instansi">' + esc(f.instansi) + '</p>' +
-          '<div class="breakdown-row"><span class="label">Kisaran Penghasilan</span>' + money + '</div>' +
-          '<p class="formasi-pendidikan"><strong>Jenjang:</strong> ' + (jns || '\u2014') + '<br>' +
-          '<strong>Jurusan:</strong> ' + (jur || '\u2014') + '</p>' +
-          strTag + syarat +
-          '<p class="formasi-sumber">Sumber: ' + esc(f.sumber_dokumen || 'Dokumen resmi instansi 2026') + '</p>' +
+        '<article class="formasi-card card' + (isOpen ? ' open' : '') + '" data-formasi-id="' + esc(fid) + '">' +
+          '<div class="formasi-main">' +
+            '<h3 class="formasi-jabatan">' + esc(f.jabatan) + '</h3>' +
+            '<p class="formasi-instansi">' + esc(f.instansi) + '</p>' +
+            '<div class="formasi-chips">' + chips + '</div>' +
+          '</div>' +
+          (hasDetail
+            ? '<button type="button" class="formasi-toggle" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-controls="formasi-detail-' + esc(fid) + '">' +
+                '<span class="formasi-toggle-label">' + (isOpen ? 'Sembunyikan detail \u25B4' : 'Lihat detail \u25BE') + '</span>' +
+              '</button>'
+            : '') +
+          (hasDetail ? '<div class="formasi-detail" id="formasi-detail-' + esc(fid) + '"' + (isOpen ? '' : ' hidden') + '>' + detail + '</div>' : '') +
         '</article>'
       );
     }
     listEl.innerHTML = html.join('');
+    bindFormasiToggle(listEl);
+  }
+
+  /* Delegasi klik tombol "Lihat detail" — dipasang sekali di container. */
+  function bindFormasiToggle(listEl) {
+    if (!listEl || listEl.__formasiToggleBound) return;
+    listEl.__formasiToggleBound = true;
+    listEl.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.formasi-toggle');
+      if (!btn) return;
+      var card = btn.closest('.formasi-card');
+      var panel = card ? card.querySelector('.formasi-detail') : null;
+      if (!panel) return;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      btn.querySelector('.formasi-toggle-label').textContent = open
+        ? 'Lihat detail \u25BE'
+        : 'Sembunyikan detail \u25B4';
+      var id = card.getAttribute('data-formasi-id');
+      if (open) { delete openFormasiCards[id]; } else { openFormasiCards[id] = true; }
+      panel.hidden = open;
+      card.classList.toggle('open', !open);
+    });
   }
 
   /* ---- Pagination formasi (murni, tanpa DOM — bisa dites) ---- */
@@ -304,6 +367,7 @@
   }
 
   function renderFormasiPage(allItems, page, size) {
+    openFormasiCards = {}; /* ganti halaman/filter menutup semua kartu */
     var totalPages = Math.max(1, Math.ceil(allItems.length / size));
     formasiPage.page = clampPage(page, totalPages);
     var start = (formasiPage.page - 1) * size;
@@ -625,6 +689,9 @@
     renderJadwal: renderJadwal,
     loadJadwalConfig: loadJadwalConfig,
     renderFormasiList: renderFormasiList,
+    formatSalaryJt: formatSalaryJt,
+    formatSumberLabel: formatSumberLabel,
+    splitSyarat: splitSyarat,
     loadFormasiData: loadFormasiData,
     initChecklist: initChecklist,
     updateChecklistProgress: updateChecklistProgress,

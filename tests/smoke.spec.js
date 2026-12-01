@@ -66,11 +66,11 @@ for (const vp of VIEWPORTS) {
         expect(small, `tap target <44px ${p}: ${JSON.stringify(small)}`).toEqual([]);
       });
 
-      test(`${p}: .money-value tepat 1 baris`, async ({ page }) => {
+      test(`${p}: .chip-gaji tepat 1 baris`, async ({ page }) => {
         await page.goto(p, { waitUntil: 'load' });
         const bad = await page.evaluate(() => {
           const out = [];
-          for (const el of document.querySelectorAll('.money-value')) {
+          for (const el of document.querySelectorAll('.chip-gaji')) {
             if (el.offsetParent === null) continue;
             const r = el.getBoundingClientRect();
             const fs = parseFloat(getComputedStyle(el).fontSize);
@@ -78,7 +78,7 @@ for (const vp of VIEWPORTS) {
           }
           return out;
         });
-        expect(bad, `money-value multi-baris ${p}: ${JSON.stringify(bad)}`).toEqual([]);
+        expect(bad, `chip-gaji multi-baris ${p}: ${JSON.stringify(bad)}`).toEqual([]);
       });
     }
   });
