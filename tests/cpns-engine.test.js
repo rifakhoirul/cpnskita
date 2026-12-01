@@ -111,12 +111,12 @@ describe('checkSKD2024Eligibility', () => {
 });
 
 describe('JADWAL_CPNS_2026 (Fase 1: hanya tanggal terverifikasi)', () => {
-  test('pendaftaran mulai 2026-11-27 (terverifikasi BKN), selesai null (belum diumumkan)', () => {
+  test('pendaftaran mulai 2026-11-27, selesai 2026-12-21 (Surat BKN 7758/B-KS.04.01/SD/K/2026)', () => {
     const p = JADWAL_CPNS_2026.find((s) => s.tahap === 'pendaftaran');
     expect(p.mulai).toBe('2026-11-27');
-    expect(p.selesai).toBeNull();
-    expect(p.terverifikasi).toBe(false);
-    expect(p.catatan).toMatch(/awal Desember 2026/);
+    expect(p.selesai).toBe('2026-12-21');
+    expect(p.terverifikasi).toBe(true);
+    expect(p.catatan).toMatch(/7758\/B-KS\.04\.01\/SD\/K\/2026/);
   });
   test('SKD belum terjadwal (mulai/selesai null), catatan Januari–Maret 2027', () => {
     const p = JADWAL_CPNS_2026.find((s) => s.tahap === 'skd');
@@ -204,8 +204,8 @@ describe('getCountdownState (Fase 1: tanggal null = menunggu pengumuman)', () =>
   });
   test('setelah awal Des tanpa tanggal tutup resmi: pendaftaran tetap tahap aktif (jujur, tanpa mengarang akhir)', () => {
     const now = new Date('2027-06-01T10:00:00+07:00');
-    const r = getCountdownState(now);
-    expect(r.activeStage.tahap).toBe('pendaftaran'); // selesai null = kita tak tahu kapan berakhir
+    const r = getCountdownState(now, { pendaftaranClose: null });
+    expect(r.activeStage).toBeNull(); // pendaftaran selesai 21 Des 2026, SKD belum mulai
     expect(r.nextStage).toBeNull();
   });
   test('tanggal invalid -> tidak throw, hari = 0 saat override terisi', () => {

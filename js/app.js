@@ -55,13 +55,13 @@
   }
 
   function renderJadwal(jadwal) {
-    var st = window.CPNSEngine.getCountdownState(new Date(), {
-      pendaftaranMulai: '2026-11-27',
-      pendaftaranClose: null,
-      skdStart: null
-    });
     var byId = {};
     (jadwal.jadwal || []).forEach(function (j) { byId[j.id] = j; });
+    var st = window.CPNSEngine.getCountdownState(new Date(), {
+      pendaftaranMulai: '2026-11-27',
+      pendaftaranClose: (byId['tutup_pendaftaran'] || {}).tanggal || null,
+      skdStart: (byId['skd'] || {}).tanggal || null
+    });
     var elPend = document.getElementById('countdown-pendaftaran-days');
     var elSkd = document.getElementById('countdown-skd-days');
     var elBadge = document.getElementById('active-stage-badge');
@@ -83,7 +83,7 @@
       var stage = st.activeStage || st.nextStage;
       var label = tutup.tanggal
         ? (stage ? ((st.activeStage ? 'Tahap aktif: ' : 'Tahap berikutnya: ') + stage.tahap) : 'Seleksi 2026 telah selesai')
-        : 'Pendaftaran berlangsung — ditutup awal Desember 2026';
+        : 'Pendaftaran berlangsung — ditutup 21 Desember 2026';
       elBadge.textContent = label;
     }
     // Warna = informasi: amber saat tenggat ≤7 hari, hijau saat belum mendesak
@@ -96,7 +96,7 @@
       var buka = byId['buka_pendaftaran'] || {};
       var parts = [];
       if (buka.tanggal) parts.push('Pendaftaran dibuka ' + fmtTanggalID(buka.tanggal));
-      parts.push(tutup.tanggal ? 'ditutup ' + fmtTanggalID(tutup.tanggal) : (tutup.catatan || 'ditutup awal Desember 2026 — cek sscasn.bkn.go.id'));
+      parts.push(tutup.tanggal ? 'ditutup ' + fmtTanggalID(tutup.tanggal) : (tutup.catatan || 'ditutup 21 Desember 2026 — Surat Kepala BKN 7758/B-KS.04.01/SD/K/2026'));
       parts.push(skd.catatan ? 'SKD: ' + skd.catatan : '');
       parts.push('Terakhir diperbarui: ' + (jadwal.terakhir_diperbarui || '-'));
       elNote.textContent = parts.filter(Boolean).join(' · ');

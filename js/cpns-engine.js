@@ -1,9 +1,13 @@
 /* CPNS Kita — Pure Engine SKD 2026 & Formasi (CP-002)
    UMD + CommonJS: root = typeof window !== "undefined" ? window : globalThis
    Passing grade: KepmenPANRB No. 674 Tahun 2026 (ditetapkan 20 Nov 2026; SKD 110 soal:
-   TWK 30, TIU 35, TKP 45). Angka 65/80/166 di bawah = VERIFIKASI: perlu dicek ulang ke
-   teks resmi. JANGAN pakai angka KepmenPANRB 406/2026 — itu khusus sekolah kedinasan
-   (TKP 156), bukan jalur CPNS reguler. Tampilkan angka bersama link sumber di UI.
+   TWK 30, TIU 35, TKP 45). Angka di bawah TERVERIFIKASI ke teks resmi PDF
+   data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf: umum 65/80/166; cum laude &
+   diaspora kumulatif 311 + TIU 85; disabilitas & Papua kumulatif 286 + TIU 60 (Lampiran
+   II, hlm. 23-24); maksimal 150/175/225 kumulatif 550 (Lampiran I, hlm. 19). Olahragawan
+   berprestasi = nilai terendah pelamar kelompok tsb (Lampiran II). JANGAN pakai angka
+   KepmenPANRB 406/2026 — itu khusus sekolah kedinasan (TKP 156), bukan jalur CPNS
+   reguler. Tampilkan angka bersama link sumber di UI.
    Jadwal: hanya tanggal yang terverifikasi. Tanggal belum pasti = null → UI
    menampilkan "Menunggu pengumuman resmi" + link sumber (lihat data/jadwal.json).
    100% client-side; teks berkas tidak pernah disimpan. */
@@ -19,9 +23,9 @@
   // Hanya tanggal TERVERIFIKASI yang diisi. Tanggal belum diumumkan = null
   // + terverifikasi:false + catatan. Jangan menampilkan angka tebakan.
   var JADWAL_CPNS_2026 = [
-    { tahap: 'pengumuman', mulai: '2026-11-25', selesai: null, terverifikasi: false, catatan: 'Siaran pers BKN 25 Nov 2026; rentang lengkap menunggu pengumuman resmi.' },
-    { tahap: 'pendaftaran', mulai: '2026-11-27', selesai: null, terverifikasi: false, catatan: 'Dibuka 27 Nov 2026; sumber resmi menyebut sampai awal Desember 2026 (tanggal pasti belum diumumkan).' },
-    { tahap: 'administrasi', mulai: null, selesai: null, terverifikasi: false, catatan: 'Dijadwalkan minggu pertama Desember 2026.' },
+    { tahap: 'pengumuman', mulai: '2026-11-25', selesai: '2026-12-09', terverifikasi: true, catatan: 'Pengumuman lowongan 25 Nov – 9 Des 2026 (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026).' },
+    { tahap: 'pendaftaran', mulai: '2026-11-27', selesai: '2026-12-21', terverifikasi: true, catatan: 'Dibuka 27 Nov 2026, ditutup 21 Des 2026 (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026, 24 Nov 2026).' },
+    { tahap: 'administrasi', mulai: '2026-11-27', selesai: '2027-01-04', terverifikasi: true, catatan: 'Seleksi administrasi 27 Nov 2026 – 4 Jan 2027; pengumuman hasil 5–8 Jan 2027 (Surat BKN 7758/B-KS.04.01/SD/K/2026).' },
     { tahap: 'skd', mulai: null, selesai: null, terverifikasi: false, catatan: 'Dijadwalkan Januari–Maret 2027.' }
   ];
 
