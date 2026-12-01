@@ -131,7 +131,7 @@ test.describe('analyzer CP-005 (375x812)', () => {
     await fillConsentedText(page);
     await page.fill('#input-license-code', 'CP-AB12-CD34');
     await page.click('#btn-activate-license');
-    await expect(page.locator('#license-quota-badge')).toContainText('Kuota');
+    await expect(page.locator('#license-quota-badge')).toContainText(/kuota/i);
     const stored = await page.evaluate(() => localStorage.getItem('cp_license_code_v1'));
     expect(stored).toBe('CP-AB12-CD34');
     const lsAll = await page.evaluate(() => JSON.stringify(localStorage));

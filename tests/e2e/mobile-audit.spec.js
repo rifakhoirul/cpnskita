@@ -117,6 +117,10 @@ for (const vp of VIEWPORTS) {
                 if (els[i].closest('.toggle-row') === els[j].closest('.toggle-row') && els[i].closest('.toggle-row')) continue;
                 // nesting sah (input file di dalam dropzone / label>input) bukan overlap
                 if (els[i].contains(els[j]) || els[j].contains(els[i])) continue;
+                // Fixed bottom-tab-bar selalu menutupi konten yang bisa di-scroll
+                // (false positive pada halaman panjang); skip pasangan dengannya.
+                if ((els[i].closest('.bottom-tab-bar') && !els[j].closest('.bottom-tab-bar')) ||
+                    (els[j].closest('.bottom-tab-bar') && !els[i].closest('.bottom-tab-bar'))) continue;
                 out.push(`overlap ${ai} ~ ${bi} @${pg}`);
               }
             }

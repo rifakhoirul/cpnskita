@@ -98,6 +98,7 @@
       if (buka.tanggal) parts.push('Pendaftaran dibuka ' + fmtTanggalID(buka.tanggal));
       parts.push(tutup.tanggal ? 'ditutup ' + fmtTanggalID(tutup.tanggal) : (tutup.catatan || 'ditutup 21 Desember 2026 — Surat Kepala BKN 7758/B-KS.04.01/SD/K/2026'));
       parts.push(skd.catatan ? 'SKD: ' + skd.catatan : '');
+      parts.push('Tutup 21 Des 2026. Jam penutupan dan ketentuan bisa berbeda per instansi — ikuti pengumuman instansi yang kamu lamar.');
       parts.push('Terakhir diperbarui: ' + (jadwal.terakhir_diperbarui || '-'));
       elNote.textContent = parts.filter(Boolean).join(' · ');
     }

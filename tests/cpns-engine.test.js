@@ -118,11 +118,13 @@ describe('JADWAL_CPNS_2026 (Fase 1: hanya tanggal terverifikasi)', () => {
     expect(p.terverifikasi).toBe(true);
     expect(p.catatan).toMatch(/7758\/B-KS\.04\.01\/SD\/K\/2026/);
   });
-  test('SKD belum terjadwal (mulai/selesai null), catatan Januari–Maret 2027', () => {
+  test('SKD terjadwal 2027-02-02 → 2027-02-21 (Surat BKN 7758)', () => {
     const p = JADWAL_CPNS_2026.find((s) => s.tahap === 'skd');
-    expect(p.mulai).toBeNull();
-    expect(p.selesai).toBeNull();
-    expect(p.catatan).toMatch(/2027/);
+    expect(p.mulai).toBe('2027-02-02');
+    expect(p.selesai).toBe('2027-02-21');
+    expect(p.terverifikasi).toBe(true);
+    expect(p.catatan).toMatch(/7758\/B-KS\.04\.01\/SD\/K\/2026/);
+    expect(p.catatan).toMatch(/27 Jan/);
   });
   test('tahap dengan kedua tanggal terisi wajib mulai <= selesai', () => {
     for (const s of JADWAL_CPNS_2026) {
@@ -131,7 +133,7 @@ describe('JADWAL_CPNS_2026 (Fase 1: hanya tanggal terverifikasi)', () => {
   });
   test('tidak ada tahap inventif: hanya tahap yang disebut sumber resmi', () => {
     const tahap = JADWAL_CPNS_2026.map((s) => s.tahap);
-    expect(tahap).toEqual(['pengumuman', 'pendaftaran', 'administrasi', 'skd']);
+    expect(tahap).toEqual(['pengumuman', 'pendaftaran', 'administrasi', 'pengumuman_administrasi', 'skd']);
   });
 });
 

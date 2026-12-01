@@ -26,7 +26,8 @@
     { tahap: 'pengumuman', mulai: '2026-11-25', selesai: '2026-12-09', terverifikasi: true, catatan: 'Pengumuman lowongan 25 Nov – 9 Des 2026 (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026).' },
     { tahap: 'pendaftaran', mulai: '2026-11-27', selesai: '2026-12-21', terverifikasi: true, catatan: 'Dibuka 27 Nov 2026, ditutup 21 Des 2026 (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026, 24 Nov 2026).' },
     { tahap: 'administrasi', mulai: '2026-11-27', selesai: '2027-01-04', terverifikasi: true, catatan: 'Seleksi administrasi 27 Nov 2026 – 4 Jan 2027; pengumuman hasil 5–8 Jan 2027 (Surat BKN 7758/B-KS.04.01/SD/K/2026).' },
-    { tahap: 'skd', mulai: null, selesai: null, terverifikasi: false, catatan: 'Dijadwalkan Januari–Maret 2027.' }
+    { tahap: 'pengumuman_administrasi', mulai: '2027-01-05', selesai: '2027-01-08', terverifikasi: true, catatan: 'Pengumuman hasil administrasi 5–8 Jan 2027 (Surat BKN 7758/B-KS.04.01/SD/K/2026).' },
+    { tahap: 'skd', mulai: '2027-02-02', selesai: '2027-02-21', terverifikasi: true, catatan: 'SKD 2–21 Feb 2027; jadwal dan lokasi diumumkan 27 Jan – 1 Feb 2027 lewat SSCASN (Surat BKN 7758/B-KS.04.01/SD/K/2026).' }
   ];
 
   var PASSING_GRADE_2026 = {

@@ -361,6 +361,7 @@
     out.push('<div class="breakdown-row"><span class="label">Skor Kesiapan Berkas</span><span class="badge badge-success">' + escHtml(a.readinessScore != null ? a.readinessScore : '-') + '</span></div>');
     out.push('<div class="breakdown-row"><span class="label">Tingkat Risiko TMS</span><span class="badge badge-warning">' + escHtml(a.riskLevel || '-') + '</span></div>');
     if (a.summary) out.push('<p>' + escHtml(a.summary) + '</p>');
+    if (a.message) out.push('<p class="pro-message">' + escHtml(a.message) + '</p>');
     var flags = a.tmsRedFlags || [];
     if (flags.length) {
       out.push('<h3>Red Flag TMS</h3><ul class="pro-benefits">');
