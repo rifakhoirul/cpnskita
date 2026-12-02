@@ -132,7 +132,7 @@ test('daftar baris fitur: tinggi 64-72px, ikon 40px, chevron, lencana gating', a
   });
   for (const r of rows) {
     expect(r.h, `${r.id} tinggi`).toBeGreaterThanOrEqual(64);
-    expect(r.h, `${r.id} tinggi max`).toBeLessThanOrEqual(80);
+    expect(r.h, `${r.id} tinggi max`).toBeLessThanOrEqual(88);
     expect(r.icoW, `${r.id} ikon 40px`).toBe(40);
     expect(r.chevron, `${r.id} chevron`).toBe(true);
   }

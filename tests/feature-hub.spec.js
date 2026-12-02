@@ -35,7 +35,7 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 1280, height: 800 
 
     // badge Gratis/AI
     await expect(page.locator('#feat-card-formasi .feature-badge')).toHaveText('Gratis');
-    await expect(page.locator('#feat-card-checklist .feature-badge')).toHaveCount(0);
+    await expect(page.locator('#feat-card-checklist .feature-badge')).toHaveText('Gratis');
     await expect(page.locator('#feat-card-tryout .feature-badge')).toHaveText('1 set gratis');
     await expect(page.locator('#feat-card-audit .feature-badge')).toHaveText('Gratis dengan kuota');
 
