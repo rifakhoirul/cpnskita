@@ -137,7 +137,7 @@ test('daftar baris fitur: tinggi 64-72px, ikon 40px, chevron, lencana gating', a
     expect(r.chevron, `${r.id} chevron`).toBe(true);
   }
   await expect(page.locator('#feat-card-formasi .feature-badge')).toHaveText('Gratis');
-  await expect(page.locator('#feat-card-checklist .feature-badge')).toHaveCount(0);
+  await expect(page.locator('#feat-card-checklist .feature-badge')).toHaveText('Gratis');
   await expect(page.locator('#feat-card-tryout .feature-badge')).toHaveText('1 set gratis');
   await expect(page.locator('#feat-card-audit .feature-badge')).toHaveText('Gratis dengan kuota');
   const badges = await page.locator('.feature-badge').allInnerTexts();
