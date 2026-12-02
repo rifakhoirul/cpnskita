@@ -1323,3 +1323,36 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
 @media (min-width: 720px) {
   body.paket main { max-width: 560px; margin: 0 auto; }
 }
+
+/* ===== Feature Hub (Menu Fitur) — beranda ===== */
+#home-feature-menu { margin: 12px 0 4px; }
+.feature-menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.feature-card {
+  position: relative;
+  display: flex; flex-direction: column; gap: 6px;
+  min-height: 88px; padding: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--ink); text-decoration: none;
+  font-family: var(--font-sans);
+}
+.feature-card:active { background: var(--color-primary-soft); }
+.feature-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.feature-ico { width: 22px; height: 22px; color: var(--accent); }
+.feature-card h3 { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.3; }
+.feature-sub { margin: 0; font-size: 12px; line-height: 1.35; color: var(--color-text-secondary); }
+.feature-badge {
+  position: absolute; top: 10px; right: 10px;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 10px; font-weight: 700;
+  background: var(--color-primary-soft); color: var(--color-primary);
+}
+.feature-badge--ai { background: #EEF2F6; color: var(--ink); }
+@media (min-width: 768px) {
+  .feature-menu-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+#nav-formasi, #nav-checklist-card { scroll-margin-top: 12px; }
