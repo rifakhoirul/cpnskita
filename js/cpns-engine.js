@@ -184,20 +184,40 @@
     return fmtTanggalID(mulai) + ' – ' + fmtTanggalID(selesai);
   }
 
-  // Aturan hitung mundur (dipakai UI & tes): hari = selisih antara `now`
-  // dan AKHIR hari tanggal tujuan (23:59:59 WIB), dibulatkan KE ATAS.
-  // Contoh: 21 Des 2026 pukul 10.00 WIB terhadap target 21 Des → masih 1 hari
-  // (sisa ~14 jam, ceil(0.58)=1) → UI menampilkan "Hari terakhir" saat hasil 0
-  // atau saat now berada pada tanggal yang sama dengan target. Tidak pernah
-  // menampilkan "0 hari lagi".
-  function daysUntilWIB(endIso, nowDate) {
-    if (!endIso) return null;
-    var target = wibDate(String(endIso).slice(0, 10), true);
-    // `now` adalah instan absolut (new Date()); target juga instan absolut
-    // (23:59:59 WIB). Bandingkan langsung — tanpa konversi zona ganda.
+  // Aturan hitung mundur CP-015 (menggantikan aturan "akhir hari dibulatkan
+  // ke atas"): hari = selisih TANGGAL kalender di zona Asia/Jakarta (tanggal
+  // target − tanggal hari ini), tanpa pembulatan jam. Gunakan
+  // Intl.DateTimeFormat dengan timeZone "Asia/Jakarta" agar hasil sama di
+  // perangkat dengan zona waktu lain.
+  // 0 hari  → tile tutup: "Hari terakhir"; tile SKD: "Dimulai hari ini".
+  // Setelah lewat: "Pendaftaran sudah ditutup" / "SKD sedang berlangsung"
+  // (2–21 Feb 2027) / "SKD sudah selesai". Tidak pernah "0 hari lagi"
+  // atau angka negatif.
+  function wibTodayISO(nowDate) {
     var now = nowDate || new Date();
-    if (isNaN(now.getTime()) || isNaN(target.getTime())) return null;
-    return Math.max(0, Math.ceil((target.getTime() - now.getTime()) / 86400000));
+    if (isNaN(now.getTime())) return null;
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+    } catch (e) {
+      // fallback: geser manual ke WIB (UTC+7), ambil bagian tanggal UTC
+      return new Date(now.getTime() + 7 * 3600000).toISOString().slice(0, 10);
+    }
+  }
+
+  function calDaysTo(targetIso, nowDate) {
+    if (!targetIso) return null;
+    var today = wibTodayISO(nowDate);
+    if (!today) return null;
+    var t = String(targetIso).slice(0, 10).split('-');
+    var d = today.split('-');
+    if (t.length !== 3 || d.length !== 3) return null;
+    var tMs = Date.UTC(parseInt(t[0], 10), parseInt(t[1], 10) - 1, parseInt(t[2], 10));
+    var dMs = Date.UTC(parseInt(d[0], 10), parseInt(d[1], 10) - 1, parseInt(d[2], 10));
+    return Math.round((tMs - dMs) / 86400000);
+  }
+
+  function daysUntilWIB(endIso, nowDate) {
+    return calDaysTo(endIso, nowDate);
   }
 
   // Pemilihan chip utama (CP-009):
@@ -259,14 +279,11 @@
     var pendaftaranMulai = wibDate(o.pendaftaranMulai || '2026-11-27', false);
     var pendaftaranClose = o.pendaftaranClose ? wibDate(o.pendaftaranClose, true) : null;
     var skdStart = o.skdStart ? wibDate(o.skdStart, false) : null;
-    var dayMs = 86400000;
 
-    function daysTo(target) {
-      if (target === null) return null;
-      if (isNaN(now.getTime())) return 0;
-      var diff = target.getTime() - now.getTime();
-      return Math.max(0, Math.ceil(diff / dayMs));
-    }
+    // CP-015: selisih tanggal kalender (bisa negatif bila target sudah lewat)
+    var dPend = calDaysTo(o.pendaftaranClose, nowDate);
+    var dSkd = calDaysTo(o.skdStart, nowDate);
+    var dSkdEnd = calDaysTo(o.skdSelesai || '2027-02-21', nowDate);
 
     var activeStage = null, nextStage = null;
     // Tahap berjadwal = yang punya mulai. Tahap tanpa selesai eksplisit berakhir
@@ -287,8 +304,11 @@
 
     return {
       nowWIB: isNaN(now.getTime()) ? null : now,
-      daysToPendaftaranClose: daysTo(pendaftaranClose),
-      daysToSKDStart: daysTo(skdStart),
+      daysToPendaftaranClose: dPend,
+      daysToSKDStart: dSkd,
+      pendaftaranClosed: dPend !== null && dPend < 0,
+      skdOngoing: dSkd !== null && dSkd <= 0 && dSkdEnd !== null && dSkdEnd >= 0,
+      skdDone: dSkdEnd !== null && dSkdEnd < 0,
       pendaftaranCloseTerverifikasi: pendaftaranClose !== null,
       activeStage: activeStage,
       nextStage: nextStage

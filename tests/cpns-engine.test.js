@@ -210,9 +210,20 @@ describe('getCountdownState (Fase 1: tanggal null = menunggu pengumuman)', () =>
     expect(r.activeStage).toBeNull(); // pendaftaran selesai 21 Des 2026, SKD belum mulai
     expect(r.nextStage).toBeNull();
   });
-  test('tanggal invalid -> tidak throw, hari = 0 saat override terisi', () => {
+  test('tanggal invalid -> tidak throw, hari = null saat override terisi', () => {
     const r = getCountdownState(new Date('bukan-tanggal'), { pendaftaranClose: '2026-12-15' });
-    expect(r.daysToPendaftaranClose).toBe(0);
+    expect(r.daysToPendaftaranClose).toBeNull();
+  });
+  test('CP-015: lewat tutup -> pendaftaranClosed; dalam 2–21 Feb 2027 -> skdOngoing; setelahnya -> skdDone', () => {
+    const lewat = getCountdownState(new Date('2026-12-24T10:00:00+07:00'), { pendaftaranClose: '2026-12-21', skdStart: '2027-02-02' });
+    expect(lewat.daysToPendaftaranClose).toBe(-3);
+    expect(lewat.pendaftaranClosed).toBe(true);
+    const selama = getCountdownState(new Date('2027-02-10T10:00:00+07:00'), { pendaftaranClose: '2026-12-21', skdStart: '2027-02-02' });
+    expect(selama.skdOngoing).toBe(true);
+    expect(selama.daysToSKDStart).toBeLessThanOrEqual(0);
+    const selesai = getCountdownState(new Date('2027-03-01T10:00:00+07:00'), { pendaftaranClose: '2026-12-21', skdStart: '2027-02-02' });
+    expect(selesai.skdDone).toBe(true);
+    expect(selesai.skdOngoing).toBe(false);
   });
   test('monotonic: sehari lebih dekat ke close override -> hari berkurang', () => {
     const a = new Date('2026-11-27T00:00:00+07:00');

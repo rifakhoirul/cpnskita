@@ -62,8 +62,9 @@
     var tutup = byId['tutup_pendaftaran'] || {};
     var skd = byId['skd'] || {};
 
-    // Tile 1: hitung mundur ke akhir hari tutup pendaftaran (aturan CP-009:
-    // selisih ke 23:59:59 WIB dibulatkan ke atas; hari-H = "Hari terakhir").
+    // Tile 1 & 2: hitung mundur — aturan CP-015: selisih TANGGAL kalender di
+    // Asia/Jakarta (tanpa pembulatan jam). 0 hari → "Hari terakhir" /
+    // "Dimulai hari ini"; setelah lewat → status teks (bukan angka negatif).
     var elPend = document.getElementById('countdown-pendaftaran-days');
     var elSkd = document.getElementById('countdown-skd-days');
     var elBadge = document.getElementById('active-stage-badge');
@@ -73,15 +74,29 @@
     var elSubSkd = document.getElementById('tile-skd-sub');
     var banner = document.getElementById('countdown-banner');
 
-    var hariPend = engine ? engine.daysUntilWIB(tutup.tanggal) : null;
-    var hariSkd = engine ? engine.daysUntilWIB(skd.tanggal) : null;
+    var stCount = engine ? engine.getCountdownState(new Date(), {
+      pendaftaranClose: tutup.tanggal || null,
+      skdStart: skd.tanggal || null,
+      skdSelesai: (byId['skd_selesai'] && byId['skd_selesai'].tanggal) || '2027-02-21'
+    }) : null;
+    var hariPend = stCount ? stCount.daysToPendaftaranClose : null;
+    var hariSkd = stCount ? stCount.daysToSKDStart : null;
     if (elPend) {
-      elPend.textContent = (hariPend === null) ? '—' : (hariPend <= 0 ? 'Hari terakhir' : String(hariPend));
-      if (banner) banner.setAttribute('data-urgent-pend', hariPend !== null && hariPend <= 7 ? 'true' : 'false');
+      var teksPend = hariPend === null ? '—'
+        : (hariPend < 0 ? 'Sudah ditutup'
+        : (hariPend === 0 ? 'Hari terakhir' : String(hariPend)));
+      elPend.textContent = teksPend;
+      elPend.classList.toggle('countdown-num-status', hariPend !== null && hariPend <= 0);
+      if (banner) banner.setAttribute('data-urgent-pend', hariPend !== null && hariPend > 0 && hariPend <= 7 ? 'true' : 'false');
     }
     if (elSkd) {
-      elSkd.textContent = (hariSkd === null) ? '—' : (hariSkd <= 0 ? 'Hari terakhir' : String(hariSkd));
-      if (banner) banner.setAttribute('data-urgent-skd', hariSkd !== null && hariSkd <= 7 ? 'true' : 'false');
+      var teksSkd = hariSkd === null ? '—'
+        : (stCount.skdDone ? 'Sudah selesai'
+        : (stCount.skdOngoing ? 'Sedang berlangsung'
+        : (hariSkd === 0 ? 'Dimulai hari ini' : String(hariSkd))));
+      elSkd.textContent = teksSkd;
+      elSkd.classList.toggle('countdown-num-status', hariSkd !== null && hariSkd <= 0);
+      if (banner) banner.setAttribute('data-urgent-skd', hariSkd !== null && hariSkd > 0 && hariSkd <= 7 ? 'true' : 'false');
     }
     if (elSubPend) elSubPend.textContent = engine ? engine.fmtTanggalID(tutup.tanggal) : '';
     if (elSubSkd) elSubSkd.textContent = engine ? engine.fmtTanggalID(skd.tanggal) : '';
@@ -149,8 +164,17 @@
     var elPend = document.getElementById('countdown-pendaftaran-days');
     var elSkd = document.getElementById('countdown-skd-days');
     var elBadge = document.getElementById('active-stage-badge');
-    if (elPend && st.daysToPendaftaranClose !== null) elPend.textContent = String(st.daysToPendaftaranClose);
-    if (elSkd && st.daysToSKDStart !== null) elSkd.textContent = String(st.daysToSKDStart);
+    if (elPend && st.daysToPendaftaranClose !== null) {
+      var d = st.daysToPendaftaranClose;
+      elPend.textContent = d < 0 ? 'Sudah ditutup' : (d === 0 ? 'Hari terakhir' : String(d));
+      elPend.classList.toggle('countdown-num-status', d <= 0);
+    }
+    if (elSkd && st.daysToSKDStart !== null) {
+      var d2 = st.daysToSKDStart;
+      var teks = st.skdDone ? 'Sudah selesai' : (st.skdOngoing ? 'Sedang berlangsung' : (d2 === 0 ? 'Dimulai hari ini' : String(d2)));
+      elSkd.textContent = teks;
+      elSkd.classList.toggle('countdown-num-status', d2 <= 0);
+    }
     if (elBadge) {
       var stage = st.activeStage || st.nextStage;
       var label = stage

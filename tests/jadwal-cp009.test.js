@@ -42,25 +42,23 @@ describe('CP-009 pickMainChip (chip utama)', () => {
   });
 });
 
-describe('CP-009 daysUntilWIB (aturan hitung mundur)', () => {
-  // Aturan (dipakai UI & tes): hari = selisih `now` ke akhir hari tanggal
-  // tujuan (23:59:59 WIB), dibulatkan KE ATAS; UI tidak pernah menampilkan
-  // "0 hari lagi" (hari-H → "Hari terakhir").
-  test('sore hari H → masih 1 hari (ceil sisa jam)', () => {
-    // 21 Des 2026 10:00 WIB vs target akhir hari 21 Des → ~14 jam sisa → ceil(0.58) = 1
-    expect(daysUntilWIB('2026-12-21', wib('2026-12-21', '10:00'))).toBe(1);
+describe('CP-015 daysUntilWIB (selisih tanggal kalender Asia/Jakarta)', () => {
+  // Aturan CP-015: hari = tanggal target − tanggal hari ini di zona
+  // Asia/Jakarta, tanpa pembulatan jam. 0 = hari-H (UI: "Hari terakhir").
+  test('3 Des → tutup 18, SKD 61 (contoh spesifikasi)', () => {
+    expect(daysUntilWIB('2026-12-21', wib('2026-12-03', '10:00'))).toBe(18);
+    expect(daysUntilWIB('2027-02-02', wib('2026-12-03', '10:00'))).toBe(61);
   });
-  test('pukul 23:59 WIB di hari terakhir → 1 (belum lewat akhir hari)', () => {
-    expect(daysUntilWIB('2026-12-21', wib('2026-12-21', '23:59'))).toBe(1);
+  test('20 Des → 1; 21 Des (jam bebas) → 0', () => {
+    expect(daysUntilWIB('2026-12-21', wib('2026-12-20', '12:00'))).toBe(1);
+    expect(daysUntilWIB('2026-12-21', wib('2026-12-21', '00:00'))).toBe(0);
+    expect(daysUntilWIB('2026-12-21', wib('2026-12-21', '23:59'))).toBe(0);
   });
-  test('tanggal target penuh dari pagi → 1 hari', () => {
-    expect(daysUntilWIB('2026-12-21', wib('2026-12-21', '00:00'))).toBe(1);
+  test('22 Des → sudah lewat (−1, bukan 0)', () => {
+    expect(daysUntilWIB('2026-12-21', wib('2026-12-22', '12:00'))).toBe(-1);
   });
-  test('sehari sebelumnya → 2 hari', () => {
-    expect(daysUntilWIB('2026-12-21', wib('2026-12-20', '12:00'))).toBe(2);
-  });
-  test('lewat tenggat → 0 (UI ganti, tidak menampilkan "0 hari lagi")', () => {
-    expect(daysUntilWIB('2026-12-21', wib('2026-12-22', '12:00'))).toBe(0);
+  test('1 Feb 2027 → SKD 1', () => {
+    expect(daysUntilWIB('2027-02-02', wib('2027-02-01', '18:00'))).toBe(1);
   });
   test('tanpa tanggal → null (UI tampilkan "—", bukan angka tebakan)', () => {
     expect(daysUntilWIB(null, new Date())).toBeNull();

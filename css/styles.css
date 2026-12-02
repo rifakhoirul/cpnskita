@@ -708,6 +708,8 @@ input.mode-radio { position: absolute; width: 1px; height: 1px; opacity: 0; marg
 }
 .countdown-sub { font-size: 0.8125rem; color: var(--color-text-secondary); }
 #tile-pendaftaran .countdown-num, #tile-skd .countdown-num { color: var(--status-green); }
+/* CP-015: tile menampilkan STATUS teks — bukan angka besar */
+.countdown-num.countdown-num-status { font-size: 1.15rem; font-weight: 700; line-height: 1.2; letter-spacing: 0; }
 #countdown-banner[data-urgent-pend="true"] #tile-pendaftaran .countdown-num,
 #countdown-banner[data-urgent-skd="true"] #tile-skd .countdown-num { color: var(--status-amber); }
 
@@ -1552,6 +1554,8 @@ input.mode-radio { position: absolute; width: 1px; height: 1px; opacity: 0; marg
 }
 .countdown-sub { font-size: 0.8125rem; color: var(--color-text-secondary); }
 #tile-pendaftaran .countdown-num, #tile-skd .countdown-num { color: var(--status-green); }
+/* CP-015: tile menampilkan STATUS teks — bukan angka besar */
+.countdown-num.countdown-num-status { font-size: 1.15rem; font-weight: 700; line-height: 1.2; letter-spacing: 0; }
 #countdown-banner[data-urgent-pend="true"] #tile-pendaftaran .countdown-num,
 #countdown-banner[data-urgent-skd="true"] #tile-skd .countdown-num { color: var(--status-amber); }
 
