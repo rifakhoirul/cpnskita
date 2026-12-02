@@ -72,7 +72,7 @@ test.describe('CP-008 tryout compact', () => {
     expect(parseInt(h1.fontWeight)).toBeGreaterThanOrEqual(800);
     const intro = await page.locator('#tryout-intro').evaluate(el => getComputedStyle(el).fontSize);
     expect(parseFloat(intro)).toBeLessThanOrEqual(15.5);
-    await expect(page.locator('.bottom-tab-bar .tab-ico')).toHaveCount(3);
+    await expect(page.locator('.bottom-tab-bar .tab-ico')).toHaveCount(5);
   });
 
   test('T-7 [1280px] tanpa overflow horizontal', async ({ page }) => {

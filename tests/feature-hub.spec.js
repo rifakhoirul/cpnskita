@@ -4,8 +4,8 @@
 import { test, expect } from '@playwright/test';
 
 const CARDS = [
-  { id: 'feat-card-formasi', href: '#nav-formasi', title: 'Pencari Formasi' },
-  { id: 'feat-card-checklist', href: '#nav-checklist-card', title: 'Checklist Anti-TMS' },
+  { id: 'feat-card-formasi', href: 'formasi.html', title: 'Pencari Formasi' },
+  { id: 'feat-card-checklist', href: 'checklist.html', title: 'Checklist Anti-TMS' },
   { id: 'feat-card-tryout', href: 'tryout.html', title: 'Tryout CAT SKD' },
   { id: 'feat-card-audit', href: 'audit-berkas.html', title: 'AI Audit Berkas' },
 ];
@@ -60,12 +60,12 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 1280, height: 800 
   });
 }
 
-test('feature hub: klik kartu formasi & checklist scroll ke bagian eksisting', async ({ page }) => {
+test('feature hub: klik kartu formasi & checklist menuju halaman fiturnya', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/index.html', { waitUntil: 'networkidle' });
-  for (const id of ['feat-card-formasi', 'feat-card-checklist']) {
-    await page.locator(`#${id}`).click();
-    const target = page.locator(`#${id === 'feat-card-formasi' ? 'nav-formasi' : 'nav-checklist-card'}`);
-    await expect(target).toBeInViewport();
-  }
+  await page.locator('#feat-card-formasi').click();
+  await expect(page).toHaveURL(/formasi\.html/);
+  await page.goto('/index.html', { waitUntil: 'networkidle' });
+  await page.locator('#feat-card-checklist').click();
+  await expect(page).toHaveURL(/checklist\.html/);
 });

@@ -2,20 +2,36 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mini Tryout SKD — CPNS Kita</title>
-  <meta name="description" content="Mini Tryout CAT SKD orisinal 30 soal terinspirasi format CAT SKD, timer 27 menit, kalkulator Passing Grade KepmenPANRB 674/2026, cek kelayakan nilai SKD 2024.">
+  <meta name="viewport" content="width=375, initial-scale=1.0, user-scalable=no">
+  <title>Mini Tryout CAT SKD — CPNS Kita</title>
+  <meta name="description" content="Mini Tryout CAT SKD: 30 soal orisinal, timer 27 menit, skor TWK+TIU+TKP, cek kelayakan nilai SKD 2026 sesuai KepmenPANRB 674/2026.">
   <link rel="canonical" href="https://cpns.cvkita.id/tryout.html">
   <meta property="og:site_name" content="CPNS Kita">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Formasi CPNS 2026 & Anti-TMS — CPNS Kita">
-  <meta property="og:description" content="Cari formasi CPNS 2026 dan hindari TMS dengan checklist berkas yang teliti.">
-  <meta property="og:url" content="https://cpns.cvkita.id/">
+  <meta property="og:title" content="Mini Tryout CAT SKD — CPNS Kita">
+  <meta property="og:description" content="Mini Tryout CAT SKD: 30 soal orisinal, timer 27 menit, skor TWK+TIU+TKP, cek kelayakan nilai SKD 2026 sesuai KepmenPANRB 674/2026.">
+  <meta property="og:url" content="https://cpns.cvkita.id/tryout.html">
   <meta property="og:locale" content="id_ID">
-  <link rel="stylesheet" href="css/styles.css?v=18">
-<noscript>Halaman ini membutuhkan JavaScript untuk fitur interaktif. Jadwal inti: pendaftaran dibuka 27 Nov 2026 via sscasn.bkn.go.id; ditutup 21 Des 2026 (Surat Kepala BKN 7758/B-KS.04.01/SD/K/2026); SKD 2–21 Feb 2027; jadwal &amp; lokasi diumumkan 27 Jan – 1 Feb 2027 lewat SSCASN.</noscript>
+  <link rel="stylesheet" href="css/styles.css?v=20">
+<noscript>
+  Halaman ini membutuhkan JavaScript untuk fitur interaktif. Jadwal inti: pendaftaran dibuka 27 Nov 2026 via sscasn.bkn.go.id; ditutup 21 Des 2026 (Surat Kepala BKN 7758/B-KS.04.01/SD/K/2026); SKD 2–21 Feb 2027; jadwal &amp; lokasi diumumkan 27 Jan – 1 Feb 2027 lewat SSCASN.
+</noscript>
 </head>
 <body>
+<header id="app-header">
+  <div class="head-row">
+    <a class="brand" href="index.html">CPNS<span class="brand-sub">&nbsp;Kita</span></a>
+    <span class="badge badge-warning">CPNS 2026</span>
+  </div>
+  <nav class="tab-nav" aria-label="Navigasi utama">
+    <a href="index.html">Home</a>
+    <a href="formasi.html">Formasi</a>
+    <a href="checklist.html">Checklist</a>
+    <a href="tryout.html" aria-current="page">Tryout</a>
+    <a href="audit-berkas.html">Audit</a>
+  </nav>
+</header>
+
 <!-- CP-010: top bar ujian (sticky, safe-area aware). Mirror dari ID lama; ID lama tidak dipindah. -->
 <div id="exam-topbar" hidden>
   <div class="exam-topbar-row">
@@ -33,18 +49,6 @@
   </div>
   <span id="exam-live" class="sr-only" aria-live="assertive"></span>
 </div>
-<header id="app-header">
-  <div class="head-row">
-    <a class="brand" href="index.html">CPNS<span class="brand-sub">&nbsp;Kita</span></a>
-    <a href="checklist.html">Checklist</a>
-    <span class="badge badge-warning">CPNS 2026</span>
-  </div>
-  <nav class="tab-nav" aria-label="Navigasi utama">
-    <a href="index.html">Formasi</a>
-    <a href="tryout.html" aria-current="page">Tryout</a>
-    <a href="audit-berkas.html">Audit Berkas</a>
-  </nav>
-</header>
 
 <main>
 <h1>Simulasi Mini <abbr title="Computer Assisted Test">CAT</abbr> untuk <abbr title="Seleksi Kompetensi Dasar">SKD</abbr></h1>
@@ -55,10 +59,12 @@
   <p><strong>Disclaimer estimasi:</strong> skor skala penuh hanyalah <strong>estimasi</strong> yang diperoleh dari 30 soal — SKD asli berisi 110 soal. Hasil ini <strong>bukan prediksi kelulusan</strong>.</p>
 </div>
 
+<!-- radio mode asli dipertahankan (logika tryout.js tidak berubah); dikendalikan segmented control -->
 <div class="segmented" role="tablist" aria-label="Pilih mode">
   <button type="button" role="tab" id="seg-cat" class="seg-btn" aria-selected="true" aria-controls="cat-intro-cat-panel">Mini CAT</button>
-  <button type="button" role="tab" id="seg-calc" class="seg-btn" aria-selected="false" tabindex="-1" aria-controls="calc-skd-panel">Cek Nilai SKD</button>
+  <button type="button" role="tab" id="seg-calc" class="seg-btn" aria-selected="false" aria-controls="calc-skd-panel">Cek Nilai SKD</button>
 </div>
+
 <!-- radio mode asli dipertahankan (logika tryout.js tidak berubah); dikendalikan segmented control -->
 <input type="radio" id="tab-mode-cat" name="mode" checked class="mode-radio" aria-hidden="true" tabindex="-1">
 <input type="radio" id="tab-mode-calc" name="mode" class="mode-radio" aria-hidden="true" tabindex="-1">
@@ -72,8 +78,8 @@
   <div class="access-row"><span class="label">1 set percobaan</span><span class="badge badge-success">Gratis</span></div>
   <div class="access-row">
     <span class="label">Paket penuh — audit berkas AI <strong>5 berkas</strong><br><span class="sub-label">Kuota untuk audit berkas; Mini CAT selalu gratis.</span></span>
-    <span class="access-price">Rp 29.000</span>
   </div>
+  <div class="access-price">Rp 29.000</div>
   <button class="btn btn-block" id="btn-start-cat">Mulai Mini CAT</button>
   <a class="btn btn-ghost btn-block" href="paket.html">Beli akses</a>
 </div>
@@ -89,7 +95,7 @@
     <div id="cat-options-list"></div>
   </div>
   <div class="breakdown-row exam-controls">
-    <button class="btn btn-ghost" id="btn-prev-q">&#8249;<span class="sr-only">Sebelumnya</span></button>
+    <button class="btn btn-ghost" id="btn-prev-q"><span class="sr-only">Sebelumnya</span>&#8249;</button>
     <button class="btn btn-ghost" id="btn-flag-q" aria-pressed="false">Ragu-Ragu</button>
     <button class="btn" id="btn-next-q">Berikutnya &#8594;</button>
   </div>
@@ -158,51 +164,54 @@
 <div class="notice" id="privacy-local-notice">
   <strong>Privasi:</strong> seluruh jawaban dan skor simulasi diproses di perangkatmu dan tidak dikirim ke server kami. Riwayat terakhir disimpan di browser-mu (penyimpanan lokal perangkat) dan bisa dihapus kapan saja dari browser.
 </div>
-
 </main>
 
 <!-- CP-010: dialog konfirmasi selesai + notice waktu habis + bottom sheet daftar soal -->
 <div id="exam-confirm" role="dialog" aria-modal="true" aria-labelledby="exam-confirm-title" hidden>
-  <div class="exam-sheet-backdrop" data-exam-confirm-close></div>
-  <div class="exam-confirm-panel">
-    <h2 id="exam-confirm-title">Selesai sekarang?</h2>
-    <p id="exam-confirm-text">Masih ada soal kosong.</p>
-    <div class="exam-confirm-actions">
-      <button class="btn btn-ghost" id="exam-confirm-cancel" type="button">Lanjut mengerjakan</button>
-      <button class="btn" id="exam-confirm-yes" type="button">Ya, selesai</button>
-    </div>
-  </div>
+ <div class="exam-sheet-backdrop" data-exam-confirm-close></div>
+ <div class="exam-confirm-panel">
+   <h2 id="exam-confirm-title">Selesai sekarang?</h2>
+   <p id="exam-confirm-text">Masih ada soal kosong.</p>
+   <div class="exam-confirm-actions">
+     <button class="btn btn-ghost" id="exam-confirm-cancel" type="button">Lanjut mengerjakan</button>
+     <button class="btn" id="exam-confirm-yes" type="button">Ya, selesai</button>
+   </div>
+ </div>
 </div>
 
 <div id="exam-sheet" role="dialog" aria-modal="true" aria-label="Daftar soal" hidden>
-  <div class="exam-sheet-backdrop" data-exam-sheet-close></div>
-  <div class="exam-sheet-panel">
-    <div class="exam-sheet-head">
-      <h2>Daftar soal</h2>
-      <button type="button" id="exam-sheet-close" class="exam-grid-btn" aria-label="Tutup daftar soal">&times;</button>
-    </div>
-    <div id="exam-sheet-grid"></div>
-    <p id="exam-sheet-summary">Terjawab 0 · Ragu-ragu 0 · Kosong 30</p>
-    <button class="btn btn-block" type="button" id="exam-finish-btn">Selesai &amp; Hitung Skor</button>
-  </div>
+ <div class="exam-sheet-backdrop" data-exam-sheet-close></div>
+ <div class="exam-sheet-panel">
+   <div class="exam-sheet-head">
+     <h2>Daftar soal</h2>
+     <button type="button" id="exam-sheet-close" class="exam-grid-btn" aria-label="Tutup daftar soal">&times;</button>
+   </div>
+   <div id="exam-sheet-grid"></div>
+   <p id="exam-sheet-summary">Terjawab 0 · Ragu-ragu 0 · Kosong 30</p>
+   <button class="btn btn-block" type="button" id="exam-finish-btn">Selesai &amp; Hitung Skor</button>
+ </div>
 </div>
 
 <p id="exam-timeout-notice" class="notice" hidden>Waktu habis — jawaban dikirim otomatis.</p>
+
+<!-- Mobile bottom tab bar -->
+<nav class="bottom-tab-bar" aria-label="Navigasi utama">
+  <a href="index.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 7h7M6.5 10h7M6.5 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Home</span></a>
+  <a href="formasi.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 7h7M6.5 10h7M6.5 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Formasi</span></a>
+  <a href="checklist.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10.5l2.5 2.5 5-5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Checklist</span></a>
+  <a href="tryout.html" aria-current="page"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Tryout</span></a>
+  <a href="audit-berkas.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5l6.5 2.6v4.4c0 4-2.7 6.9-6.5 8-3.8-1.1-6.5-4-6.5-8V5.1L10 2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Audit</span></a>
+</nav>
 
 <footer id="app-footer">
   <p>CPNS Kita — alat bantu persiapan CPNS (Calon Pegawai Negeri Sipil) 2026. Independen, bukan bagian dari BKN (Badan Kepegawaian Negara)/SSCASN (Sistem Seleksi Calon Aparatur Sipil Negara)/KemenPANRB (Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi).</p>
   <p>Bantuan &amp; pertanyaan: <a href="mailto:kode@cvkita.id">kode@cvkita.id</a></p>
   <p><a href="paket.html">Paket</a> · <a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
 </footer>
+<!-- CP-010: bottom tab bar untuk mobile -->
 
 <script src="js/cpns-engine.js?v=4"></script>
 <script src="js/tryout.js?v=3"></script>
 <script src="js/focus-mode.js?v=1"></script>
-<nav class="bottom-tab-bar" aria-label="Navigasi utama">
-  <a href="index.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 7h7M6.5 10h7M6.5 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Formasi</span></a>
-    <a href="checklist.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10.5l2.5 2.5 5-5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Checklist</span></a>
-  <a href="tryout.html" aria-current="page"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Tryout</span></a>
-  <a href="audit-berkas.html"><svg class="tab-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5l6.5 2.6v4.4c0 4-2.7 6.9-6.5 8-3.8-1.1-6.5-4-6.5-8V5.1L10 2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Audit</span></a>
-</nav>
 </body>
 </html>

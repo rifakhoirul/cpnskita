@@ -13,7 +13,7 @@ test.describe('Kartu formasi ringkas (expand/collapse)', () => {
       page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
       page.on('pageerror', e => errors.push(String(e)));
       await page.setViewportSize({ width: vp.w, height: vp.h });
-      await page.goto('/index.html');
+      await page.goto('/formasi.html');
       const card = await firstCard(page);
       const box = await card.boundingBox();
       expect(box.height).toBeLessThanOrEqual(160);
@@ -29,7 +29,7 @@ test.describe('Kartu formasi ringkas (expand/collapse)', () => {
 
   test('FC-002 [375px] klik membuka/menutup, aria-expanded berubah', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto('/index.html');
+    await page.goto('/formasi.html');
     const card = await firstCard(page);
     const btn = card.locator('.formasi-toggle');
     const panel = card.locator('.formasi-detail');
@@ -50,7 +50,7 @@ test.describe('Kartu formasi ringkas (expand/collapse)', () => {
 
   test('FC-003 [375px] membuka satu kartu tidak menutup yang lain', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto('/index.html');
+    await page.goto('/formasi.html');
     const cards = page.locator('.formasi-card:has(.formasi-toggle)');
     await cards.nth(0).locator('.formasi-toggle').click();
     await cards.nth(1).locator('.formasi-toggle').click();
@@ -60,7 +60,7 @@ test.describe('Kartu formasi ringkas (expand/collapse)', () => {
 
   test('FC-004 [375px] ganti halaman menutup semua kartu', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto('/index.html');
+    await page.goto('/formasi.html');
     await page.locator('.formasi-card:has(.formasi-toggle) .formasi-toggle').first().click();
     await expect(page.locator('.formasi-card').first().locator('.formasi-detail')).toBeVisible();
     await page.locator('#formasi-pagination [data-page]').nth(1).click();
@@ -70,7 +70,7 @@ test.describe('Kartu formasi ringkas (expand/collapse)', () => {
 
   test('FC-005 [375px] tombol & chip tampil, tanpa "Kisaran Penghasilan" & tanpa mono', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto('/index.html');
+    await page.goto('/formasi.html');
     const card = page.locator('.formasi-card').first();
     await expect(card.locator('.chip-kuota')).toContainText('Kuota 1.050');
     await expect(card.locator('.formasi-toggle')).toContainText('Lihat detail');

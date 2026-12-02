@@ -2,7 +2,7 @@
 // chip aktif, saran cepat, ringkasan hasil, tanpa overflow, 0 console error.
 const { test, expect } = require('@playwright/test');
 
-async function gotoBeranda(page, url = '/') {
+async function gotoBeranda(page, url = 'formasi.html') {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
@@ -40,7 +40,7 @@ test.describe('[375px] CP-011 pencari formasi mobile-first', () => {
   });
 
   test('debounce mengetik tidak mereset halaman & fokus tetap di input', async ({ page }) => {
-    const errors = await gotoBeranda(page, '/?page=2');
+    const errors = await gotoBeranda(page, 'formasi.html?page=2');
     await expect(page).toHaveURL(/page=2/);
     // Ketik per karakter — debounce tidak boleh reset URL page
     await page.press('#input-search-formasi', 'a');
@@ -117,7 +117,7 @@ test.describe('[375px] CP-011 pencari formasi mobile-first', () => {
   });
 
   test('state URL terjaga: reload ?q&jenjang&instansi&str&sort memulihkan chip aktif', async ({ page }) => {
-    await gotoBeranda(page, '/?q=auditor&jenjang=S-1&sort=instansi_asc');
+    await gotoBeranda(page, 'formasi.html?q=auditor&jenjang=S-1&sort=instansi_asc');
     await expect(page.locator('#input-search-formasi')).toHaveValue('auditor');
     await expect(page.locator('#formasi-active-chips .formasi-chip')).toHaveCount(3);
     await expect(page.locator('#select-sort-formasi')).toHaveValue('instansi_asc');

@@ -1,12 +1,12 @@
-// Pagination formasi — beranda, 375px & 1280px: klik halaman, back/forward,
+// Pagination formasi — formasi.html (sejak CP-014 pindah dari beranda), 375px & 1280px: klik halaman, back/forward,
 // reload, reset filter, tanpa overflow horizontal, 0 console error.
 const { test, expect } = require('@playwright/test');
 
-async function gotoBeranda(page, url = '/') {
+async function gotoBeranda(page, url = '/formasi.html') {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.goto(url || '/formasi.html', { waitUntil: 'networkidle' });
   await page.waitForSelector('#formasi-result-list .formasi-card, #formasi-result-list .formasi-row, #formasi-result-list > *', { timeout: 10000 });
   return errors;
 }
@@ -46,11 +46,11 @@ for (const viewport of [{ w: 375, h: 812 }, { w: 1280, h: 800 }]) {
     await expect(page.locator('#formasi-result-count')).toContainText('Menampilkan 21–40');
 
     // Halaman di luar rentang → clamp ke halaman valid
-    await page.goto('/?page=999', { waitUntil: 'networkidle' });
+    await page.goto('/formasi.html?page=999', { waitUntil: 'networkidle' });
     await expect(page.locator('#formasi-result-count')).toContainText('Menampilkan 81–90');
 
     // Ganti filter → kembali ke halaman 1
-    await page.goto('/?page=3', { waitUntil: 'networkidle' });
+    await page.goto('/formasi.html?page=3', { waitUntil: 'networkidle' });
     await page.fill('#input-search-formasi', 'a');
     await page.press('#input-search-formasi', 'Enter');
     await expect(page.locator('#formasi-result-count')).toContainText('Menampilkan 1–');
@@ -82,7 +82,7 @@ test('[1280px] nomor halaman dengan elipsis saat banyak halaman', async ({ page 
   big.length = 1000;
   await page.route('**/data/formasi-2026.json*', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ formasi: big }) }));
-  await gotoBeranda(page, '/?page=25');
+  await gotoBeranda(page, '/formasi.html?page=25');
   await expect(page.locator('#formasi-pagination .pagination-desktop')).toBeVisible();
   await expect(page.locator('#formasi-pagination .pagination-ellipsis')).toHaveCount(2);
   await expect(page.locator('#formasi-pagination .pagination-desktop .is-active')).toHaveText('25');

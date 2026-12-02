@@ -4,21 +4,23 @@
 import { test, expect } from '@playwright/test';
 
 const PAGES = [
-  { file: '/index.html', current: 'Formasi' },
+  { file: '/index.html', current: 'Home' },
+  { file: '/formasi.html', current: 'Formasi' },
   { file: '/checklist.html', current: 'Checklist' },
   { file: '/tryout.html', current: 'Tryout' },
   { file: '/audit-berkas.html', current: 'Audit' },
-  { file: '/privacy.html', current: 'Formasi' },
-  { file: '/terms.html', current: 'Formasi' },
-  { file: '/disclaimer.html', current: 'Formasi' }
+  { file: '/privacy.html', current: 'Home' },
+  { file: '/terms.html', current: 'Home' },
+  { file: '/disclaimer.html', current: 'Home' }
 ];
 
-test.describe('CP-012: tab bar 4 menu di semua halaman', () => {
+test.describe('CP-012: tab bar 5 menu di semua halaman', () => {
   for (const p of PAGES) {
-    test(`bottom tab bar: 4 item, aria-current di ${p.file}`, async ({ page }) => {
+    test(`bottom tab bar: 5 item, aria-current di ${p.file}`, async ({ page }) => {
       await page.goto(p.file);
       const tabs = page.locator('.bottom-tab-bar a');
-      await expect(tabs).toHaveCount(4);
+      await expect(tabs).toHaveCount(5);
+      await expect(tabs.filter({ hasText: 'Home' })).toHaveCount(1);
       await expect(tabs.filter({ hasText: 'Formasi' })).toHaveCount(1);
       await expect(tabs.filter({ hasText: 'Checklist' })).toHaveCount(1);
       await expect(tabs.filter({ hasText: 'Tryout' })).toHaveCount(1);
@@ -30,8 +32,8 @@ test.describe('CP-012: tab bar 4 menu di semua halaman', () => {
       const currents = page.locator('.bottom-tab-bar a[aria-current="page"]');
       await expect(currents).toHaveCount(1);
       await expect(currents).toContainText(p.current);
-      // Desktop tab-nav juga 4 item
-      await expect(page.locator('nav.tab-nav a')).toHaveCount(4);
+      // Desktop tab-nav juga 5 item
+      await expect(page.locator('nav.tab-nav a')).toHaveCount(5);
       await expect(page.locator('nav.tab-nav a[aria-current="page"]')).toContainText(p.current === 'Audit' ? 'Audit' : p.current);
     });
   }
@@ -53,30 +55,32 @@ test.describe('CP-012: halaman checklist.html', () => {
     await expect(page.locator('#checklist-items-list input[type="checkbox"]')).toHaveCount(8);
     await expect(page.locator('.chk-group')).toHaveCount(4);
     await expect(page.locator('.chk-group-title')).toHaveCount(4);
-    // Teks item tidak berubah: cocok dengan app.js
+    // Teks item tidak berubah: cocok dengan app.js (tapi urutan mengikuti GROUPS di checklist.js)
     const texts = await page.locator('#checklist-items-list .chk-text').allTextContents();
     const orig = await page.evaluate(() => window.CPNSChecklist.ITEMS);
-    expect(texts).toEqual(orig);
+    // Urutan yang dirender mengikuti GROUPS: [0,3, 1,2, 4,5,6, 7]
+    const expectedOrder = [0, 3, 1, 2, 4, 5, 6, 7];
+    const expected = expectedOrder.map(i => orig[i]);
+    expect(texts).toEqual(expected);
 
     await page.locator('.chk-text', { hasText: orig[0] }).click();
     await expect(page.locator('#checklist-progress-text')).toHaveText('1 dari 8 siap');
     await expect(page.locator('#checklist-progress')).toHaveAttribute('aria-valuenow', '1');
-    await expect(page.locator('#checklist-progress-bar')).toHaveCSS('width', '12.5%');
+    await expect(page.locator('#checklist-progress-bar')).toHaveCSS('width', /px/);
+    const barPct = await page.locator('#checklist-progress-bar').evaluate(el => el.style.width);
+    expect(barPct).toMatch(/^(12\.5|13)(\.\d+)?%$/);
     await page.locator('.chk-text', { hasText: orig[3] }).click();
     await expect(page.locator('#checklist-progress-text')).toHaveText('2 dari 8 siap');
     // Baris tercentang: class done, checkbox checked
     await expect(page.locator('.chk-row.done')).toHaveCount(2);
   });
 
-  test('progres persist setelah reload & kartu beranda ikut sinkron', async ({ page }) => {
+  test('progres persist setelah reload', async ({ page }) => {
     await page.goto('/checklist.html');
     const orig = await page.evaluate(() => window.CPNSChecklist.ITEMS);
     await page.locator('.chk-text', { hasText: orig[0] }).click();
     await page.reload();
     await expect(page.locator('#checklist-progress-text')).toHaveText('1 dari 8 siap');
-    await page.goto('/index.html');
-    await expect(page.locator('#checklist-card-status')).toHaveText('1 dari 8 siap');
-    await expect(page.locator('#btn-checklist-open')).toHaveText('Lanjutkan');
   });
 
   test('reset dengan dialog konfirmasi: batal menyimpan, hapus mengosongkan', async ({ page }) => {

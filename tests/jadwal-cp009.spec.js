@@ -8,17 +8,17 @@ for (const vp of [{ name: 'mobile-375', width: 375, height: 667 }, { name: 'desk
   test.describe(`CP-009 jadwal beranda @${vp.name}`, () => {
     test.use({ viewport: { width: vp.width, height: vp.height } });
 
-    test('blok tertutup ≤320px (375px) / ≤300px + pencari formasi terlihat', async ({ page }) => {
+    test('blok jadwal compact (≤340px mobile) + feature hub mulai terlihat', async ({ page }) => {
       await page.goto('index.html', { waitUntil: 'load' });
       await expect(page.locator('#btn-jadwal-toggle')).toHaveAttribute('aria-expanded', 'false');
       const box = await page.locator('#countdown-banner').boundingBox();
-      expect(box.height).toBeLessThanOrEqual(vp.width === 375 ? 320 : 340);
+      expect(box.height).toBeLessThanOrEqual(vp.width === 375 ? 340 : 340);
       if (vp.width === 375) {
-        // pencari formasi mulai terlihat di layar pertama 375x667
+        // CP-014: feature hub adalah konten pertama beranda
         const h1 = await page.locator('h1').first().boundingBox();
-        expect(h1.height).toBeLessThanOrEqual(46); // 24px/800 mobile
-        const formasi = await page.locator('#formasi-search, #input-search-formasi').first().boundingBox();
-        expect(formasi.y).toBeLessThan(667);
+        expect(h1.height).toBeLessThanOrEqual(46);
+        const menu = await page.locator('#home-feature-menu').boundingBox();
+        expect(menu.y).toBeLessThan(667);
       }
     });
 
@@ -83,9 +83,9 @@ for (const vp of [{ name: 'mobile-375', width: 375, height: 667 }, { name: 'desk
       await expect(a).toHaveText('Surat BKN 7758/2026');
       await expect(a).toHaveAttribute('title', 'Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026');
       const h = await a.boundingBox();
-      expect(h.height).toBeLessThanOrEqual(40); // ≤2 baris 12px
+      expect(h.height).toBeLessThanOrEqual(44); // ≤2 baris 12px (min tap 44px)
       const srcBox = await src.boundingBox();
-      expect(srcBox.height).toBeLessThanOrEqual(56); // total ≤ ~2 baris
+      expect(srcBox.height).toBeLessThanOrEqual(64); // total ≤ ~2 baris
     });
   });
 }

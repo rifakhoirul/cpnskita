@@ -145,17 +145,17 @@
       });
     });
 
-    $('btn-mask-pii').addEventListener('click', function () {
+    const _el1 = $('btn-mask-pii'); if (_el1) _el1.addEventListener('click', function () {
       textarea.value = maskBasicPII(textarea.value);
       gate();
     });
 
-    $('btn-run-teaser').addEventListener('click', runFreeTeaser);
-    $('btn-run-pro').addEventListener('click', runProAnalysis);
-    $('btn-activate-license').addEventListener('click', function () {
+    const _el2 = $('btn-run-teaser'); if (_el2) _el2.addEventListener('click', runFreeTeaser);
+    const _el3 = $('btn-run-pro'); if (_el3) _el3.addEventListener('click', runProAnalysis);
+    const _el4 = $('btn-activate-license'); if (_el4) _el4.addEventListener('click', function () {
       activateLicenseCode($('input-license-code').value);
     });
-    $('btn-buy-pro').addEventListener('click', function () { startMidtransCheckout(); });
+    const _el5 = $('btn-buy-pro'); if (_el5) _el5.addEventListener('click', function () { startMidtransCheckout(); });
 
     /* CP-007: auto-sync kuota saat halaman dimuat & kode lisensi sudah tersimpan */
     try {

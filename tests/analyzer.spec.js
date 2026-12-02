@@ -150,8 +150,8 @@ test.describe('analyzer CP-005 (375x812)', () => {
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(ov).toBeLessThanOrEqual(0);
     const rp = await page.evaluate(() => {
-      const el = document.querySelector('#paywall-card .money-value');
-      return el.getBoundingClientRect().height;
+      const el = document.querySelector('#paywall-card .access-price');
+      return el ? el.getBoundingClientRect().height : 0;
     });
     expect(rp).toBeLessThanOrEqual(40); // 1 baris, tidak wrap
     const small = await page.evaluate(() => {

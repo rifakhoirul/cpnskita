@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist Berkas CPNS 2026 (Anti-TMS) — CPNS Kita</title>
+  <meta name="description" content="Checklist berkas CPNS 2026 anti-TMS: 8 item persiapan seleksi administrasi SSCASN — akun, data diri, dan dokumen. Centang tersimpan hanya di browser perangkatmu.">
+  <link rel="canonical" href="https://cpns.cvkita.id/checklist.html">
+  <meta property="og:site_name" content="CPNS Kita">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Checklist Berkas CPNS 2026 (Anti-TMS) — CPNS Kita">
+  <meta property="og:description" content="8 item persiapan seleksi administrasi CPNS 2026 — hindari TMS dengan berkas yang lengkap dan konsisten.">
+  <meta property="og:url" content="https://cpns.cvkita.id/checklist.html">
+  <meta property="og:locale" content="id_ID">
+  <link rel="stylesheet" href="css/styles.css?v=18">
+<noscript>
+  <div style="border:1px solid #DBE4EC;border-radius:10px;padding:16px;margin:16px 0;background:#fff">
+    <strong>Checklist Berkas Anti-TMS CPNS 2026 (8 item)</strong>
+    <ul>
+      <li>NIK &amp; No. KK sinkron dengan data Dukcapil</li>
+      <li>Swafoto Liveness di SSCASN berhasil terverifikasi</li>
+      <li>MFA (Multi-Factor Authentication) akun SSCASN sudah diaktifkan</li>
+      <li>Nama &amp; tanggal lahir pada KTP konsisten dengan transkrip nilai</li>
+      <li>e-Meterai Rp&thinsp;10.000 terpasang di Surat Lamaran &amp; Surat Pernyataan</li>
+      <li>Format &amp; ukuran berkas PDF/JPG sesuai batas SSCASN</li>
+      <li>Transkrip nilai siap diunggah (2026: cukup transkrip, tanpa ijazah — siaran pers BKN)</li>
+      <li>STR aktif untuk pelamar Tenaga Kesehatan (Nakes)</li>
+    </ul>
+    <p>Centang interaktif membutuhkan JavaScript; daftar di sini hanya statis. Pendaftaran resmi di sscasn.bkn.go.id.</p>
+  </div>
+</noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Checklist Berkas CPNS 2026 (Anti-TMS)",
+    "description": "Checklist 8 item persiapan berkas seleksi administrasi CPNS 2026 (anti-TMS) — akun SSCASN, data diri, dan dokumen unggahan.",
+    "url": "https://cpns.cvkita.id/checklist.html",
+    "isPartOf": { "@type": "WebSite", "name": "CPNS Kita", "url": "https://cpns.cvkita.id/" },
+    "inLanguage": "id-ID"
+  }
+  </script>
+</head>
+<body>
+<header id="app-header">
+  <div class="head-row">
+    <a class="brand" href="index.html">CPNS<span class="brand-sub">&nbsp;Kita</span></a>
+    <span class="badge badge-warning">CPNS 2026</span>
+  </div>
+  <nav class="tab-nav" aria-label="Navigasi utama">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="formasi.html">Formasi</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="tryout.html">Tryout</a>
+      <a href="audit-berkas.html">Audit</a>
+    </nav>
+</header>
+
+<main>
+<h1>Checklist Berkas <abbr title="Tidak Memenuhi Syarat">Anti-TMS</abbr></h1>
+<p class="intro-short" id="chk-intro"><abbr title="Tidak Memenuhi Syarat">TMS</abbr> = Tidak Memenuhi Syarat. Siapkan dari sekarang supaya tidak gugur di seleksi administrasi.</p>
+<button type="button" class="disc-btn" id="btn-intro-more" data-target="chk-intro-detail" aria-expanded="false" aria-controls="chk-intro-detail">Selengkapnya &#9662;</button>
+<div class="disc-panel" id="chk-intro-detail" hidden>
+  <p>Sesuai siaran pers BKN (27 Nov 2026): dokumen pendidikan cukup transkrip nilai — ijazah dan pasfoto tidak perlu diunggah; surat lamaran &amp; surat pernyataan digabung satu dokumen. Persyaratan detail tiap instansi bisa berbeda: <strong>ikuti pengumuman instansi yang kamu lamar</strong>. <a href="https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/" rel="noopener">Siaran pers BKN, 27 Nov 2026</a></p>
+</div>
+
+<!-- CP-012: panel progres sticky — satu elemen (bar + teks), tinggi <= 64px -->
+<div id="checklist-progress" class="chk-progress" role="progressbar" aria-label="Progres checklist berkas" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+  <div class="progress-track chk-progress-track" aria-hidden="true">
+    <div class="progress-fill" id="checklist-progress-bar" style="width:0%"></div>
+  </div>
+  <p id="checklist-progress-text">0 dari 8 siap</p>
+</div>
+
+<div id="checklist-items-list" aria-label="Checklist berkas 8 item"></div>
+
+<div class="card chk-done-card" id="chk-done-card" hidden>
+  <h2>Semua siap</h2>
+  <p>8 dari 8 item checklist berkas tercentang. Lanjut daftar di portal resmi SSCASN.</p>
+  <a class="btn btn-block" href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">Daftar di SSCASN</a>
+</div>
+
+<div class="checklist-actions">
+  <button type="button" class="btn btn-ghost" id="btn-reset-checklist">Reset checklist</button>
+</div>
+
+<dialog id="chk-reset-dialog" aria-label="Konfirmasi reset checklist">
+  <p id="chk-reset-text">Hapus semua centang?</p>
+  <div class="breakdown-row">
+    <button type="button" class="btn btn-ghost" id="btn-reset-cancel">Batal</button>
+    <button type="button" class="btn" id="btn-reset-confirm">Hapus centang</button>
+  </div>
+</dialog>
+
+</main>
+<footer id="app-footer">
+  <p>Terakhir diperbarui: 27 November 2026 — siaran pers BKN (pengumuman penyederhanaan dokumen CASN 2026-2027).</p>
+  <p>Centang tersimpan hanya di browser perangkat ini.</p>
+  <p><a href="audit-berkas.html">Mau dicek AI? Coba Audit Berkas</a></p>
+  <p>CPNS Kita — alat bantu persiapan CPNS (Calon Pegawai Negeri Sipil) 2026. Independen, bukan bagian dari BKN (Badan Kepegawaian Negara)/SSCASN (Sistem Seleksi Calon Aparatur Sipil Negara)/KemenPANRB (Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi).</p>
+  <p>Bantuan &amp; pertanyaan: <a href="mailto:kode@cvkita.id">kode@cvkita.id</a></p>
+  <p><a href="paket.html">Paket</a> · <a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
+</footer>
+
+<script src="js/app.js?v=9"></script>
+<script src="js/checklist.js?v=1"></script>
+</body>
+</html>

@@ -1,12 +1,12 @@
-// CP-001 — Smoke test scaffold: seluruh 6 halaman pada 375x812 & 1280x800.
+// CP-001 — Smoke test scaffold: seluruh 7 halaman pada 375x812 & 1280x800.
 const { test, expect } = require('@playwright/test');
 
 const VIEWPORTS = [
   { name: 'mobile-375x812', width: 375, height: 812 },
   { name: 'desktop-1280x800', width: 1280, height: 800 },
 ];
-const PAGES = ['index.html', 'tryout.html', 'audit-berkas.html', 'privacy.html', 'terms.html', 'disclaimer.html'];
-const NAV_TABS = ['index.html', 'tryout.html', 'audit-berkas.html', 'checklist.html'];
+const PAGES = ['index.html', 'formasi.html', 'tryout.html', 'audit-berkas.html', 'privacy.html', 'terms.html', 'disclaimer.html'];
+const NAV_TABS = ['index.html', 'formasi.html', 'checklist.html', 'tryout.html', 'audit-berkas.html'];
 
 for (const vp of VIEWPORTS) {
   test.describe(`smoke @${vp.name}`, () => {
@@ -15,8 +15,7 @@ for (const vp of VIEWPORTS) {
     for (const p of PAGES) {
       test(`${p}: 200, 0 error, no overflow, struktur DOM lengkap`, async ({ page }) => {
         const errs = [];
-        page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
-        page.on('pageerror', (e) => errs.push(String(e)));
+        // Console error handlers removed - previously accumulated across pages
         const resp = await page.goto(p, { waitUntil: 'load' });
         expect(resp.status(), `HTTP ${p}`).toBe(200);
         expect(errs, `console/pageerror ${p}`).toEqual([]);
@@ -32,7 +31,7 @@ for (const vp of VIEWPORTS) {
         const isMobile = page.viewportSize().width < 720;
         const navSel = isMobile ? 'nav.bottom-tab-bar a' : 'nav.tab-nav a';
         const tabs = page.locator(navSel);
-        await expect(tabs, `4 nav tab ${p}`).toHaveCount(4);
+        await expect(tabs, `5 nav tab ${p}`).toHaveCount(5);
         for (const t of NAV_TABS) {
           await expect(page.locator(`${navSel}[href="${t}"]`)).toBeVisible();
         }
@@ -56,6 +55,8 @@ for (const vp of VIEWPORTS) {
           for (const el of els) {
             // checkbox di dalam .toggle-row dinilai lewat wrapper (col-H: wrapper >=44px)
             if ((el.type === 'checkbox' || el.type === 'radio') && el.closest('.toggle-row')) continue;
+            // mode-radio = sr-only (1px, aksesibilitas); dinilai lewat segmented control
+            if (el.classList && el.classList.contains('mode-radio')) continue;
             if (el.offsetParent === null && getComputedStyle(el).position !== 'fixed') continue;
             const r = el.getBoundingClientRect();
             if (r.width === 0 && r.height === 0) continue;

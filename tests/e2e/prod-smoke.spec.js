@@ -6,6 +6,8 @@ const PROD = 'https://cpns.cvkita.id';
 const API = 'https://api.cvkita.id';
 const PAGES = [
   'index.html',
+  'formasi.html',
+  'checklist.html',
   'tryout.html',
   'audit-berkas.html',
   'privacy.html',

@@ -96,7 +96,7 @@
     // Satu baris catatan instansi — tanpa duplikasi tanggal (tanggal sudah
     // ada di tile & timeline).
     if (elNote) {
-      elNote.textContent = 'Jam penutupan dan ketentuan bisa berbeda per instansi — ikuti pengumuman instansi yang kamu lamar.';
+      elNote.textContent = 'SKD dilaksanakan 2–21 Februari 2027. Jam penutupan dan ketentuan bisa berbeda per instansi — ikuti pengumuman instansi yang kamu lamar.';
     }
 
     // Timeline 10 tahap: nama + rentang id-ID; tahap berjalan disorot,
@@ -136,7 +136,7 @@
     var btn = document.getElementById('btn-jadwal-toggle');
     if (btn && !btn.__cp009) {
       btn.__cp009 = true;
-      btn.addEventListener('click', function () {
+      if (btn) btn.addEventListener('click', function () {
         var open = btn.getAttribute('aria-expanded') === 'true';
         btn.setAttribute('aria-expanded', String(!open));
         if (elTimeline) elTimeline.hidden = open;
@@ -253,7 +253,7 @@
   function bindFormasiToggle(listEl) {
     if (!listEl || listEl.__formasiToggleBound) return;
     listEl.__formasiToggleBound = true;
-    listEl.addEventListener('click', function (ev) {
+    if (listEl) if (listEl) listEl.addEventListener('click', function (ev) {
       var btn = ev.target.closest('.formasi-toggle');
       if (!btn) return;
       var card = btn.closest('.formasi-card');
@@ -479,7 +479,7 @@
       listEl.innerHTML = '<div class="formasi-error"><p>Maaf, daftar formasi tidak bisa dimuat. Periksa koneksi internetmu, lalu coba lagi.</p>' +
         '<button type="button" class="btn" id="formasi-retry">Coba lagi</button></div>';
       var btn = document.getElementById('formasi-retry');
-      if (btn) btn.addEventListener('click', function () {
+      if (btn) if (btn) btn.addEventListener('click', function () {
         btn.disabled = true;
         btn.textContent = 'Memuat…';
         var eng = window.CPNSEngine;
@@ -555,7 +555,7 @@
       var status = document.getElementById('formasi-page-status');
       if (status) status.setAttribute('aria-expanded', 'false');
     }
-    nav.addEventListener('click', function (ev) {
+    if (nav) nav.addEventListener('click', function (ev) {
       var t = ev.target;
       if (!t || !t.closest) return;
       if (t.id === 'formasi-page-status') {
@@ -575,13 +575,13 @@
       var btnEl = t.closest('[data-page]');
       if (btnEl && !btnEl.disabled) gotoPage(parseInt(btnEl.getAttribute('data-page'), 10));
     });
-    nav.addEventListener('keydown', function (ev) {
+    if (nav) nav.addEventListener('keydown', function (ev) {
       if (ev.target && ev.target.id === 'formasi-jump-input' && ev.key === 'Enter') {
         ev.preventDefault();
         doJump();
       }
     });
-    nav.addEventListener('change', function (ev) {
+    if (nav) nav.addEventListener('change', function (ev) {
       if (ev.target && ev.target.id === 'formasi-page-size') {
         formasiPage.size = (parseInt(ev.target.value, 10) === 50) ? 50 : 20;
         formasiPage.page = 1;
@@ -625,7 +625,7 @@
     wrap.innerHTML = html.join('');
     updateChecklistProgress();
 
-    wrap.addEventListener('change', function (ev) {
+    if (wrap) wrap.addEventListener('change', function (ev) {
       var t = ev.target;
       if (!t || !t.getAttribute || t.getAttribute('data-checklist-index') === null) return;
       var idx = t.getAttribute('data-checklist-index');
@@ -640,7 +640,7 @@
 
     var btnCopy = document.getElementById('btn-copy-checklist');
     if (btnCopy) {
-      btnCopy.addEventListener('click', function () {
+      if (btnCopy) btnCopy.addEventListener('click', function () {
         var st = readChecklistState();
         var lines = ['Progres Checklist Anti-TMS CPNS 2026:'];
         CHECKLIST_ITEMS.forEach(function (item, i) {
@@ -656,7 +656,7 @@
     }
     var btnReset = document.getElementById('btn-reset-checklist');
     if (btnReset) {
-      btnReset.addEventListener('click', function () {
+      if (btnReset) if (btnReset) btnReset.addEventListener('click', function () {
         try { localStorage.removeItem(CHECKLIST_STORAGE_KEY); } catch (e) {}
         var boxes = wrap.querySelectorAll('input[type="checkbox"]');
         for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
@@ -909,11 +909,11 @@
 
     if (input) {
       /* CP-011: debounce 300ms saat mengetik; halaman tidak direset, fokus tetap di input */
-      input.addEventListener('input', function () {
+      if (input) input.addEventListener('input', function () {
         if (__formasiSearchTimer) clearTimeout(__formasiSearchTimer);
         __formasiSearchTimer = setTimeout(function () { applyNow(true); }, FORMASI_DEBOUNCE_MS);
       });
-      input.addEventListener('keydown', function (ev) {
+      if (input) input.addEventListener('keydown', function (ev) {
         if (ev.key === 'Enter') {
           ev.preventDefault();
           if (__formasiSearchTimer) { clearTimeout(__formasiSearchTimer); __formasiSearchTimer = null; }
@@ -924,7 +924,7 @@
       });
     }
     if (form) {
-      form.addEventListener('submit', function (ev) {
+      if (form) form.addEventListener('submit', function (ev) {
         ev.preventDefault();
         applyNow(false);
         if (input) input.blur();
@@ -933,7 +933,7 @@
     }
     var clearBtn = document.getElementById('btn-clear-search-formasi');
     if (clearBtn) {
-      clearBtn.addEventListener('click', function () {
+      if (clearBtn) clearBtn.addEventListener('click', function () {
         if (input) input.value = '';
         applyNow(false);
         if (input) input.focus();
@@ -941,7 +941,7 @@
     }
     var sugEl = document.getElementById('formasi-suggestions');
     if (sugEl) {
-      sugEl.addEventListener('click', function (ev) {
+      if (sugEl) sugEl.addEventListener('click', function (ev) {
         var b = ev.target.closest && ev.target.closest('[data-suggest]');
         if (!b) return;
         if (input) input.value = b.getAttribute('data-suggest');
@@ -951,7 +951,7 @@
     }
     var chipsEl = document.getElementById('formasi-active-chips');
     if (chipsEl) {
-      chipsEl.addEventListener('click', function (ev) {
+      if (chipsEl) chipsEl.addEventListener('click', function (ev) {
         var b = ev.target.closest && ev.target.closest('[data-clear-filter]');
         if (!b) return;
         var key = b.getAttribute('data-clear-filter');
@@ -971,7 +971,7 @@
     }
     var sheet = document.getElementById('formasi-filter-sheet');
     if (sheet) {
-      sheet.addEventListener('click', function (ev) {
+      if (sheet) sheet.addEventListener('click', function (ev) {
         var t = ev.target;
         if (t.id === 'btn-close-formasi-sheet' || t.id === 'formasi-sheet-backdrop') { closeFormasiSheet(false); return; }
         if (t.id === 'formasi-sheet-apply') { closeFormasiSheet(true); return; }
@@ -984,7 +984,7 @@
           updateSheetCount();
         }
       });
-      sheet.addEventListener('input', function (ev) {
+      if (sheet) sheet.addEventListener('input', function (ev) {
         if (!ev.target || ev.target.id !== 'formasi-instansi-search') return;
         var qv = ev.target.value.toLowerCase();
         Array.prototype.forEach.call(sheet.querySelectorAll('#formasi-instansi-chips .formasi-chip-opt'), function (b) {
@@ -995,7 +995,7 @@
     }
     var btnResetSheet = document.getElementById('btn-reset-filter');
     if (btnResetSheet) {
-      btnResetSheet.addEventListener('click', function () {
+      if (btnResetSheet) btnResetSheet.addEventListener('click', function () {
         if (input) input.value = '';
         ['select-jenjang', 'select-instansi', 'select-wajib-str', 'select-sort-formasi'].forEach(function (id) {
           var s = document.getElementById(id); if (s) s.value = '';
@@ -1024,7 +1024,7 @@
     });
     var infoBtn = document.getElementById('formasi-info-toggle');
     if (infoBtn) {
-      infoBtn.addEventListener('click', function () {
+      if (infoBtn) infoBtn.addEventListener('click', function () {
         var det = document.getElementById('formasi-info-detail');
         if (!det) return;
         var willOpen = det.hidden;
@@ -1035,7 +1035,7 @@
     }
     var listEl = document.getElementById('formasi-result-list');
     if (listEl) {
-      listEl.addEventListener('click', function (ev) {
+      if (listEl) if (listEl) listEl.addEventListener('click', function (ev) {
         if (ev.target && ev.target.id === 'btn-empty-clear-filter') {
           if (input) input.value = '';
           ['select-jenjang', 'select-instansi', 'select-wajib-str'].forEach(function (id) {
@@ -1053,63 +1053,76 @@
   function init(engine) {
     engine = engine || (typeof window !== 'undefined' ? window.CPNSEngine : null);
     if (!engine) return;
+
+    // Page detection: only initialize features that exist on this page
+    var hasCountdown = !!document.getElementById('countdown-pendaftaran-days');
+    var hasFormasi = !!document.getElementById('formasi-result-list');
+    var hasChecklist = !!document.getElementById('checklist-items-list');
+
     // Fase 1: countdown dari data/jadwal.json; fallback ke engine bila fetch gagal
-    loadJadwalConfig()
-      .then(function (j) { renderJadwal(j); })
-      .catch(function () { renderCountdown(engine); });
-    initChecklist();
+    if (hasCountdown) {
+      loadJadwalConfig()
+        .then(function (j) { renderJadwal(j); })
+        .catch(function () { renderCountdown(engine); });
+    }
 
-    /* Pagination: restore filter + halaman dari URL sebelum fetch pertama */
-    var urlState = readFormasiUrlState();
-    formasiPage.page = urlState.page;
-    formasiPage.size = urlState.size;
-    var setVal = function (id, v) { var el = document.getElementById(id); if (el && v) el.value = v; };
-    setVal('input-search-formasi', urlState.q);
-    setVal('select-jenjang', urlState.jenjang);
-    setVal('select-instansi', urlState.instansi);
-    setVal('select-wajib-str', urlState.str);
-    setVal('select-sort-formasi', urlState.sort);
+    if (hasChecklist) {
+      initChecklist();
+    }
 
-    var dataPromise = loadFormasiData(engine);
-    dataPromise.then(function (d) {
-      renderFormasiInfo(d);           /* CP-011: hitung entri/instansi dari data */
-      buildFormasiSheetControls();    /* CP-011: chip filter bottom sheet */
-      applyFilters(d, engine, true);
-      initPaginationNav(engine, d);
-    }).catch(function () { renderFormasiError(); });
+    if (hasFormasi) {
+      /* Pagination: restore filter + halaman dari URL sebelum fetch pertama */
+      var urlState = readFormasiUrlState();
+      formasiPage.page = urlState.page;
+      formasiPage.size = urlState.size;
+      var setVal = function (id, v) { var el = document.getElementById(id); if (el && v) el.value = v; };
+      setVal('input-search-formasi', urlState.q);
+      setVal('select-jenjang', urlState.jenjang);
+      setVal('select-instansi', urlState.instansi);
+      setVal('select-wajib-str', urlState.str);
+      setVal('select-sort-formasi', urlState.sort);
 
-    /* CP-011: pencarian debounced + tombol Cari/sheet/chip dikendalikan initFormasiUI */
-    var filterIds = ['select-jenjang', 'select-instansi',
-      'select-wajib-str', 'select-sort-formasi'];
-    filterIds.forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.addEventListener('input', function () {
-        dataPromise.then(function (d) { applyFilters(d, engine); });
-      });
-    });
-    initFormasiUI(engine, dataPromise);
-    var btnReset = document.getElementById('btn-reset-filter');
-    if (btnReset) {
-      btnReset.addEventListener('click', function () {
-        ['input-search-formasi'].concat(filterIds).forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.value = '';
+      var dataPromise = loadFormasiData(engine);
+      dataPromise.then(function (d) {
+        renderFormasiInfo(d);           /* CP-011: hitung entri/instansi dari data */
+        buildFormasiSheetControls();    /* CP-011: chip filter bottom sheet */
+        applyFilters(d, engine, true);
+        initPaginationNav(engine, d);
+      }).catch(function () { renderFormasiError(); });
+
+      /* CP-011: pencarian debounced + tombol Cari/sheet/chip dikendalikan initFormasiUI */
+      var filterIds = ['select-jenjang', 'select-instansi',
+        'select-wajib-str', 'select-sort-formasi'];
+      filterIds.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('input', function () {
+          dataPromise.then(function (d) { applyFilters(d, engine); });
         });
-        dataPromise.then(function (d) { applyFilters(d, engine); });
+      });
+      initFormasiUI(engine, dataPromise);
+      var btnReset = document.getElementById('btn-reset-filter');
+      if (btnReset) {
+        if (btnReset) if (btnReset) btnReset.addEventListener('click', function () {
+          ['input-search-formasi'].concat(filterIds).forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.value = '';
+          });
+          dataPromise.then(function (d) { applyFilters(d, engine); });
+        });
+      }
+      /* Back/forward browser: restore halaman & filter dari URL */
+      window.addEventListener('popstate', function () {
+        var st = readFormasiUrlState();
+        formasiPage.page = st.page;
+        formasiPage.size = st.size;
+        setVal('input-search-formasi', st.q);
+        setVal('select-jenjang', st.jenjang);
+        setVal('select-instansi', st.instansi);
+        setVal('select-wajib-str', st.str);
+        setVal('select-sort-formasi', st.sort);
+        dataPromise.then(function (d) { applyFilters(d, engine, true); });
       });
     }
-    /* Back/forward browser: restore halaman & filter dari URL */
-    window.addEventListener('popstate', function () {
-      var st = readFormasiUrlState();
-      formasiPage.page = st.page;
-      formasiPage.size = st.size;
-      setVal('input-search-formasi', st.q);
-      setVal('select-jenjang', st.jenjang);
-      setVal('select-instansi', st.instansi);
-      setVal('select-wajib-str', st.str);
-      setVal('select-sort-formasi', st.sort);
-      dataPromise.then(function (d) { applyFilters(d, engine, true); });
-    });
   }
 
   return {

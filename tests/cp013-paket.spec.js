@@ -100,22 +100,13 @@ test.describe(() => {
     await expect(page.locator('#btn-buy-pro')).toBeVisible();
   });
 
-  test('beranda: hanya kartu ringkas (tanpa 4 paragraf detail harga)', async ({ page }) => {
+  test('beranda CP-014: Home murni — tanpa kartu harga/checklist, ada link paket di footer', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto('/index.html', { waitUntil: 'networkidle' });
-    const card = page.locator('#harga-paket');
-    await expect(card).toContainText('Paket Penuh');
-    await expect(card.locator('a', { hasText: 'Lihat paket' })).toHaveAttribute('href', /paket\.html/);
-    // kartu ringkas: tinggi wajar (~<=260px), tanpa breakdown-row/refund/metode detail
-    const h = (await card.boundingBox()).height;
-    expect(h).toBeLessThanOrEqual(260);
-    await expect(card.locator('.breakdown-row')).toHaveCount(0);
-    await expect(card).not.toContainText('refund');
-    // posisi: setelah kartu checklist
-    const order = await page.evaluate(() => {
-      const ids = ['nav-formasi', 'countdown-banner', 'nav-checklist-card', 'harga-paket'];
-      return ids.map(id => document.getElementById(id).getBoundingClientRect().top);
-    });
-    expect(order[3]).toBeGreaterThan(Math.max(order[0], order[1], order[2]));
+    await expect(page.locator('#harga-paket')).toHaveCount(0);
+    await expect(page.locator('#nav-checklist-card')).toHaveCount(0);
+    await expect(page.locator('#home-feature-menu')).toBeVisible();
+    await expect(page.locator('#countdown-banner')).toBeVisible();
+    await expect(page.locator('#app-footer a[href="paket.html"]')).toBeVisible();
   });
 });
