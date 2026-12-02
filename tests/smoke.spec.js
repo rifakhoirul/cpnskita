@@ -26,10 +26,10 @@ for (const vp of VIEWPORTS) {
         expect(ov, `overflow ${p}`).toBeLessThanOrEqual(0);
 
         // struktur DOM: header + navigasi utama.
-        // Fase 2: di <720px top nav disembunyikan, navigasi pindah ke .bottom-tab-bar.
+        // Fase 2: di <720px top nav disembunyikan, navigasi pindah ke .main-nav.
         await expect(page.locator('#app-header')).toBeVisible();
         const isMobile = page.viewportSize().width < 720;
-        const navSel = isMobile ? 'nav.bottom-tab-bar a' : 'nav.tab-nav a';
+        const navSel = isMobile ? 'nav.main-nav a' : '.main-nav a';
         const tabs = page.locator(navSel);
         await expect(tabs, `5 nav tab ${p}`).toHaveCount(5);
         for (const t of NAV_TABS) {
@@ -50,7 +50,7 @@ for (const vp of VIEWPORTS) {
         const small = await page.evaluate(() => {
           const out = [];
           const els = document.querySelectorAll(
-            'a, button, input, [role="button"], nav.tab-nav a, .toggle-row, .btn'
+            'a, button, input, [role="button"], .main-nav a, .toggle-row, .btn'
           );
           for (const el of els) {
             // checkbox di dalam .toggle-row dinilai lewat wrapper (col-H: wrapper >=44px)

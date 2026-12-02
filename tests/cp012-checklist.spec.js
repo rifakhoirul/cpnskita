@@ -4,23 +4,23 @@
 import { test, expect } from '@playwright/test';
 
 const PAGES = [
-  { file: '/index.html', current: 'Home' },
+  { file: '/index.html', current: 'Beranda' },
   { file: '/formasi.html', current: 'Formasi' },
   { file: '/checklist.html', current: 'Checklist' },
   { file: '/tryout.html', current: 'Tryout' },
   { file: '/audit-berkas.html', current: 'Audit' },
-  { file: '/privacy.html', current: 'Home' },
-  { file: '/terms.html', current: 'Home' },
-  { file: '/disclaimer.html', current: 'Home' }
+  { file: '/privacy.html', current: 'Beranda' },
+  { file: '/terms.html', current: 'Beranda' },
+  { file: '/disclaimer.html', current: 'Beranda' }
 ];
 
 test.describe('CP-012: tab bar 5 menu di semua halaman', () => {
   for (const p of PAGES) {
     test(`bottom tab bar: 5 item, aria-current di ${p.file}`, async ({ page }) => {
       await page.goto(p.file);
-      const tabs = page.locator('.bottom-tab-bar a');
+      const tabs = page.locator('.main-nav a');
       await expect(tabs).toHaveCount(5);
-      await expect(tabs.filter({ hasText: 'Home' })).toHaveCount(1);
+      await expect(tabs.filter({ hasText: 'Beranda' })).toHaveCount(1);
       await expect(tabs.filter({ hasText: 'Formasi' })).toHaveCount(1);
       await expect(tabs.filter({ hasText: 'Checklist' })).toHaveCount(1);
       await expect(tabs.filter({ hasText: 'Tryout' })).toHaveCount(1);
@@ -29,12 +29,12 @@ test.describe('CP-012: tab bar 5 menu di semua halaman', () => {
       const heights = await tabs.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
       heights.forEach((h) => expect(h).toBeGreaterThanOrEqual(44));
       // aria-current="page" tepat satu, pada menu halaman ini
-      const currents = page.locator('.bottom-tab-bar a[aria-current="page"]');
+      const currents = page.locator('.main-nav a[aria-current="page"]');
       await expect(currents).toHaveCount(1);
       await expect(currents).toContainText(p.current);
       // Desktop tab-nav juga 5 item
-      await expect(page.locator('nav.tab-nav a')).toHaveCount(5);
-      await expect(page.locator('nav.tab-nav a[aria-current="page"]')).toContainText(p.current === 'Audit' ? 'Audit' : p.current);
+      await expect(page.locator('.main-nav a')).toHaveCount(5);
+      await expect(page.locator('.main-nav a[aria-current="page"]')).toContainText(p.current === 'Audit' ? 'Audit' : p.current);
     });
   }
 

@@ -32,10 +32,10 @@ test.describe('focus mode CP-010 (375x667)', () => {
 
     await page.goto('tryout.html', { waitUntil: 'load' });
     await expect(page.locator('#app-header')).toBeVisible();
-    await expect(page.locator('.bottom-tab-bar')).toBeVisible();
+    await expect(page.locator('.main-nav')).toBeVisible();
     await startExam(page);
     await expect(page.locator('#app-header')).toBeHidden();
-    await expect(page.locator('.bottom-tab-bar')).toBeHidden();
+    await expect(page.locator('.main-nav')).toBeHidden();
     await expect(page.locator('#app-footer')).toBeHidden();
     await expect(page.locator('body')).toHaveClass(/exam-focus/);
     // timer & bar aksi terlihat tanpa scroll
@@ -120,7 +120,7 @@ test.describe('focus mode CP-010 (375x667)', () => {
     await finishExam(page);
     await expect(page.locator('body')).not.toHaveClass(/exam-focus/);
     await expect(page.locator('#app-header')).toBeVisible();
-    await expect(page.locator('.bottom-tab-bar')).toBeVisible();
+    await expect(page.locator('.main-nav')).toBeVisible();
     await expect(page.locator('.exam-result-bars')).toBeVisible();
     await expect(page.locator('.res-label').first()).toContainText('Tes Wawasan Kebangsaan');
     // bar terisi angka dari ID lama
@@ -181,7 +181,7 @@ test.describe('focus mode CP-010 (1280x800)', () => {
     page.on('pageerror', (e) => errors.push(String(e)));
     await startExam(page);
     await expect(page.locator('#app-header')).toBeHidden();
-    await expect(page.locator('.bottom-tab-bar')).toBeHidden();
+    await expect(page.locator('.main-nav')).toBeHidden();
     const ov = await page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(ov).toBeLessThanOrEqual(0);

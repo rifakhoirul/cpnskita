@@ -81,30 +81,7 @@ a { color: var(--color-primary); display: inline-flex; align-items: center; min-
 }
 .brand .brand-sub { color: var(--color-text-secondary); font-weight: 600; }
 
-nav.tab-nav {
-  display: flex;
-  gap: 4px;
-  margin-top: 4px;
-}
-nav.tab-nav a {
-  display: block;
-  height: 44px;
-  min-height: 44px;
-  /* tap target >= 44px (3 tab nav) */
-  padding: 0 10px;
-  border-radius: var(--radius);
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.85rem;
-  white-space: nowrap;
-  border: 1px solid transparent;
-}
-nav.tab-nav a:hover { background: var(--color-primary-soft); color: var(--color-primary); }
-nav.tab-nav a[aria-current="page"] {
-  background: var(--color-primary);
-  color: #fff;
-}
+/* nav utama: .main-nav (didefinisikan di blok CP-015) */
 
 main { max-width: 720px; margin: 0 auto; padding: 16px; }
 
@@ -457,24 +434,59 @@ input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; }
 /* Kartu formasi ringkas didefinisikan di blok atas */
 .formasi-card { border-radius: var(--radius); }
 
-/* Bottom tab bar mobile (3 item) + top bar desktop */
-.bottom-tab-bar {
-  display: none;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 50;
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border);
-  padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px));
+/* ===== CP-015: SATU nav — bar atas desktop, bottom bar mobile ===== */
+:root { --nav-h: 64px; }
+.main-nav { display: flex; gap: 4px; margin-top: 4px; }
+.main-nav a {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
+.main-nav a:hover { background: var(--color-primary-soft); color: var(--color-primary); }
+.main-nav a[aria-current="page"] {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+.nav-ico { display: none; }
+.nav-label { line-height: 1.2; }
 
-/* Ensure bottom-tab-bar is visible even in exam-focus mode on home page */
-body.home .bottom-tab-bar { display: flex !important; }
-
-  body { padding-bottom: 128px; }
-  nav}
+@media (max-width: 719px) {
+  body { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 12px); }
+  .main-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 50;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: stretch;
+    height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    gap: 0;
+  }
+  .main-nav a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px;
+    height: var(--nav-h);
+    min-width: 0;
+    padding: 4px 2px;
+    border-radius: 0;
+    font-size: 12px;
+  }
+  .main-nav a[aria-current="page"] { box-shadow: inset 0 3px 0 var(--accent); }
+  .nav-ico { display: block; flex-shrink: 0; }
+  .nav-label { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+}
 
 /* Gerak minim: hanya transisi fungsional; hormati reduced motion */
 @media (prefers-reduced-motion: reduce) {
@@ -674,10 +686,6 @@ input.mode-radio { position: absolute; width: 1px; height: 1px; opacity: 0; marg
 .privacy-inline { margin: 8px 0 0; display: block; }
 .privacy-inline a { color: var(--accent); }
 
-/* Bottom tab bar: ikon di atas label */
-.bottom-tab-bar a { display: block; height: 44px; min-height: 44px; padding: 8px 12px; }
-.tab-ico { flex-shrink: 0; }
-
 [hidden] { display: none !important; }
 
 /* ===== CP-009: blok jadwal beranda — compact & scannable ===== */
@@ -802,18 +810,8 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 2px; }
 /* --- Transisi fokus mode --- */
 body.exam-focus #app-header,
 body.exam-focus #app-footer,
-body.exam-focus .bottom-tab-bar { display: none !important; }
-  @media (max-width: 719px) {
-    .bottom-tab-bar { display: flex; }
-  }
-
-@media (min-width: 720px) {
-  @media (min-width: 720px) {
-  .tab-nav {
-    display: flex;
-  }
-}
-}
+body.exam-focus .main-nav { display: none !important; }
+body.exam-focus { padding-bottom: 0 !important; }
 body.exam-focus { padding-bottom: 0; }
 body.exam-focus #cat-exam-panel,
 body.exam-focus #cat-result-card { margin-bottom: 96px; }
@@ -1278,7 +1276,7 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
 
 @media (min-width: 720px) {
   /* Desktop: konten checklist tetap satu kolom, maks ~720px (main sudah 720px) */
-  .chk-progress { top: 109px; } /* di bawah header desktop (brand + tab-nav) */
+  .chk-progress { top: 109px; } /* di bawah header desktop (brand + nav) */
 }
 
 /* ===== CP-013 — paket.html + kartu harga ringkas beranda ===== */

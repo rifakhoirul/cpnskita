@@ -53,7 +53,7 @@ async function noOverflow(page, label) {
 async function tapTargets44(page, label) {
   const bad = await page.evaluate(() => {
     const badIds = [];
-    document.querySelectorAll('#audit-input-card button, #paywall-card button, #paywall-card input, #pro-result-card button, nav.tab-nav a')
+    document.querySelectorAll('#audit-input-card button, #paywall-card button, #paywall-card input, #pro-result-card button, .main-nav a')
       .forEach((el) => {
         const r = el.getBoundingClientRect();
         if (r.height > 0 && r.height < 44) badIds.push(el.id || el.textContent.trim().slice(0, 20));
