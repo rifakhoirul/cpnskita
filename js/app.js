@@ -68,7 +68,7 @@
     var elSkd = document.getElementById('countdown-skd-days');
     var elBadge = document.getElementById('active-stage-badge');
     var elNote = document.getElementById('countdown-note');
-    var elSrc = document.getElementById('countdown-source-link');
+    var elUpdated = document.getElementById('countdown-updated');
     var elSubPend = document.getElementById('tile-pendaftaran-sub');
     var elSubSkd = document.getElementById('tile-skd-sub');
     var banner = document.getElementById('countdown-banner');
@@ -125,10 +125,7 @@
     }
 
     // Sumber + satu "diperbarui" (dari jadwal.json, diformat id-ID).
-    if (elSrc && jadwal.sumber_utama_url) {
-      elSrc.href = jadwal.sumber_utama_url;
-      elSrc.textContent = 'Surat BKN 7758/2026';
-    }
+    // CP-015: href & label sumber dikelola di HTML statis (link ke halaman yang memuat jadwal).
     var elUpdated = document.getElementById('countdown-updated');
     if (elUpdated && engine) elUpdated.textContent = engine.fmtTanggalID(jadwal.terakhir_diperbarui);
 
@@ -513,6 +510,13 @@
       .then(function (data) {
         window.__CPNS_ALL_FORMASI__ = data.formasi || [];
         window.__CPNS_TOTAL_FORMASI__ = (data.formasi || []).length;
+        /* CP-015: jumlah instansi unik untuk deskripsi baris menu beranda */
+        var sub = document.getElementById('feat-sub-formasi');
+        if (sub) {
+          var instCount = {};
+          (data.formasi || []).forEach(function (f) { instCount[f.instansi] = true; });
+          sub.textContent = 'Contoh formasi dari ' + Object.keys(instCount).length + ' instansi; daftar lengkap di SSCASN';
+        }
         var sel = document.getElementById('select-instansi');
         if (sel) {
           var insts = {};
@@ -1068,6 +1072,20 @@
 
     if (hasChecklist) {
       initChecklist();
+    }
+
+    /* CP-015: jumlah instansi unik untuk deskripsi baris menu beranda */
+    if (document.getElementById('feat-sub-formasi') && !hasFormasi) {
+      fetch('./data/formasi-2026.json?v=1')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data) return;
+          var instCount = {};
+          (data.formasi || []).forEach(function (f) { instCount[f.instansi] = true; });
+          var sub = document.getElementById('feat-sub-formasi');
+          if (sub) sub.textContent = 'Contoh formasi dari ' + Object.keys(instCount).length + ' instansi; daftar lengkap di SSCASN';
+        })
+        .catch(function () { /* biarkan teks default */ });
     }
 
     if (hasFormasi) {

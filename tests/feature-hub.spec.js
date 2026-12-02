@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 
 const CARDS = [
   { id: 'feat-card-formasi', href: 'formasi.html', title: 'Pencari Formasi' },
-  { id: 'feat-card-checklist', href: 'checklist.html', title: 'Checklist Anti-TMS' },
+  { id: 'feat-card-checklist', href: 'checklist.html', title: 'Checklist Anti-TMS (Tidak Memenuhi Syarat)' },
   { id: 'feat-card-tryout', href: 'tryout.html', title: 'Tryout CAT SKD' },
   { id: 'feat-card-audit', href: 'audit-berkas.html', title: 'AI Audit Berkas' },
 ];
@@ -35,7 +35,9 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 1280, height: 800 
 
     // badge Gratis/AI
     await expect(page.locator('#feat-card-formasi .feature-badge')).toHaveText('Gratis');
-    await expect(page.locator('#feat-card-audit .feature-badge')).toHaveText('AI');
+    await expect(page.locator('#feat-card-checklist .feature-badge')).toHaveCount(0);
+    await expect(page.locator('#feat-card-tryout .feature-badge')).toHaveText('1 set gratis');
+    await expect(page.locator('#feat-card-audit .feature-badge')).toHaveText('Gratis dengan kuota');
 
     // tanpa scroll horizontal
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

@@ -232,17 +232,32 @@
 
   function updateHomeCard() {
     var status = document.getElementById('checklist-card-status');
-    if (!status) return;
-    var state = readState();
-    status.textContent = cardStatusText(state);
-    var bar = document.getElementById('checklist-card-bar');
-    if (bar) bar.style.width = pct(state) + '%';
-    var btn = document.getElementById('btn-checklist-open');
-    if (btn) btn.textContent = countDone(state) === 0 ? 'Mulai' : 'Lanjutkan';
+    if (status) {
+      var state0 = readState();
+      status.textContent = cardStatusText(state0);
+      var bar = document.getElementById('checklist-card-bar');
+      if (bar) bar.style.width = pct(state0) + '%';
+      var btn = document.getElementById('btn-checklist-open');
+      if (btn) btn.textContent = countDone(state0) === 0 ? 'Mulai' : 'Lanjutkan';
+    }
+    /* CP-015: deskripsi baris menu beranda ("3 dari 8 siap") + bar mini 4px */
+    var sub = document.getElementById('feat-sub-checklist');
+    if (sub) {
+      var state = readState();
+      var done = countDone(state);
+      if (done > 0) {
+        sub.textContent = done + ' dari 8 siap';
+        var mini = document.getElementById('feat-checklist-bar');
+        var fill = document.getElementById('feat-checklist-fill');
+        if (mini) mini.hidden = false;
+        if (fill) fill.style.width = pct(state) + '%';
+      }
+    }
   }
 
   function initHome() {
-    if (!document.getElementById('checklist-card-status')) return;
+    if (!document.getElementById('checklist-card-status') &&
+        !document.getElementById('feat-sub-checklist')) return;
     updateHomeCard();
     /* Kompat: tautan lama index.html#checklist → halaman checklist.html */
     if (root.location && root.location.hash === '#checklist' &&

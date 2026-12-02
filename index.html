@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://cpns.cvkita.id/">
   <meta property="og:locale" content="id_ID">
   <link rel="canonical" href="https://cpns.cvkita.id/">
-  <link rel="stylesheet" href="css/styles.css?v=20">
+  <link rel="stylesheet" href="css/styles.css?v=21">
 </head>
 <body class="home">
 
@@ -31,74 +31,99 @@
 </header>
 
 <main>
-<h1>Persiapan CPNS 2026</h1>
+<h1 class="home-title">Persiapan CPNS 2026</h1>
+<p class="home-subtitle">Alat bantu independen untuk seleksi CPNS (Calon Pegawai Negeri Sipil) 2026</p>
 
-<section id="home-feature-menu" aria-label="Fitur CPNS Kita">
-  <div class="feature-menu-grid">
-    <a class="feature-card" id="feat-card-formasi" href="formasi.html">
-      <svg class="feature-ico" width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 7h7M6.5 10h7M6.5 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <h3>Pencari Formasi</h3>
-      <p class="feature-sub">Cari jabatan &amp; jurusan 2026</p>
-      <span class="feature-badge">Gratis</span>
-    </a>
-    <a class="feature-card" id="feat-card-checklist" href="checklist.html">
-      <svg class="feature-ico" width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10.5l2.5 2.5 5-5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h3>Checklist Anti-TMS</h3>
-      <p class="feature-sub">Cek 8 syarat berkas SSCASN</p>
-      <span class="feature-badge">Gratis</span>
-    </a>
-    <a class="feature-card" id="feat-card-tryout" href="tryout.html">
-      <svg class="feature-ico" width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <h3>Tryout CAT SKD</h3>
-      <p class="feature-sub">30 soal + cek passing grade</p>
-      <span class="feature-badge">Gratis</span>
-    </a>
-    <a class="feature-card" id="feat-card-audit" href="audit-berkas.html">
-      <svg class="feature-ico" width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5l6.5 2.6v4.4c0 4-2.7 6.9-6.5 8-3.8-1.1-6.5-4-6.5-8V5.1L10 2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h3>AI Audit Berkas</h3>
-      <p class="feature-sub">Cek risiko TMS &amp; draft surat</p>
-      <span class="feature-badge feature-badge--ai">AI</span>
-    </a>
-  </div>
-</section>
-
+<!-- CP-015: jadwal di atas menu fitur -->
 <div class="card" id="countdown-banner">
   <div class="jadwal-head">
     <h2>Jadwal CPNS 2026</h2>
-    <span class="badge badge-success" id="active-stage-badge">Memuat jadwal…</span>
+    <span class="badge badge-success" id="active-stage-badge">Memuat jadwal&hellip;</span>
   </div>
   <div class="countdown-grid">
     <div class="countdown-box" id="tile-pendaftaran">
-      <span class="countdown-num" id="countdown-pendaftaran-days">–</span>
+      <span class="countdown-num countdown-skeleton" id="countdown-pendaftaran-days" aria-hidden="true">&nbsp;</span>
       <span class="countdown-label" id="countdown-pendaftaran-label">hari lagi pendaftaran tutup</span>
       <span class="countdown-sub" id="tile-pendaftaran-sub">21 Des 2026</span>
+      <noscript><span class="countdown-num">Pendaftaran tutup 21 Des 2026</span></noscript>
     </div>
     <div class="countdown-box" id="tile-skd">
-      <span class="countdown-num" id="countdown-skd-days">–</span>
+      <span class="countdown-num countdown-skeleton" id="countdown-skd-days" aria-hidden="true">&nbsp;</span>
       <span class="countdown-label" id="countdown-skd-label">hari lagi SKD dimulai</span>
       <span class="countdown-sub" id="tile-skd-sub">2 Feb 2027</span>
+      <noscript><span class="countdown-num">SKD mulai 2 Feb 2027</span></noscript>
     </div>
   </div>
   <p id="countdown-note" class="jadwal-note">SKD dilaksanakan 2–21 Februari 2027. Jam penutupan dan ketentuan bisa berbeda per instansi — ikuti pengumuman instansi yang kamu lamar.</p>
   <button id="btn-jadwal-toggle" class="jadwal-toggle" type="button" aria-expanded="false" aria-controls="jadwal-timeline">Lihat jadwal lengkap ▾</button>
   <ol id="jadwal-timeline" class="jadwal-timeline" hidden></ol>
   <p class="jadwal-source">
-    Sumber: <a id="countdown-source-link" href="https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/" rel="noopener" title="Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026">Surat BKN (Badan Kepegawaian Negara) 7758/2026</a>
+    Sumber: <a id="countdown-source-link" href="https://www.detik.com/sumut/berita/d-8773643/jadwal-lengkap-seleksi-cpns-2026-cek-di-sini" rel="noopener" title="Rangkuman jadwal Seleksi CPNS 2026 (Detik, 28 Nov 2026)">Rangkuman jadwal (Detik, 28 Nov 2026)</a>
+    · Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026
     · diperbarui <span id="countdown-updated">1 Des 2026</span>
   </p>
 </div>
 
-<!-- Privacy notice -->
-<div class="notice" id="privacy-local-notice">
-  <strong>Privasi:</strong> pencarian formasi dan checklist sepenuhnya diproses di browser-mu — tidak ada teks atau data yang kamu masukkan dikirim ke server kami. Data formasi dimuat dari berkas publik; progres checklist tersimpan hanya di perangkatmu.
-</div>
+<!-- CP-015: menu fitur sebagai daftar baris -->
+<section id="home-feature-menu" aria-label="Fitur CPNS Kita">
+  <ul class="feature-list">
+    <li>
+      <a class="feature-row" id="feat-card-formasi" href="formasi.html">
+        <span class="feature-ico-box" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 7h7M6.5 10h7M6.5 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span class="feature-text">
+          <div class="feature-head"><h3>Pencari Formasi</h3><span class="feature-badge">Gratis</span></div>
+          <span class="feature-sub" id="feat-sub-formasi">Contoh formasi pilihan; daftar lengkap di SSCASN</span>
+        </span>
+        <svg class="feature-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 5 4.5-5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="feature-row" id="feat-card-checklist" href="checklist.html">
+        <span class="feature-ico-box" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10.5l2.5 2.5 5-5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="feature-text">
+          <div class="feature-head"><h3>Checklist Anti-TMS (Tidak Memenuhi Syarat)</h3></div>
+          <span class="feature-sub" id="feat-sub-checklist">8 syarat berkas SSCASN</span>
+          <span class="chk-mini-bar" id="feat-checklist-bar" hidden><span class="chk-mini-fill" id="feat-checklist-fill" style="width:0%"></span></span>
+        </span>
+        <svg class="feature-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 5 4.5-5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="feature-row" id="feat-card-tryout" href="tryout.html">
+        <span class="feature-ico-box" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span class="feature-text">
+          <div class="feature-head"><h3>Tryout CAT SKD</h3><span class="feature-badge">1 set gratis</span></div>
+          <span class="feature-sub">Simulasi CAT (Computer Assisted Test) 30 soal untuk SKD (Seleksi Kompetensi Dasar)</span>
+        </span>
+        <svg class="feature-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 5 4.5-5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="feature-row" id="feat-card-audit" href="audit-berkas.html">
+        <span class="feature-ico-box" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2.5l6.5 2.6v4.4c0 4-2.7 6.9-6.5 8-3.8-1.1-6.5-4-6.5-8V5.1L10 2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="feature-text">
+          <div class="feature-head"><h3>AI Audit Berkas</h3><span class="feature-badge">Gratis dengan kuota</span></div>
+          <span class="feature-sub">Cek risiko TMS dan draft surat</span>
+        </span>
+        <svg class="feature-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 5 4.5-5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </li>
+  </ul>
+</section>
 
-  <div class="progress-track" role="progressbar" aria-label="Progres checklist" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
-    <div class="progress-fill" id="checklist-card-bar" style="width:0%"></div>
-  </div>
-  <a class="btn btn-block" id="btn-checklist-open" href="checklist.html">Mulai</a>
-</div>
+<!-- CP-015: kartu ringkas Paket Penuh -->
+<a class="card paket-summary-card" id="paket-summary" href="paket.html">
+  <span class="paket-summary-text">
+    <strong>Paket Penuh</strong>
+    <span>5 set tryout + audit berkas tanpa batas</span>
+  </span>
+  <span class="paket-summary-cta">Rp 29.000 →</span>
+</a>
 
+<!-- CP-015: privasi satu kalimat -->
+<p class="notice privacy-brief" id="privacy-local-notice">
+  <strong>Privasi:</strong> semua fitur gratis diproses sepenuhnya di browser-mu — datamu tidak dikirim ke server kami. <a href="privacy.html">Detail ▾</a>
+</p>
 </main>
 
 
@@ -114,8 +139,8 @@
 </footer>
 
 <script src="js/cpns-engine.js?v=4"></script>
-<script src="js/app.js?v=12"></script>
-<script src="js/checklist.js?v=1"></script>
+<script src="js/app.js?v=13"></script>
+<script src="js/checklist.js?v=2"></script>
 
   <script>
   // Redirect anchor lama (pre-CP-014) ke halaman fitur masing-masing

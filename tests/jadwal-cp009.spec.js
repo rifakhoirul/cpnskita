@@ -12,13 +12,16 @@ for (const vp of [{ name: 'mobile-375', width: 375, height: 667 }, { name: 'desk
       await page.goto('index.html', { waitUntil: 'load' });
       await expect(page.locator('#btn-jadwal-toggle')).toHaveAttribute('aria-expanded', 'false');
       const box = await page.locator('#countdown-banner').boundingBox();
-      expect(box.height).toBeLessThanOrEqual(vp.width === 375 ? 340 : 340);
+      expect(box.height).toBeLessThanOrEqual(360); // CP-015: blok jadwal compact di atas menu fitur
       if (vp.width === 375) {
-        // CP-014: feature hub adalah konten pertama beranda
+        // CP-015: H1 compact, jadwal DI ATAS menu fitur, angka countdown terlihat di 667px
         const h1 = await page.locator('h1').first().boundingBox();
         expect(h1.height).toBeLessThanOrEqual(46);
         const menu = await page.locator('#home-feature-menu').boundingBox();
-        expect(menu.y).toBeLessThan(667);
+        expect(menu.y).toBeGreaterThan(box.y);
+        const num = await page.locator('.countdown-num').first().boundingBox();
+        expect(num.y).toBeLessThan(667);
+        expect(num.y + num.height).toBeLessThanOrEqual(667);
       }
     });
 
@@ -80,12 +83,14 @@ for (const vp of [{ name: 'mobile-375', width: 375, height: 667 }, { name: 'desk
       await expect(src).toContainText('Sumber:');
       await expect(src).toContainText('diperbarui 1 Des 2026');
       const a = page.locator('#countdown-source-link');
-      await expect(a).toHaveText('Surat BKN 7758/2026');
-      await expect(a).toHaveAttribute('title', 'Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026');
+      // CP-015: link ke halaman yang memuat jadwal (cek: siaran pers BKN tidak memuat detail); nomor surat sebagai teks biasa
+      await expect(a).toHaveText('Rangkuman jadwal (Detik, 28 Nov 2026)');
+      await expect(a).toHaveAttribute('title', 'Rangkuman jadwal Seleksi CPNS 2026 (Detik, 28 Nov 2026)');
+      await expect(src).toContainText('Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026');
       const h = await a.boundingBox();
       expect(h.height).toBeLessThanOrEqual(44); // ≤2 baris 12px (min tap 44px)
       const srcBox = await src.boundingBox();
-      expect(srcBox.height).toBeLessThanOrEqual(64); // total ≤ ~2 baris
+      expect(srcBox.height).toBeLessThanOrEqual(84); // total ≤ ~3 baris 12px
     });
   });
 }
