@@ -23,6 +23,8 @@ for (const [w, h] of VIEWPORTS) {
     const list = p.locator('#formasi-result-list .formasi-card').first();
     await expect(list).toBeVisible();
     const listBox = await list.boundingBox();
+    // note harus DI ATAS kartu pertama (vertical order)
+    expect(noteBox.y + noteBox.height).toBeLessThanOrEqual(listBox.y + 2);
     expect(Math.abs(noteBox.x - listBox.x)).toBeLessThanOrEqual(2);
     expect(Math.abs((noteBox.x + noteBox.width) - (listBox.x + listBox.width))).toBeLessThanOrEqual(2);
     // angka dihitung dari data (90 entri unik, 10 instansi)
