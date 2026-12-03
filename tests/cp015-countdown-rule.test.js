@@ -16,6 +16,12 @@ describe('daysUntilWIB: hasil identik di semua TZ host (contoh spesifikasi CP-01
     expect(CPNSEngine.daysUntilWIB('2026-12-21', wib('2026-12-03', '10:00'))).toBe(18);
     expect(CPNSEngine.daysUntilWIB('2027-02-02', wib('2026-12-03', '10:00'))).toBe(61);
   });
+  test('CP-016: 3 Des 2026 → 18 & 61 pada jam 00:05, 08:58, 23:59 WIB', () => {
+    for (const hhmm of ['00:05', '08:58', '23:59']) {
+      expect(CPNSEngine.daysUntilWIB('2026-12-21', wib('2026-12-03', hhmm))).toBe(18);
+      expect(CPNSEngine.daysUntilWIB('2027-02-02', wib('2026-12-03', hhmm))).toBe(61);
+    }
+  });
   test('20 Des → 1; 21 Des jam bebas → 0', () => {
     expect(CPNSEngine.daysUntilWIB('2026-12-21', wib('2026-12-20', '12:00'))).toBe(1);
     expect(CPNSEngine.daysUntilWIB('2026-12-21', wib('2026-12-21', '00:00'))).toBe(0);
