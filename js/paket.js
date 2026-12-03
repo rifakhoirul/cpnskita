@@ -36,9 +36,9 @@
   function buildBenefitLines(cfg) {
     cfg = cfg || PAKET;
     return [
-      'Simulasi Mini: hasil skor TWK, TIU, TKP lengkap',
-      'Audit Berkas AI: cek risiko TMS untuk ' + cfg.quota + ' berkas',
-      'Draft surat & strategi SKD berbasis skor opsional'
+      'Audit Berkas AI: cek kelengkapan & risiko TMS untuk ' + cfg.quota + ' berkas',
+      'Draft surat lamaran & surat pernyataan',
+      'Strategi SKD berbasis skor opsional (TWK/TIU/TKP)'
     ];
   }
 

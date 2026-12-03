@@ -12,7 +12,7 @@
   <meta property="og:description" content="Audit Berkas AI 5 kuota, draft surat, strategi SKD. Kode lisensi dikirim ke email.">
   <meta property="og:url" content="https://cpns.cvkita.id/paket.html">
   <meta property="og:locale" content="id_ID">
-  <link rel="stylesheet" href="css/styles.css?v=31">
+  <link rel="stylesheet" href="css/styles.css?v=32">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -51,11 +51,12 @@
     <li>Draft surat siap pakai</li>
     <li>Strategi SKD (Seleksi Kompetensi Dasar) berbasis skor TWK/TIU/TKP</li>
   </ul>
-  <button class="btn btn-primary btn-block paket-buy-btn" type="button" id="btn-buy-pro">Beli CPNS Kita Pro</button>
   <div class="field">
     <label for="input-buyer-email">Email pembeli (kode Pro dikirim ke email ini)</label>
-    <input type="email" id="input-buyer-email" placeholder="contoh@contoh.id" autocomplete="email">
+    <input type="email" id="input-buyer-email" placeholder="contoh@contoh.id" autocomplete="email" inputmode="email">
+    <p class="field-help" id="paket-email-help">Kode lisensi dikirim ke email ini; pastikan benar.</p>
   </div>
+  <button class="btn btn-primary btn-block paket-buy-btn" type="button" id="btn-buy-pro" disabled aria-describedby="paket-email-help">Beli CPNS Kita Pro</button>
   <p id="checkout-status" class="badge" hidden></p>
   <p class="paket-trust-row">Pembayaran lewat Midtrans. Kode dikirim ke email. Situs ini independen, bukan situs resmi BKN/SSCASN, dan tidak menjamin kelulusan.</p>
 </section>
@@ -116,8 +117,8 @@
   <a class="btn btn-primary btn-block paket-buy-btn" id="paket-sticky-buy" href="#paket-hero" aria-label="Beli CPNS Kita Pro seharga 29 ribu rupiah">Beli CPNS Kita Pro</a>
 </div>
 
-<script src="js/paket.js?v=3"></script>
-<script src="js/analyzer.js?v=6"></script>
+<script src="js/paket.js?v=4"></script>
+<script src="js/analyzer.js?v=7"></script>
 <script>
 /* CP-013/CP-020: accordion detail, sticky CTA, beli & aktivasi in-page.
    Logika lisensi/checkout memakai CPNSAnalyzer (logika lama, tidak ditulis ulang). */
@@ -137,7 +138,7 @@
   if (priceEl && sticky && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       var past = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
-      sticky.hidden = past;
+      sticky.hidden = !past; /* sudah lewat harga -> sticky muncul */
     }, { threshold: 0 });
     io.observe(priceEl);
   }
@@ -146,6 +147,23 @@
     var buyBtn = document.getElementById('btn-buy-pro');
     if (buyBtn) buyBtn.addEventListener('click', function () { CPNSAnalyzer.startMidtransCheckout(); });
   }
+
+  /* A2: tombol Beli nonaktif sampai email valid (klien; server validasi ulang). */
+  (function () {
+    var emailEl = document.getElementById('input-buyer-email');
+    var btn = document.getElementById('btn-buy-pro');
+    if (!emailEl || !btn) return;
+    var EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+    function sync() {
+      var ok = EMAIL_RE.test(String(emailEl.value || '').trim());
+      btn.disabled = !ok;
+      var st = document.getElementById('checkout-status');
+      if (ok && st && !st.hidden) { st.hidden = true; st.textContent = ''; }
+    }
+    emailEl.addEventListener('input', sync);
+    emailEl.addEventListener('change', sync);
+    sync();
+  })();
 })();
 </script>
 

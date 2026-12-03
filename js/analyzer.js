@@ -314,7 +314,9 @@
 
   function setCheckoutStatus(text, cls) {
     var el = byId('checkout-status');
-    if (el) { el.hidden = false; el.textContent = text; el.className = cls || ''; }
+    if (!el) return;
+    if (!text) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false; el.textContent = text; el.className = cls || '';
   }
 
   function startMidtransCheckout(emailOverride) {
