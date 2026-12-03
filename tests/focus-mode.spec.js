@@ -67,7 +67,9 @@ test.describe('focus mode CP-010 (375x667)', () => {
     expect(checked).toBeGreaterThan(-1);
     // radio :checked + lencana terisi (CSS :has(input:checked))
     await expect(page.locator('#cat-options-list label.exam-option:has(input:checked)')).toHaveCount(1);
-    await expect(page.locator('#cat-nav-grid .cat-nav-btn.answered')).toHaveCount(1);
+        await page.click('#exam-sheet-open');
+    await expect(page.locator('#exam-sheet-grid .sheet-num.answered')).toHaveCount(1);
+    await page.keyboard.press('Escape');
   });
 
   test('Ragu-ragu mengubah aria-pressed dan status nomor', async ({ page }) => {
@@ -75,10 +77,14 @@ test.describe('focus mode CP-010 (375x667)', () => {
     await expect(page.locator('#btn-flag-q')).toHaveAttribute('aria-pressed', 'false');
     await page.click('#btn-flag-q');
     await expect(page.locator('#btn-flag-q')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#cat-nav-grid .flagged')).toHaveCount(1);
+    await page.click('#exam-sheet-open');
+    await expect(page.locator('#exam-sheet-grid .sheet-num.flagged')).toHaveCount(1);
+    await page.keyboard.press('Escape');
     await page.click('#btn-flag-q');
     await expect(page.locator('#btn-flag-q')).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.locator('#cat-nav-grid .flagged')).toHaveCount(0);
+    await page.click('#exam-sheet-open');
+    await expect(page.locator('#exam-sheet-grid .sheet-num.flagged')).toHaveCount(0);
+    await page.keyboard.press('Escape');
   });
 
   test('sheet daftar soal: buka, status nomor, loncat, tutup Esc + fokus kembali', async ({ page }) => {

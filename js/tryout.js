@@ -1,6 +1,7 @@
-/* CPNS Kita — CP-004 Mini TryOut CAT SKD (client-side, 0 KV write).
+/* CPNS Kita — Mini Tryout CAT SKD (client-side, 0 KV write).
  * Sumber skor: Passing Grade KepmenPANRB 674/2026 via js/cpns-engine.js.
  * Bank soal: data/skd-mini-bank.json (30 soal orisinal, 9 TWK / 10 TIU / 11 TKP).
+ * Arsitektur UI: SATU state (answers/flags/current) + render() tunggal.
  * UMD-ish: global window.CPNSTryout; CommonJS utk Node/vitest.
  */
 (function (root, factory) {
@@ -56,8 +57,25 @@
     return Math.min(hi, Math.max(lo, n));
   }
 
+  var SUBTEST_FULL = {
+    TWK: 'Tes Wawasan Kebangsaan',
+    TIU: 'Tes Intelegensia Umum',
+    TKP: 'Tes Karakteristik Pribadi'
+  };
+
+  // Ringkasan status dari state — SATU rumus, dipakai top bar, sheet, dan dialog Selesai.
+  function summarize(bank, answers, flags) {
+    var st = { answered: 0, flagged: 0, blank: 0, total: bank.length };
+    bank.forEach(function (q) {
+      var a = answers[q.id];
+      if (a != null) st.answered++; else st.blank++;
+      if (flags[q.id]) st.flagged++;
+    });
+    return st;
+  }
+
   function init(engine) {
-    var state = { bank: [], answers: {}, idx: 0, timerId: null, remaining: DURATION_S, flagged: {}, startedAt: null };
+    var state = { bank: [], answers: {}, flags: {}, idx: 0, timerId: null, remaining: DURATION_S, startedAt: null, finished: false };
     var $ = function (id) { return document.getElementById(id); };
 
     function fetchBank() {
@@ -71,22 +89,13 @@
       });
     }
 
-    function renderNav() {
-      var grid = $('cat-nav-grid');
-      grid.innerHTML = '';
-      state.bank.forEach(function (q, i) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.id = 'nav-q-' + q.id;
-        b.className = 'cat-nav-btn';
-        b.textContent = String(i + 1);
-        b.setAttribute('aria-label', 'Soal nomor ' + (i + 1));
-        if (state.answers[q.id] != null) b.classList.add('answered');
-        if (state.flagged[q.id]) b.classList.add('flagged');
-        if (i === state.idx) b.classList.add('current');
-        b.addEventListener('click', function () { state.idx = i; renderQuestion(); });
-        grid.appendChild(b);
-      });
+    /* ---------------- render(): satu fungsi, semua tampilan dari state ---------------- */
+
+    function render() {
+      if (!state.bank.length) return;
+      renderQuestion();
+      renderTopbar();
+      renderSheet();
     }
 
     function renderQuestion() {
@@ -105,39 +114,162 @@
         input.id = 'opt-' + q.id + '-' + o.key;
         input.value = o.key;
         input.checked = state.answers[q.id] === o.key;
-        input.addEventListener('change', function () { state.answers[q.id] = o.key; renderNav(); });
+        input.addEventListener('change', function () {
+          state.answers[q.id] = o.key;
+          render(); // grid + progres + ringkasan ikut berubah
+        });
         label.appendChild(input);
         label.appendChild(document.createTextNode(' ' + o.key + '. ' + o.text));
         box.appendChild(label);
       });
-      $('btn-flag-q').textContent = state.flagged[q.id] ? 'Ragu-Ragu ✓' : 'Ragu-Ragu';
+      enhanceOptions(box);
+      var flagBtn = $('btn-flag-q');
+      flagBtn.setAttribute('aria-pressed', state.flags[q.id] ? 'true' : 'false');
+      flagBtn.textContent = state.flags[q.id] ? 'Ragu-Ragu ✓' : 'Ragu-Ragu';
       $('btn-prev-q').disabled = state.idx === 0;
-      $('btn-next-q').disabled = state.idx === state.bank.length - 1;
-      renderNav();
+      var next = $('btn-next-q');
+      var isLast = state.idx === state.bank.length - 1;
+      next.disabled = false; // tombol terakhir = "Selesai" (aktif)
+      next.textContent = isLast ? 'Selesai' : 'Berikutnya \u2192';
     }
+
+    function renderTopbar() {
+      var st = summarize(state.bank, state.answers, state.flags);
+      $('exam-counter').textContent = 'Soal ' + (state.idx + 1) + ' dari ' + state.bank.length;
+      $('exam-subtest-chip').textContent = subtestFullName(state.bank[state.idx].subtest);
+      $('exam-status').textContent = 'Terjawab ' + st.answered + ' · Ragu ' + st.flagged;
+      // Bar progres = soal terjawab / jumlah soal (BUKAN posisi soal)
+      var pct = st.total ? Math.round((st.answered / st.total) * 100) : 0;
+      var bar = document.querySelector('.exam-progress');
+      $('exam-progress-fill').style.width = pct + '%';
+      if (bar) bar.setAttribute('aria-valuenow', String(st.answered));
+      $('exam-sheet-summary').textContent = sheetSummaryText(st);
+    }
+
+    function subtestFullName(code) {
+      var c = String(code || '').trim().toUpperCase();
+      return SUBTEST_FULL[c] ? c + ' · ' + SUBTEST_FULL[c] : String(code || '');
+    }
+
+    function sheetSummaryText(st) {
+      return 'Terjawab ' + st.answered + ' · Ragu-ragu ' + st.flagged + ' · Kosong ' + st.blank;
+    }
+
+    function renderTimer() {
+      var txt = fmtClock(Math.max(state.remaining, 0));
+      $('cat-timer').textContent = txt;
+      var el = $('exam-timer');
+      el.textContent = txt;
+      var tone = state.remaining <= 60 ? 'red' : (state.remaining <= 300 ? 'amber' : 'neutral');
+      el.classList.remove('tone-neutral', 'tone-amber', 'tone-red');
+      el.classList.add('tone-' + tone);
+      if (state.remaining === 300) $('exam-live').textContent = 'Waktu tersisa 5 menit';
+      if (state.remaining === 60) $('exam-live').textContent = 'Waktu tersisa 1 menit';
+    }
+
+    /* ---------------- sheet daftar soal (satu-satunya grid) ---------------- */
+
+    function buildSheet() {
+      var grid = $('exam-sheet-grid');
+      grid.innerHTML = '';
+      state.bank.forEach(function (q, i) {
+        var answered = state.answers[q.id] != null;
+        var flagged = !!state.flags[q.id];
+        var current = i === state.idx;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sheet-num' + (answered ? ' answered' : ' blank') + (flagged ? ' flagged' : '') + (current ? ' current' : '');
+        b.dataset.idx = String(i);
+        b.dataset.state = (flagged ? 'flagged' : (answered ? 'answered' : 'blank'));
+        b.textContent = String(i + 1);
+        var lbl = 'Soal ' + (i + 1) + ', ' + (answered ? 'terjawab' : 'kosong');
+        if (flagged) lbl += ', ragu-ragu';
+        if (current) b.setAttribute('aria-current', 'step');
+        b.setAttribute('aria-label', lbl);
+        if (flagged) {
+          var flag = document.createElement('span');
+          flag.className = 'sheet-flag';
+          flag.setAttribute('aria-hidden', 'true');
+          flag.textContent = '\u2691';
+          b.appendChild(flag);
+        }
+        b.addEventListener('click', function () {
+          state.idx = i;
+          closeSheet();
+          render();
+          var qt = $('cat-question-text');
+          qt.setAttribute('tabindex', '-1');
+          try { qt.focus({ preventScroll: true }); } catch (e) { /* lama */ }
+          window.scrollTo(0, 0);
+        });
+        grid.appendChild(b);
+      });
+    }
+
+    function renderSheet() {
+      if ($('exam-sheet').hidden) {
+        // tetap segarkan ringkasan sheet agar konsisten saat dibuka nanti
+        return;
+      }
+      buildSheet();
+    }
+
+    function openSheet() {
+      buildSheet();
+      $('exam-sheet').hidden = false;
+      $('exam-sheet-close').focus();
+    }
+
+    function closeSheet() {
+      if ($('exam-sheet').hidden) return;
+      $('exam-sheet').hidden = true;
+      var back = $('exam-sheet-open');
+      if (back) back.focus();
+    }
+
+    /* ---------------- timer & alur ujian ---------------- */
 
     function tick() {
       state.remaining--;
-      $('cat-timer').textContent = fmtClock(Math.max(state.remaining, 0));
-      if (state.remaining <= 0) finish();
+      renderTimer();
+      if (state.remaining <= 0) finish(true);
     }
 
     function start() {
-      state.answers = {}; state.flagged = {}; state.idx = 0; state.remaining = DURATION_S;
+      state.answers = {}; state.flags = {}; state.idx = 0;
+      state.remaining = DURATION_S; state.finished = false;
       state.startedAt = new Date().toISOString();
       showPanel('cat-exam-panel');
-      $('cat-timer').textContent = fmtClock(state.remaining);
+      document.body.classList.add('exam-focus');
+      $('exam-topbar').hidden = false;
+      $('exam-timeout-notice').hidden = true;
+      renderTimer();
       if (state.timerId) clearInterval(state.timerId);
       state.timerId = setInterval(tick, 1000);
-      renderQuestion();
+      render();
+      window.scrollTo(0, 0);
     }
 
-    function finish() {
+    function exitExamView(timeout) {
+      document.body.classList.remove('exam-focus');
+      closeSheet();
+      closeConfirm();
+      $('exam-topbar').hidden = true;
+      if (timeout) {
+        $('exam-timeout-notice').hidden = false;
+        try { $('exam-timeout-notice').scrollIntoView({ block: 'center' }); } catch (e) { /* lama */ }
+      }
+    }
+
+    function finish(timeout) {
+      if (state.finished) return;
+      state.finished = true;
       if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
       var scores = scoreExam(state.bank, state.answers);
       var jalur = $('select-skd-jalur') ? $('select-skd-jalur').value : 'UMUM';
       var res = engine.evaluateSKDScore({ twk: scores.TWK, tiu: scores.TIU, tkp: scores.TKP, jalur: jalur });
       res.lulus = res.passed;
+      exitExamView(!!timeout);
       showPanel('cat-result-card');
       $('cat-result-twk').textContent = String(scores.TWK);
       $('cat-result-tiu').textContent = String(scores.TIU);
@@ -147,6 +279,12 @@
       $('cat-result-status').className = 'badge ' + (res.lulus ? 'badge-success' : 'badge-warning');
       $('cat-result-jalur').textContent = res.jalur;
       $('cat-result-note').textContent = res.summaryText || '';
+      [['twk', 150, scores.TWK], ['tiu', 175, scores.TIU], ['tkp', 225, scores.TKP]].forEach(function (p) {
+        var fill = $('exam-bar-' + p[0] + '-fill');
+        var val = $('exam-bar-' + p[0] + '-val');
+        if (fill) fill.style.width = Math.round((p[2] / p[1]) * 100) + '%';
+        if (val) val.textContent = String(p[2]);
+      });
       var rev = $('cat-result-review');
       rev.innerHTML = '';
       state.bank.forEach(function (q, i) {
@@ -172,7 +310,31 @@
         }));
       } catch (e) { /* localStorage tidak tersedia: tetap lanjut, 0 KV write */ }
       trackEvent('tryout_finished', { source: 'tryout', total_questions: state.bank.length });
+      window.scrollTo(0, 0);
     }
+
+    /* ---------------- dialog konfirmasi Selesai ---------------- */
+
+    function openConfirm() {
+      var st = summarize(state.bank, state.answers, state.flags);
+      $('exam-confirm-text').textContent = 'Masih ada ' + st.blank + ' soal kosong dan ' + st.flagged + ' ragu-ragu. Yakin selesai?';
+      $('exam-confirm').hidden = false;
+      $('exam-confirm-cancel').focus();
+    }
+
+    function closeConfirm() {
+      if (!$('exam-confirm') || $('exam-confirm').hidden) return;
+      $('exam-confirm').hidden = true;
+    }
+
+    function requestFinish() {
+      if (state.finished) return;
+      var st = summarize(state.bank, state.answers, state.flags);
+      if (st.blank + st.flagged === 0) { finish(false); return; }
+      openConfirm();
+    }
+
+    /* ---------------- kalkulator (rumus tidak berubah) ---------------- */
 
     function runCalculator() {
       var s = {
@@ -212,22 +374,97 @@
       return r;
     }
 
+    /* ---------------- wiring ---------------- */
+
     $('btn-start-cat').addEventListener('click', function () {
       fetchBank().then(function (d) { state.bank = d.soal; start(); });
     });
     $('btn-retry-cat').addEventListener('click', start);
-    $('tab-mode-cat').addEventListener('change', function () { if (this.checked) showPanel('cat-intro-card'); });
-    $('tab-mode-calc').addEventListener('change', function () { if (this.checked) showPanel('calc-skd-panel'); });
-    $('btn-prev-q').addEventListener('click', function () { if (state.idx > 0) { state.idx--; renderQuestion(); } });
-    $('btn-next-q').addEventListener('click', function () { if (state.idx < state.bank.length - 1) { state.idx++; renderQuestion(); } });
+    $('tab-mode-cat').addEventListener('change', function () {
+      if (this.checked) { exitExamView(false); showPanel('cat-intro-card'); }
+    });
+    $('tab-mode-calc').addEventListener('change', function () {
+      if (this.checked) { exitExamView(false); showPanel('calc-skd-panel'); }
+    });
+    $('btn-prev-q').addEventListener('click', function () {
+      if (state.idx > 0) { state.idx--; render(); }
+    });
+    $('btn-next-q').addEventListener('click', function () {
+      if (state.idx < state.bank.length - 1) { state.idx++; render(); }
+      else requestFinish();
+    });
     $('btn-flag-q').addEventListener('click', function () {
       var q = state.bank[state.idx];
-      state.flagged[q.id] = !state.flagged[q.id];
-      renderQuestion();
+      state.flags[q.id] = !state.flags[q.id];
+      render();
     });
-    $('btn-finish-cat').addEventListener('click', finish);
+    $('btn-finish-cat').addEventListener('click', requestFinish);
+    $('exam-finish-btn').addEventListener('click', function () { closeSheet(); requestFinish(); });
+    $('exam-sheet-open').addEventListener('click', openSheet);
+    $('exam-sheet-close').addEventListener('click', closeSheet);
+    $('exam-sheet').querySelector('.exam-sheet-backdrop').addEventListener('click', closeSheet);
+    $('exam-confirm').querySelector('.exam-sheet-backdrop').addEventListener('click', function () {
+      closeConfirm(); $('exam-finish-btn').focus();
+    });
+    $('exam-confirm-cancel').addEventListener('click', function () {
+      closeConfirm(); $('exam-finish-btn').focus();
+    });
+    $('exam-confirm-yes').addEventListener('click', function () { closeConfirm(); finish(false); });
     $('btn-evaluate-pg').addEventListener('click', runCalculator);
     $('btn-check-2024').addEventListener('click', runEligibility);
+    // Segmented control: memindah panel lewat radio di atas (sudah tertangani).
+
+    function trap(containerId, onClose) {
+      document.addEventListener('keydown', function (e) {
+        var box = $(containerId);
+        if (!box || box.hidden) return;
+        if (e.key === 'Escape') { e.preventDefault(); onClose(); return; }
+        if (e.key !== 'Tab') return;
+        var f = Array.prototype.filter.call(box.querySelectorAll('button, [href], input, select, textarea'), function (el) {
+          return !el.disabled && el.offsetParent !== null;
+        });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+    }
+    trap('exam-sheet', closeSheet);
+    trap('exam-confirm', closeConfirm);
+
+    window.addEventListener('beforeunload', function (e) {
+      if (!state.finished && $('cat-exam-panel') && !$('cat-exam-panel').hidden) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+  }
+
+  /* ---- enhance opsi: lencana huruf + centang (markup, bukan logika) ---- */
+  function enhanceOptions(box) {
+    Array.prototype.forEach.call(box.querySelectorAll('label.exam-option'), function (label) {
+      if (label.dataset.fmEnhanced) return;
+      label.dataset.fmEnhanced = '1';
+      var input = label.querySelector('input[type="radio"]');
+      var node = input ? input.nextSibling : label.firstChild;
+      if (!node || node.nodeType !== 3) return;
+      var m = /^\s*([A-E])\.\s*(.*)$/.exec(node.textContent);
+      if (!m) return;
+      var badge = document.createElement('span');
+      badge.className = 'opt-letter';
+      badge.textContent = m[1];
+      var txt = document.createElement('span');
+      txt.className = 'opt-text';
+      txt.textContent = m[2];
+      var check = document.createElement('span');
+      check.className = 'opt-check';
+      check.setAttribute('aria-hidden', 'true');
+      check.textContent = '\u2713';
+      label.removeChild(node);
+      label.appendChild(badge);
+      label.appendChild(txt);
+      label.appendChild(check);
+    });
   }
 
   /* ---- CP-007 trackEvent ringan: whitelist, tanpa PII ---- */
@@ -251,10 +488,14 @@
     return evt;
   }
 
-  return { init: init, scoreExam: scoreExam, fmtClock: fmtClock, LS_KEY: LS_KEY, DURATION_S: DURATION_S, trackEvent: trackEvent };
+  return {
+    init: init, scoreExam: scoreExam, fmtClock: fmtClock, LS_KEY: LS_KEY,
+    DURATION_S: DURATION_S, trackEvent: trackEvent,
+    summarize: summarize, SUBTEST_FULL: SUBTEST_FULL
+  };
 });
 
-/* ---- CP-008 additive UI wiring (segmented control + disclosures). Tidak mengubah fungsi existing. ---- */
+/* ---- CP-008 additive UI wiring (segmented control + disclosures). ---- */
 (function () {
   if (typeof document === 'undefined') return;
   function boot() {

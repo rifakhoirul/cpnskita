@@ -44,11 +44,12 @@
   </div>
   <div class="exam-topbar-row">
     <span id="exam-subtest-chip" class="badge">TWK</span>
+    <span id="exam-status" class="exam-status">Terjawab 0 · Ragu 0</span>
     <button type="button" id="exam-sheet-open" class="exam-grid-btn" aria-label="Daftar soal" aria-haspopup="dialog">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/></svg>
     </button>
   </div>
-  <div class="exam-progress" role="progressbar" aria-label="Soal terjawab" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="exam-progress" role="progressbar" aria-label="Soal terjawab" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
     <div id="exam-progress-fill"></div>
   </div>
   <span id="exam-live" class="sr-only" aria-live="assertive"></span>
@@ -104,8 +105,6 @@
     <button class="btn" id="btn-next-q">Berikutnya &#8594;</button>
   </div>
   <button class="btn btn-block" id="btn-finish-cat">Selesai &amp; Hitung Skor</button>
-  <h2>Navigasi nomor soal (CAT)</h2>
-  <div id="cat-nav-grid" role="group" aria-label="Navigasi nomor soal 1 sampai 30"></div>
 </div>
 
 <div class="card" id="cat-result-card" hidden>
@@ -190,7 +189,13 @@
      <h2>Daftar soal</h2>
      <button type="button" id="exam-sheet-close" class="exam-grid-btn" aria-label="Tutup daftar soal">&times;</button>
    </div>
-   <div id="exam-sheet-grid"></div>
+   <div id="exam-sheet-grid" class="exam-sheet-grid"></div>
+   <ul class="exam-legend" aria-label="Keterangan status soal">
+     <li class="lg-answered">Terjawab</li>
+     <li class="lg-flagged">Ragu-ragu</li>
+     <li class="lg-blank">Kosong</li>
+     <li class="lg-current">Saat ini</li>
+   </ul>
    <p id="exam-sheet-summary">Terjawab 0 · Ragu-ragu 0 · Kosong 30</p>
    <button class="btn btn-block" type="button" id="exam-finish-btn">Selesai &amp; Hitung Skor</button>
  </div>
@@ -207,7 +212,6 @@
 <!-- CP-010: bottom tab bar untuk mobile -->
 
 <script src="js/cpns-engine.js?v=4"></script>
-<script src="js/tryout.js?v=3"></script>
-<script src="js/focus-mode.js?v=1"></script>
+<script src="js/tryout.js?v=4"></script>
 </body>
 </html>

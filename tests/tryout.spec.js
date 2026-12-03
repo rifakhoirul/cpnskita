@@ -5,7 +5,7 @@ const REQUIRED_IDS = [
   'tab-mode-cat', 'tab-mode-calc',
   'cat-intro-card', 'btn-start-cat', 'cat-exam-panel', 'cat-timer',
   'cat-question-counter', 'cat-question-card', 'cat-options-list',
-  'btn-prev-q', 'btn-flag-q', 'btn-next-q', 'btn-finish-cat', 'cat-nav-grid',
+  'btn-prev-q', 'btn-flag-q', 'btn-next-q', 'btn-finish-cat', 'exam-sheet-grid', 'exam-status',
   'cat-result-card', 'btn-retry-cat',
   'calc-skd-panel', 'select-skd-jalur', 'input-score-twk', 'input-score-tiu',
   'input-score-tkp', 'skd-pg-result', 'skd-2024-check',
@@ -35,10 +35,12 @@ async function answerAllCorrectly(page) {
       return { id: q.id, key: best.key };
     });
   });
-  // opsi dirender per soal aktif: navigasi lewat grid nomor lalu pilih
-  for (const { id, key } of keys) {
-    await page.click(`#nav-q-${id}`);
-    await page.check(`#opt-${id}-${key}`);
+  // opsi dirender per soal aktif: navigasi lewat sheet daftar soal lalu pilih
+  const ids = keys.map((k) => k.id);
+  for (let i = 0; i < ids.length; i++) {
+    await page.click('#exam-sheet-open');
+    await page.click(`#exam-sheet-grid .sheet-num[data-idx="${i}"]`);
+    await page.check(`#opt-${ids[i]}-${keys[i].key}`);
   }
   await finishViaSheet(page);
   await expect(page.locator('#cat-result-card')).toBeVisible();
@@ -64,12 +66,15 @@ test.describe('tryout CP-004 (375x812)', () => {
     await expect(page.locator('#cat-timer')).toHaveText(/2[67]:\d{2}/);
     await expect(page.locator('#cat-question-counter')).toHaveText('Soal 1 dari 30');
     await expect(page.locator('#cat-options-list input[type="radio"]')).toHaveCount(5);
-    // navigasi nomor
-    await page.click('#nav-q-15');
+    // navigasi nomor via sheet
+    await page.click('#exam-sheet-open');
+    await page.click('#exam-sheet-grid .sheet-num[data-idx="14"]');
     await expect(page.locator('#cat-question-counter')).toHaveText('Soal 15 dari 30');
     // ragu-ragu
     await page.click('#btn-flag-q');
-    await expect(page.locator('#cat-nav-grid .flagged')).toHaveCount(1);
+    await page.click('#exam-sheet-open');
+    await expect(page.locator('#exam-sheet-grid .sheet-num.flagged')).toHaveCount(1);
+    await page.keyboard.press('Escape');
     // jawab 2 soal
     await page.check('#opt-15-A');
     await page.click('#btn-next-q');
@@ -139,7 +144,7 @@ test.describe('tryout CP-004 (375x812)', () => {
     await startExam(page);
     const tooSmall = await page.evaluate(() => {
       const bad = [];
-      document.querySelectorAll('#cat-options-list label, #cat-nav-grid button, button').forEach((el) => {
+      document.querySelectorAll('#cat-options-list label, #exam-sheet-grid button, button').forEach((el) => {
         if (el.offsetParent === null) return;
         const r = el.getBoundingClientRect();
         if (r.height < 44) bad.push((el.id || el.className) + ':' + Math.round(r.height));

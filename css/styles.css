@@ -388,12 +388,16 @@ code, .mono {
   padding: 10px 12px;
   gap: 10px;
 }
-.cat-nav-btn {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
+/* CP-019: status top bar (Terjawab X · Ragu Y) */
+.exam-status { font-size: 0.8125rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.exam-legend {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px;
+  margin: 10px 0 0; padding: 0; font-size: 0.8125rem; color: var(--ink);
 }
-#cat-nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.exam-legend li::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 5px; vertical-align: -1px; border: 1.5px solid var(--color-border); background: var(--color-surface); }
+.exam-legend .lg-answered::before { background: var(--accent); border-color: var(--accent); }
+.exam-legend .lg-flagged::before { background: var(--status-amber); border-color: var(--status-amber); }
+.exam-legend .lg-current::before { background: var(--color-surface); border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 #cat-timer { font-family: inherit; font-variant-numeric: tabular-nums; }
 #cat-options-list { display: flex; flex-direction: column; gap: 8px; }
 .exam-controls { flex-wrap: wrap; }
@@ -947,11 +951,18 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
   border-radius: var(--radius); font-weight: 600; cursor: pointer;
   border: 1.5px solid var(--color-border); background: var(--color-surface); color: var(--ink);
 }
+/* CP-019: status kotak — kosong / terjawab / ragu-ragu / saat ini (ring) */
+.sheet-num { position: relative; }
 .sheet-num.answered { background: var(--accent); border-color: var(--accent); color: #fff; }
-.sheet-num.flagged { border-color: var(--status-amber); color: var(--status-amber); background: var(--color-primary-soft); }
-.sheet-num.flagged::after { content: "⚑"; font-size: 0.75rem; margin-left: 2px; }
+.sheet-num.flagged { background: var(--status-amber); border-color: var(--status-amber); color: #fff; }
+.sheet-num .sheet-flag { position: absolute; top: 0; right: 2px; font-size: 0.625rem; line-height: 1; }
+/* ragu-ragu SEKALIGUS terjawab: amber + bendera + centang kecil (bukan warna saja) */
+.sheet-num.answered.flagged::before {
+  content: "\2713"; position: absolute; left: 3px; bottom: 1px;
+  font-size: 0.625rem; line-height: 1; font-weight: 800;
+}
 .sheet-num.blank { background: var(--color-surface); }
-.sheet-num.current { outline: 3px solid var(--accent); outline-offset: 1px; }
+.sheet-num.current { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--accent); outline: none; }
 #exam-sheet-summary { margin: 12px 0; font-size: 0.875rem; color: var(--ink); font-variant-numeric: tabular-nums; }
 .exam-confirm-actions { display: flex; gap: 8px; margin-top: 12px; }
 .exam-confirm-actions .btn { flex: 1 1 auto; min-height: 48px; }
@@ -1775,11 +1786,18 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
   border-radius: var(--radius); font-weight: 600; cursor: pointer;
   border: 1.5px solid var(--color-border); background: var(--color-surface); color: var(--ink);
 }
+/* CP-019: status kotak — kosong / terjawab / ragu-ragu / saat ini (ring) */
+.sheet-num { position: relative; }
 .sheet-num.answered { background: var(--accent); border-color: var(--accent); color: #fff; }
-.sheet-num.flagged { border-color: var(--status-amber); color: var(--status-amber); background: var(--color-primary-soft); }
-.sheet-num.flagged::after { content: "⚑"; font-size: 0.75rem; margin-left: 2px; }
+.sheet-num.flagged { background: var(--status-amber); border-color: var(--status-amber); color: #fff; }
+.sheet-num .sheet-flag { position: absolute; top: 0; right: 2px; font-size: 0.625rem; line-height: 1; }
+/* ragu-ragu SEKALIGUS terjawab: amber + bendera + centang kecil (bukan warna saja) */
+.sheet-num.answered.flagged::before {
+  content: "\2713"; position: absolute; left: 3px; bottom: 1px;
+  font-size: 0.625rem; line-height: 1; font-weight: 800;
+}
 .sheet-num.blank { background: var(--color-surface); }
-.sheet-num.current { outline: 3px solid var(--accent); outline-offset: 1px; }
+.sheet-num.current { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--accent); outline: none; }
 #exam-sheet-summary { margin: 12px 0; font-size: 0.875rem; color: var(--ink); font-variant-numeric: tabular-nums; }
 .exam-confirm-actions { display: flex; gap: 8px; margin-top: 12px; }
 .exam-confirm-actions .btn { flex: 1 1 auto; min-height: 48px; }
