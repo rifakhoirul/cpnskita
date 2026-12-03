@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://cpns.cvkita.id/">
   <meta property="og:locale" content="id_ID">
   <link rel="canonical" href="https://cpns.cvkita.id/">
-  <link rel="stylesheet" href="css/styles.css?v=25">
+  <link rel="stylesheet" href="css/styles.css?v=26">
 </head>
 <body class="home">
 
@@ -111,10 +111,40 @@
 
 <!-- CP-018-A: kartu ringkas Paket Penuh dihapus; halaman & alur pembelian di paket.html tetap -->
 
-<!-- CP-015: privasi satu kalimat -->
-<p class="notice privacy-brief" id="privacy-local-notice">
-  <strong>Privasi:</strong> semua fitur gratis diproses sepenuhnya di browser-mu — datamu tidak dikirim ke server kami. <a href="privacy.html">Detail ▾</a>
-</p>
+
+
+<!-- CP-018-B: FAQ dipindah dari formasi.html — native details, tanpa handler JS -->
+<section class="card faq-card" id="faq">
+  <h2>Pertanyaan yang sering diajukan</h2>
+  <details class="faq-item">
+    <summary>Berapa usia maksimal peserta CPNS 2026? <span class="faq-caret" aria-hidden="true">▾</span></summary>
+    <div class="faq-answer"><p>Umumnya 35 tahun pada saat melamar (batas rendah 18 tahun) — sesuai PP No. 11 Tahun 2017 Pasal 9, bukan pada tanggal tertentu di akhir tahun. Kecuali ketentuan khusus instansi/jabatan tertentu; selalu ikuti pengumuman instansi yang kamu lamar.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>Bagaimana cara mendaftar CPNS 2026? <span class="faq-caret" aria-hidden="true">▾</span></summary>
+    <div class="faq-answer"><p>Melalui portal resmi SSCASN di <a href="https://sscasn.bkn.go.id" rel="noopener">sscasn.bkn.go.id</a>: buat akun, pilih formasi, unggah dokumen sebelum tenggat, lalu pantau pengumuman seleksi administrasi.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>Kapan SKD (Seleksi Kompetensi Dasar) dilaksanakan? <span class="faq-caret" aria-hidden="true">▾</span></summary>
+    <div class="faq-answer"><p>SKD 2–21 Feb 2027; jadwal dan lokasi kamu diumumkan 27 Jan – 1 Feb 2027 lewat SSCASN (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026).</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>Apakah situs ini resmi? <span class="faq-caret" aria-hidden="true">▾</span></summary>
+    <div class="faq-answer"><p>Bukan. CPNS Kita independen, bukan bagian BKN/SSCASN/KemenPANRB. Pendaftaran resmi hanya di sscasn.bkn.go.id.</p></div>
+  </details>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Berapa usia maksimal peserta CPNS 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Umumnya 35 tahun pada saat melamar (batas rendah 18 tahun) — sesuai PP No. 11 Tahun 2017 Pasal 9, bukan pada tanggal tertentu di akhir tahun. Kecuali ketentuan khusus instansi/jabatan tertentu; selalu ikuti pengumuman instansi yang kamu lamar."}},
+    {"@type": "Question", "name": "Bagaimana cara mendaftar CPNS 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Melalui portal resmi SSCASN di sscasn.bkn.go.id: buat akun, pilih formasi, unggah dokumen sebelum tenggat, lalu pantau pengumuman seleksi administrasi."}},
+    {"@type": "Question", "name": "Kapan SKD (Seleksi Kompetensi Dasar) dilaksanakan?", "acceptedAnswer": {"@type": "Answer", "text": "SKD 2–21 Feb 2027; jadwal dan lokasi kamu diumumkan 27 Jan – 1 Feb 2027 lewat SSCASN (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026)."}},
+    {"@type": "Question", "name": "Apakah situs ini resmi?", "acceptedAnswer": {"@type": "Answer", "text": "Bukan. CPNS Kita independen, bukan bagian BKN/SSCASN/KemenPANRB. Pendaftaran resmi hanya di sscasn.bkn.go.id."}}
+  ]
+}
+</script>
 
 <!-- CP-017: istilah penting — satu pengungkap native details, tanpa JS -->
 <section class="card istilah-card" id="istilah">
@@ -149,14 +179,19 @@
 <div id="checklist-legacy-anchor" hidden></div>
 
 <!-- Footer & bottom-nav -->
+<!-- CP-018-B: privasi dipindah ke bawah Istilah -->
+<p class="notice privacy-brief" id="privacy-local-notice">
+  <strong>Privasi:</strong> semua fitur gratis diproses sepenuhnya di browser-mu — datamu tidak dikirim ke server kami. <a href="privacy.html">Detail ▾</a>
+</p>
+
 <footer id="app-footer">
   <p>CPNS Kita — alat bantu persiapan CPNS (Calon Pegawai Negeri Sipil) 2026. Independen, bukan bagian dari BKN (Badan Kepegawaian Negara)/SSCASN (Sistem Seleksi Calon Aparatur Sipil Negara)/KemenPANRB (Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi).</p>
   <p>Bantuan &amp; pertanyaan: <a href="mailto:kode@cvkita.id">kode@cvkita.id</a></p>
-  <p><a href="index.html#istilah">Istilah</a> · <a href="paket.html">Paket</a> · <a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
+  <p><a href="index.html#faq">FAQ</a> · <a href="index.html#istilah">Istilah</a> · <a href="paket.html">Paket</a> · <a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
 </footer>
 
 <script src="js/cpns-engine.js?v=4"></script>
-<script src="js/app.js?v=14"></script>
+<script src="js/app.js?v=15"></script>
 <script src="js/checklist.js?v=2"></script>
 <script>
 // CP-017: buka pengungkap istilah saat datang dari tautan #istilah (bukan handler toggle)
