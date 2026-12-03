@@ -154,14 +154,20 @@ test('formasi sub memuat jumlah instansi dari data', async ({ page }) => {
   expect((await sub.innerText())).toContain(`dari ${uniq} instansi`);
 });
 
-test('paket ringkas ≤160px menuju paket.html & privasi satu kalimat', async ({ page }) => {
+test('CP-018: kartu paket dihapus dari beranda; FAQ details ada; footer FAQ+Paket; privasi satu kalimat', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 700 });
   await page.goto('/', { waitUntil: 'networkidle' });
-  const paket = page.locator('#paket-summary');
-  await expect(paket).toBeVisible();
-  await expect(paket).toHaveAttribute('href', 'paket.html');
-  const h = await paket.evaluate((el) => Math.round(el.getBoundingClientRect().height));
-  expect(h, 'tinggi kartu paket <= 160px').toBeLessThanOrEqual(160);
+  await expect(page.locator('#paket-summary')).toHaveCount(0);
+  await expect(page.getByText('Paket Penuh')).toHaveCount(0);
+  await expect(page.locator('#app-footer a[href="paket.html"]')).toBeVisible();
+  const faq = page.locator('#faq details.faq-item');
+  expect(await faq.count()).toBeGreaterThanOrEqual(4);
+  const first = faq.first();
+  await first.locator('summary').click();
+  await page.waitForTimeout(500);
+  await expect(first).toHaveAttribute('open', '');
+  await first.locator('summary').click();
+  await expect(first).not.toHaveAttribute('open');
   await expect(page.locator('.privacy-brief')).toBeVisible();
   await expect(page.locator('.privacy-brief a')).toHaveText('Detail ▾');
   // tautan Mulai menggantung sudah hilang

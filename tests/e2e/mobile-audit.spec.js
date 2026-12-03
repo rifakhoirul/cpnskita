@@ -32,9 +32,11 @@ for (const vp of VIEWPORTS) {
       test(`${p}: 0 mojibake & merek \"CPNS Kita\" tanpa \"CPNSCVKita\"`, async ({ page }) => {
         await page.goto(p, { waitUntil: 'load' });
         const body = await page.evaluate(() => document.body.innerText);
+        // CP-018: brand dicek dari header (copy FAQ yang memuat "CPNS Kita" kini hanya di index)
+        const brand = await page.evaluate(() => (document.querySelector('.brand')?.innerText || '').replace(/\s+/g, ' '));
+        expect(brand, `merek "CPNS Kita" ${p}`).toContain('CPNS Kita');
         expect(body, `mojibake ${p}`).not.toMatch(MOJIBAKE_RE);
         expect(body, `"CPNSCVKita" ${p}`).not.toContain('CPNSCVKita');
-        expect(body, `merek "CPNS Kita" ${p}`).toContain('CPNS Kita');
       });
 
       test(`${p}: 0 link CDN Tailwind/Bootstrap`, async ({ page }) => {
