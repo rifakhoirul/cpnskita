@@ -955,6 +955,8 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
 }
 /* CP-019: status kotak — kosong / terjawab / ragu-ragu / saat ini (ring) */
 .sheet-num { position: relative; }
+.sheet-num.blank { background: var(--color-surface); }
+.sheet-num.current { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--accent); outline: none; }
 .sheet-num.answered { background: var(--accent); border-color: var(--accent); color: #fff; }
 .sheet-num.flagged { background: var(--status-amber); border-color: var(--status-amber); color: #fff; }
 .sheet-num .sheet-flag { position: absolute; top: 0; right: 2px; font-size: 0.625rem; line-height: 1; }
@@ -963,8 +965,6 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
   content: "\2713"; position: absolute; left: 3px; bottom: 1px;
   font-size: 0.625rem; line-height: 1; font-weight: 800;
 }
-.sheet-num.blank { background: var(--color-surface); }
-.sheet-num.current { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--accent); outline: none; }
 #exam-sheet-summary { margin: 12px 0; font-size: 0.875rem; color: var(--ink); font-variant-numeric: tabular-nums; }
 .exam-confirm-actions { display: flex; gap: 8px; margin-top: 12px; }
 .exam-confirm-actions .btn { flex: 1 1 auto; min-height: 48px; }
@@ -1790,6 +1790,8 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
 }
 /* CP-019: status kotak — kosong / terjawab / ragu-ragu / saat ini (ring) */
 .sheet-num { position: relative; }
+.sheet-num.blank { background: var(--color-surface); }
+.sheet-num.current { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--accent); outline: none; }
 .sheet-num.answered { background: var(--accent); border-color: var(--accent); color: #fff; }
 .sheet-num.flagged { background: var(--status-amber); border-color: var(--status-amber); color: #fff; }
 .sheet-num .sheet-flag { position: absolute; top: 0; right: 2px; font-size: 0.625rem; line-height: 1; }
@@ -1798,8 +1800,6 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
   content: "\2713"; position: absolute; left: 3px; bottom: 1px;
   font-size: 0.625rem; line-height: 1; font-weight: 800;
 }
-.sheet-num.blank { background: var(--color-surface); }
-.sheet-num.current { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--accent); outline: none; }
 #exam-sheet-summary { margin: 12px 0; font-size: 0.875rem; color: var(--ink); font-variant-numeric: tabular-nums; }
 .exam-confirm-actions { display: flex; gap: 8px; margin-top: 12px; }
 .exam-confirm-actions .btn { flex: 1 1 auto; min-height: 48px; }
