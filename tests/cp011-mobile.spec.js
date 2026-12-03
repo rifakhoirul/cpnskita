@@ -97,17 +97,6 @@ test.describe('[375px] CP-011 pencari formasi mobile-first', () => {
     expect(errors.filter((e) => !e.includes('favicon'))).toEqual([]);
   });
 
-  test('saran populer muncul & chip saran menjalankan pencarian', async ({ page }) => {
-    const errors = await gotoBeranda(page);
-    const sug = page.locator('#formasi-suggestions .formasi-suggestion');
-    await expect(sug).toHaveCount(5);
-    const firstText = await sug.first().innerText();
-    await sug.first().click();
-    await expect(page.locator('#input-search-formasi')).toHaveValue(firstText);
-    await expect(page.locator('#formasi-active-chips')).toBeVisible();
-    expect(errors.filter((e) => !e.includes('favicon'))).toEqual([]);
-  });
-
   test('ringkasan hasil: jumlah entri/instansi dari data + tanggal diupdate', async ({ page }) => {
     await gotoBeranda(page);
     await expect(page.locator('#formasi-sample-stats')).toHaveText(/\(90 entri dari 10 instansi\)/);

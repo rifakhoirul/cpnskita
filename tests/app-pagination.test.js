@@ -40,18 +40,51 @@ describe('clampPage', () => {
   it('normal', () => { expect(CPNSApp.clampPage(4, 10)).toBe(4); });
 });
 
-describe('formatPageRange (format id-ID)', () => {
-  it('halaman 2 ukuran 20 dari 1234 → 21–40', () => {
-    expect(CPNSApp.formatPageRange(2, 20, 1234)).toBe('Menampilkan 21–40 dari 1.234 formasi');
+describe('pageCount & PAGE_SIZE (CP-026: PAGE_SIZE = 10, satu-satunya sumber)', () => {
+  it('PAGE_SIZE = 10', () => { expect(CPNSApp.PAGE_SIZE).toBe(10); });
+  it('N = 0 → 1 halaman (tanpa pagination)', () => { expect(CPNSApp.pageCount(0)).toBe(1); });
+  it('N = 1 → 1 halaman', () => { expect(CPNSApp.pageCount(1)).toBe(1); });
+  it('N = 10 → 1 halaman (tanpa pagination)', () => { expect(CPNSApp.pageCount(10)).toBe(1); });
+  it('N = 11 → 2 halaman', () => { expect(CPNSApp.pageCount(11)).toBe(2); });
+  it('N = 90 → 9 halaman', () => { expect(CPNSApp.pageCount(90)).toBe(9); });
+  it('N = 91 → 10 halaman', () => { expect(CPNSApp.pageCount(91)).toBe(10); });
+});
+
+describe('parseFormasiUrl (?size diabaikan)', () => {
+  it('?page=3&size=50 → page 3, tanpa size', () => {
+    const s = CPNSApp.parseFormasiUrl('?page=3&size=50');
+    expect(s.page).toBe(3);
+    expect(s.hasSize).toBe(true);
+    expect(Object.prototype.hasOwnProperty.call(s, 'size')).toBe(false);
   });
-  it('halaman 1 ukuran 20 dari 1234 → 1–20', () => {
-    expect(CPNSApp.formatPageRange(1, 20, 1234)).toBe('Menampilkan 1–20 dari 1.234 formasi');
+  it('?size=20 → diabaikan', () => {
+    expect(CPNSApp.parseFormasiUrl('?size=20').page).toBe(1);
+  });
+  it('tanpa size → normal', () => {
+    const s = CPNSApp.parseFormasiUrl('?page=2');
+    expect(s.page).toBe(2);
+    expect(s.hasSize).toBe(false);
+  });
+  it('page di luar rentang → clamp ≥1', () => {
+    expect(CPNSApp.parseFormasiUrl('?page=-5').page).toBe(1);
+  });
+});
+
+describe('formatPageRange (format id-ID)', () => {
+  it('halaman 2 ukuran 10 dari 1234 → 11–20', () => {
+    expect(CPNSApp.formatPageRange(2, 10, 1234)).toBe('Menampilkan 11–20 dari 1.234 formasi');
+  });
+  it('halaman 1 ukuran 10 dari 1234 → 1–10', () => {
+    expect(CPNSApp.formatPageRange(1, 10, 1234)).toBe('Menampilkan 1–10 dari 1.234 formasi');
+  });
+  it('halaman 9 dari 90 → 81–90', () => {
+    expect(CPNSApp.formatPageRange(9, 10, 90)).toBe('Menampilkan 81–90 dari 90 formasi');
   });
   it('halaman terakhir → potong di total', () => {
-    expect(CPNSApp.formatPageRange(62, 20, 1234)).toBe('Menampilkan 1.221–1.234 dari 1.234 formasi');
+    expect(CPNSApp.formatPageRange(124, 10, 1234)).toBe('Menampilkan 1.231–1.234 dari 1.234 formasi');
   });
   it('0 hasil', () => {
-    expect(CPNSApp.formatPageRange(1, 20, 0)).toBe('Menampilkan 0 dari 0 formasi');
+    expect(CPNSApp.formatPageRange(1, 10, 0)).toBe('Menampilkan 0 dari 0 formasi');
   });
 });
 

@@ -52,28 +52,6 @@ describe('CP-011 computeFormasiStats dari data/formasi-2026.json', () => {
   });
 });
 
-describe('CP-011 getPopularSuggestions', () => {
-  const sug = CPNSApp.getPopularSuggestions(dataFormasi, 5);
-  it('mengembalikan 5 kata kunci', () => {
-    expect(sug).toHaveLength(5);
-  });
-  it('setiap saran >= 4 karakter & muncul di jabatan/jurusan', () => {
-    const hay = FORMASI.map((f) => (f.jabatan || '') + ' ' + (f.pendidikan_jurusan || []).join(' ')).join(' ').toLowerCase();
-    sug.forEach((s) => {
-      expect(s.length).toBeGreaterThanOrEqual(4);
-      expect(hay.includes(s)).toBe(true);
-    });
-  });
-  it('diurutkan menurun berdasarkan frekuensi', () => {
-    const count = (t) => FORMASI.filter((f) =>
-      ((f.jabatan || '') + ' ' + (f.pendidikan_jurusan || []).join(' ')).toLowerCase().includes(t)).length;
-    for (let i = 1; i < sug.length; i++) expect(count(sug[i - 1])).toBeGreaterThanOrEqual(count(sug[i]));
-  });
-  it('limit dapat diatur', () => {
-    expect(CPNSApp.getPopularSuggestions(dataFormasi, 3)).toHaveLength(3);
-  });
-});
-
 describe('CP-011 helper filter', () => {
   it('activeFilterCount menghitung filter aktif', () => {
     expect(CPNSApp.activeFilterCount({ query: '', jenjang: '', instansi: '', wajibStr: '' })).toBe(0);

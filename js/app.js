@@ -329,36 +329,67 @@
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
 
-  /* "Menampilkan 21–40 dari 1.234 formasi" */
+  /* "Menampilkan 11–20 dari 1.234 formasi" */
   function formatPageRange(page, size, total) {
     var t = Math.max(0, total || 0);
+    var s = size || PAGE_SIZE;
     if (!t) return 'Menampilkan 0 dari 0 formasi';
-    var start = (clampPage(page, Math.max(1, Math.ceil(t / (size || 20)))) - 1) * (size || 20) + 1;
-    var end = Math.min(t, start + (size || 20) - 1);
+    var start = (clampPage(page, Math.max(1, Math.ceil(t / s))) - 1) * s + 1;
+    var end = Math.min(t, start + s - 1);
     return 'Menampilkan ' + formatIdNumber(start) + '–' + formatIdNumber(end) +
       ' dari ' + formatIdNumber(t) + ' formasi';
   }
 
   /* ---- Pagination formasi (state + render + URL) ---- */
-  var PAGE_SIZES = [20, 50];
-  var formasiPage = { page: 1, size: 20 };
+  /* CP-026: ukuran halaman tetap 10, satu-satunya sumber. */
+  var PAGE_SIZE = 10;
+  var formasiPage = { page: 1 };
+
+  /* jumlah halaman murni: ceil(N / PAGE_SIZE), N=0 → 1 (tanpa pagination) */
+  function pageCount(total) { return Math.max(1, Math.ceil((total || 0) / PAGE_SIZE)); }
+
+  /* parser URL murni (tanpa location) — ?size diabaikan/dibuang */
+  function parseFormasiUrl(search) {
+    var q = new URLSearchParams(search || '');
+    q.delete('size');
+    return {
+      page: clampPage(parseInt(q.get('page'), 10) || 1, 1e9),
+      q: q.get('q') || '',
+      jenjang: q.get('jenjang') || '',
+      instansi: q.get('instansi') || '',
+      str: q.get('str') || '',
+      sort: q.get('sort') || '',
+      hasSize: (search || '').indexOf('size=') !== -1
+    };
+  }
+
+  /* normalisasi URL: buang ?size jika ada (history.replaceState) */
+  function normalizeFormasiUrl() {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (!q.has('size')) return false;
+      q.delete('size');
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : ''));
+      return true;
+    } catch (e) { return false; }
+  }
 
   function readFormasiUrlState() {
+    normalizeFormasiUrl();
     try {
       var q = new URLSearchParams(location.search);
       return {
         page: clampPage(parseInt(q.get('page'), 10) || 1, 1e9),
-        size: (parseInt(q.get('size'), 10) === 50) ? 50 : 20,
         q: q.get('q') || '',
         jenjang: q.get('jenjang') || '',
         instansi: q.get('instansi') || '',
         str: q.get('str') || '',
         sort: q.get('sort') || ''
       };
-    } catch (e) { return { page: 1, size: 20 }; }
+    } catch (e) { return { page: 1 }; }
   }
 
-  function writeFormasiUrl(filters, page, size, replace) {
+  function writeFormasiUrl(filters, page, replace) {
     try {
       var q = new URLSearchParams();
       if (filters.query) q.set('q', filters.query);
@@ -367,7 +398,6 @@
       if (filters.wajibStr) q.set('str', filters.wajibStr);
       if (filters.sortBy && filters.sortBy !== 'kuota_desc') q.set('sort', filters.sortBy);
       if (page > 1) q.set('page', String(page));
-      if (size !== 20) q.set('size', String(size));
       var url = location.pathname + (q.toString() ? '?' + q.toString() : '');
       if (replace) history.replaceState(null, '', url);
       else history.pushState(null, '', url);
@@ -393,30 +423,26 @@
     var window_ = getPageWindow(page, totalPages, 1);
     var btn = function (label, targetPage, opts) {
       opts = opts || {};
-      var cls = 'pagination-btn' + (opts.active ? ' is-active' : '') + (opts.num ? ' pagination-num' : '');
+      var cls = 'pagination-btn' + (opts.active ? ' is-active' : '') + (opts.num ? ' pagination-num' : '') + (opts.side ? ' pagination-side' : '');
       var aria = opts.active ? ' aria-current="page"' : '';
       var dis = opts.disabled ? ' disabled aria-disabled="true"' : '';
       var lab = opts.aria || ('Ke halaman ' + targetPage);
+      var inner = opts.html ? label : esc(label);
       return '<button type="button" class="' + cls + '" data-page="' + targetPage + '"' +
-        aria + dis + ' aria-label="' + esc(lab) + '">' + esc(label) + '</button>';
+        aria + dis + ' aria-label="' + esc(lab) + '">' + inner + '</button>';
     };
     var html = [];
-    html.push('<div class="pagination-size">' +
-      '<label class="pagination-size-label" for="formasi-page-size">Per halaman</label>' +
-      '<select id="formasi-page-size">' +
-      '<option value="20"' + (formasiPage.size === 20 ? ' selected' : '') + '>20</option>' +
-      '<option value="50"' + (formasiPage.size === 50 ? ' selected' : '') + '>50</option>' +
-      '</select></div>');
     html.push('<div class="pagination-mobile">');
-    html.push(btn('‹ Sebelumnya', page - 1, { disabled: page <= 1, aria: 'Halaman sebelumnya' }));
+    html.push(btn('<span class="pagination-btn-text">‹ Sebelumnya</span>', page - 1, { disabled: page <= 1, aria: 'Halaman sebelumnya', html: true, side: 'prev' }));
     html.push('<button type="button" class="pagination-status" id="formasi-page-status"' +
       ' aria-label="Loncat ke halaman" aria-haspopup="dialog" aria-expanded="false">Hal ' + page +
       ' dari ' + totalPages + ' <span class="pagination-status-chev" aria-hidden="true">\u25BE</span></button>');
-    html.push(btn('Berikutnya ›', page + 1, { disabled: page >= totalPages, aria: 'Halaman berikutnya' }));
+    html.push(btn('<span class="pagination-btn-text">Berikutnya ›</span>', page + 1, { disabled: page >= totalPages, aria: 'Halaman berikutnya', html: true, side: 'next' }));
     html.push('<span class="pagination-jump" id="formasi-jump-wrap" hidden>' +
       '<label for="formasi-jump-input" class="visually-hidden">Loncat ke halaman</label>' +
       '<input type="number" id="formasi-jump-input" min="1" max="' + totalPages + '" inputmode="numeric" placeholder="Halaman">' +
       '<button type="button" class="pagination-btn" id="formasi-jump-go">Go</button>' +
+      '<span class="pagination-jump-msg" id="formasi-jump-msg" role="status" hidden></span>' +
       '</span>');
     html.push('</div>');
     html.push('<div class="pagination-desktop" role="group" aria-label="Pilih halaman">');
@@ -429,14 +455,14 @@
     nav.innerHTML = html.join('');
   }
 
-  function renderFormasiPage(allItems, page, size) {
+  function renderFormasiPage(allItems, page) {
     openFormasiCards = {}; /* ganti halaman/filter menutup semua kartu */
-    var totalPages = Math.max(1, Math.ceil(allItems.length / size));
+    var totalPages = Math.max(1, Math.ceil(allItems.length / PAGE_SIZE));
     formasiPage.page = clampPage(page, totalPages);
-    var start = (formasiPage.page - 1) * size;
-    var slice = allItems.slice(start, start + size);
+    var start = (formasiPage.page - 1) * PAGE_SIZE;
+    var slice = allItems.slice(start, start + PAGE_SIZE);
     var countEl = document.getElementById('formasi-result-count');
-    if (countEl) countEl.textContent = formatPageRange(formasiPage.page, size, allItems.length);
+    if (countEl) countEl.textContent = formatPageRange(formasiPage.page, PAGE_SIZE, allItems.length);
     renderFormasiList(slice);
     renderPaginationNav(totalPages, formasiPage.page);
     window.__CPNS_TOTAL_FORMASI__ = (window.__CPNS_ALL_FORMASI__ || allItems).length;
@@ -481,8 +507,8 @@
     FORMASI_DATA_REF = data;
     window.__CPNS_FILTERED_FORMASI__ = out;
     if (!keepPage) formasiPage.page = 1;
-    writeFormasiUrl(filters, formasiPage.page, formasiPage.size, true);
-    renderFormasiPage(out, formasiPage.page, formasiPage.size);
+    writeFormasiUrl(filters, formasiPage.page, true);
+    renderFormasiPage(out, formasiPage.page);
     /* CP-007: event formasi_searched hanya saat user benar-benar mencari/memfilter */
     var sig = [filters.query, filters.instansi, filters.jenjang, filters.wajibStr].join('|');
     if ((filters.query.trim() || filters.instansi || filters.jenjang || filters.wajibStr) && sig !== LAST_SEARCH_SIG) {
@@ -571,14 +597,28 @@
     }
     function gotoPage(p) {
       formasiPage.page = clampPage(p, 1e9);
-      writeFormasiUrl(currentFilters(), formasiPage.page, formasiPage.size, false);
-      renderFormasiPage(window.__CPNS_FILTERED_FORMASI__ || [], formasiPage.page, formasiPage.size);
+      writeFormasiUrl(currentFilters(), formasiPage.page, false);
+      renderFormasiPage(window.__CPNS_FILTERED_FORMASI__ || [], formasiPage.page);
       formasiFocusListTop();
     }
     function doJump() {
       var inp = document.getElementById('formasi-jump-input');
       if (!inp || !inp.value) return;
-      gotoPage(parseInt(inp.value, 10));
+      var n = parseInt(inp.value, 10);
+      var items = window.__CPNS_FILTERED_FORMASI__ || [];
+      var maxPage = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+      var msg = document.getElementById('formasi-jump-msg');
+      if (!n || n < 1 || n > maxPage) {
+        n = clampPage(n || 1, maxPage);
+        if (msg) {
+          msg.hidden = false;
+          msg.textContent = 'Masukkan halaman 1\u2013' + maxPage + '.';
+        }
+        inp.value = String(n);
+        return;
+      }
+      if (msg) { msg.hidden = true; msg.textContent = ''; }
+      gotoPage(n);
       var jump = document.getElementById('formasi-jump-wrap');
       if (jump) jump.hidden = true;
       var status = document.getElementById('formasi-page-status');
@@ -610,13 +650,6 @@
       if (ev.target && ev.target.id === 'formasi-jump-input' && ev.key === 'Enter') {
         ev.preventDefault();
         doJump();
-      }
-    });
-    if (nav) nav.addEventListener('change', function (ev) {
-      if (ev.target && ev.target.id === 'formasi-page-size') {
-        formasiPage.size = (parseInt(ev.target.value, 10) === 50) ? 50 : 20;
-        formasiPage.page = 1;
-        applyFilters(FORMASI_DATA_REF || data, engine, true);
       }
     });
   }
@@ -734,27 +767,6 @@
     return stats.entries + ' entri dari ' + stats.instansiCount + ' instansi';
   }
 
-  function getPopularSuggestions(data, limit) {
-    limit = limit || 5;
-    var fs = (data && data.formasi) || [];
-    var counts = {};
-    for (var i = 0; i < fs.length; i++) {
-      var f = fs[i];
-      var src = [(f.jabatan || ''), (f.pendidikan_jurusan || []).join(' ')].join(' ');
-      var toks = src.toLowerCase().split(/[^a-z0-9]+/);
-      var inEntry = {};
-      for (var j = 0; j < toks.length; j++) {
-        var t = toks[j];
-        if (t.length < 4 || FORMASI_STOPWORDS[t] || inEntry[t]) continue;
-        inEntry[t] = 1;
-        counts[t] = (counts[t] || 0) + 1;
-      }
-    }
-    return Object.keys(counts)
-      .sort(function (a, b) { return counts[b] - counts[a] || (a < b ? -1 : 1); })
-      .slice(0, limit);
-  }
-
   function activeFilterCount(filters) {
     var n = 0;
     if ((filters.query || '').trim()) n++;
@@ -791,7 +803,6 @@
     if (sticky && header) sticky.style.top = header.offsetHeight + 'px';
     var chipsEl = document.getElementById('formasi-active-chips');
     var badge = document.getElementById('formasi-filter-badge');
-    var sugEl = document.getElementById('formasi-suggestions');
     var clearBtn = document.getElementById('btn-clear-search-formasi');
     if (!chipsEl) return;
     var f = readFormasiFilters();
@@ -807,18 +818,6 @@
       badge.hidden = n === 0;
       badge.textContent = n === 0 ? '' : String(n);
       badge.setAttribute('aria-label', n + ' filter aktif');
-    }
-    if (sugEl) {
-      if (n === 0 && FORMASI_DATA_REF && FORMASI_DATA_REF.formasi && FORMASI_DATA_REF.formasi.length) {
-        sugEl.hidden = false;
-        sugEl.innerHTML = '<span class="formasi-suggestions-label">Pencarian populer:</span>' +
-          getPopularSuggestions(FORMASI_DATA_REF).map(function (t) {
-            return '<button type="button" class="chip formasi-suggestion" data-suggest="' + esc(t) + '" aria-label="Cari kata kunci ' + esc(t) + '">' + esc(t) + '</button>';
-          }).join('');
-      } else {
-        sugEl.hidden = true;
-        sugEl.innerHTML = '';
-      }
     }
     var html = chips.map(function (ch) {
       return '<button type="button" class="chip formasi-chip formasi-chip-active" data-clear-filter="' + ch.key + '" aria-label="' + esc(ch.aria) + '">' + esc(ch.label) + ' <span aria-hidden="true">\u00D7</span></button>';
@@ -983,16 +982,6 @@
         if (input) input.focus();
       });
     }
-    var sugEl = document.getElementById('formasi-suggestions');
-    if (sugEl) {
-      if (sugEl) sugEl.addEventListener('click', function (ev) {
-        var b = ev.target.closest && ev.target.closest('[data-suggest]');
-        if (!b) return;
-        if (input) input.value = b.getAttribute('data-suggest');
-        applyNow(false);
-        formasiFocusListTop();
-      });
-    }
     var chipsEl = document.getElementById('formasi-active-chips');
     if (chipsEl) {
       if (chipsEl) chipsEl.addEventListener('click', function (ev) {
@@ -1121,7 +1110,6 @@
       /* Pagination: restore filter + halaman dari URL sebelum fetch pertama */
       var urlState = readFormasiUrlState();
       formasiPage.page = urlState.page;
-      formasiPage.size = urlState.size;
       var setVal = function (id, v) { var el = document.getElementById(id); if (el && v) el.value = v; };
       setVal('input-search-formasi', urlState.q);
       setVal('select-jenjang', urlState.jenjang);
@@ -1161,7 +1149,6 @@
       window.addEventListener('popstate', function () {
         var st = readFormasiUrlState();
         formasiPage.page = st.page;
-        formasiPage.size = st.size;
         setVal('input-search-formasi', st.q);
         setVal('select-jenjang', st.jenjang);
         setVal('select-instansi', st.instansi);
@@ -1188,12 +1175,14 @@
     initChecklist: initChecklist,
     updateChecklistProgress: updateChecklistProgress,
     clampPage: clampPage,
+    PAGE_SIZE: PAGE_SIZE,
+    pageCount: pageCount,
+    parseFormasiUrl: parseFormasiUrl,
     getPageWindow: getPageWindow,
     formatIdNumber: formatIdNumber,
     formatPageRange: formatPageRange,
     computeFormasiStats: computeFormasiStats,
     formatFormasiInfoText: formatFormasiInfoText,
-    getPopularSuggestions: getPopularSuggestions,
     activeFilterCount: activeFilterCount,
     buildSheetFilters: buildSheetFilters,
     init: init
