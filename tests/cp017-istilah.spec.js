@@ -17,7 +17,7 @@ for (const vp of VIEWPORTS) {
     p.on('pageerror', (e) => errors.push(String(e)));
     await p.goto('/index.html');
 
-    const detailsOpen = p.locator('#istilah details[open]');
+    const detailsOpen = p.locator('#istilah[open]');
     const summary = p.locator('#istilah summary');
     await expect(detailsOpen).toHaveCount(0); // tertutup default
 
@@ -72,7 +72,7 @@ for (const vp of VIEWPORTS) {
       await link.tap();
       await p.waitForURL(/index\.html#istilah/);
       await p.waitForTimeout(400);
-      await expect(p.locator('#istilah details[open]')).toHaveCount(1);
+      await expect(p.locator('#istilah[open]')).toHaveCount(1);
       const inView = await p.evaluate(() => {
         const r = document.getElementById('istilah').getBoundingClientRect();
         return r.top < window.innerHeight && r.bottom > 0;
