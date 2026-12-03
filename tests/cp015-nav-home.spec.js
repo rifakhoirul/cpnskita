@@ -169,7 +169,7 @@ test('CP-018: kartu paket dihapus dari beranda; FAQ details ada; footer FAQ+Pake
   await first.locator('summary').click();
   await expect(first).not.toHaveAttribute('open');
   await expect(page.locator('#privacy-local-notice')).toBeVisible();
-  await expect(page.locator('.privacy-note-body > span > a')).toContainText('Kebijakan Privasi');
+  await expect(page.locator('.note-text > p > a')).toContainText('Kebijakan Privasi');
   // tautan Mulai menggantung sudah hilang
   await expect(page.locator('a.btn', { hasText: 'Mulai' })).toHaveCount(0);
 });

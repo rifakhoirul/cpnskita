@@ -90,7 +90,7 @@ for (const vp of VIEWPORTS) {
     expect(noteBox.x + noteBox.width).toBeLessThanOrEqual(vp.width + 1);
 
     // Catatan privasi: line-height <= 1.7, tanpa "browser-" terpotong, Detail membuka paragraf
-    const noteP = await p.locator('.privacy-note-body > span').evaluate((el) => {
+    const noteP = await p.locator('.note-text > p').evaluate((el) => {
       const cs = getComputedStyle(el);
       return { lh: cs.lineHeight, fs: cs.fontSize, text: el.textContent };
     });
@@ -118,7 +118,7 @@ for (const vp of VIEWPORTS) {
     }
 
     // Gaya disclosure-link seragam antar halaman
-    const home = await p.locator('.privacy-note-body > span > a.disclosure-link').evaluate((el) => {
+    const home = await p.locator('.note-text > p > a').evaluate((el) => {
       const cs = getComputedStyle(el);
       return { color: cs.color, td: cs.textDecorationLine, fs: cs.fontSize, fw: cs.fontWeight };
     });

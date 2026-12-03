@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://cpns.cvkita.id/">
   <meta property="og:locale" content="id_ID">
   <link rel="canonical" href="https://cpns.cvkita.id/">
-  <link rel="stylesheet" href="css/styles.css?v=30">
+  <link rel="stylesheet" href="css/styles.css?v=31">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -171,15 +171,17 @@
 }
 </script>
 
-<!-- CP-022: catatan privasi rata kiri dalam container, tanpa kotak -->
-<div class="privacy-note" id="privacy-local-notice">
-  <svg class="privacy-lock" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-  <div class="privacy-note-body">
-    <span>Pencarian formasi, checklist, dan tryout diproses di&nbsp;browser&nbsp;kamu. Audit Berkas mengirim teks ke AI hanya setelah kamu setuju — lihat <a class="disclosure-link" href="privacy.html">Kebijakan Privasi</a>.</span>
-    <details class="privacy-details">
-      <summary class="disclosure-link">Detail <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <div class="privacy-detail-panel"><p>Pencarian formasi, jawaban simulasi tryout, pembacaan PDF, dan progres checklist semuanya berjalan lokal di perangkatmu — tidak ada isian yang dikirim ke server kami. Untuk Audit Berkas, teks berkas hanya dikirim ke layanan AI setelah kamu mencentang persetujuan UU PDP, dan teks itu tidak kami simpan di database. Rinciannya ada di <a class="disclosure-link" href="privacy.html">halaman Kebijakan Privasi</a>.</p></div>
-    </details>
+<!-- CP-023: catatan privasi komponen .note -->
+<div class="note privacy-note" id="privacy-local-notice">
+  <div class="note-body">
+    <svg class="privacy-lock" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <div class="note-text">
+      <p>Pencarian formasi, checklist, dan tryout diproses di&nbsp;browser&nbsp;kamu. Audit Berkas mengirim teks ke AI hanya setelah kamu setuju — lihat <a href="privacy.html">Kebijakan Privasi</a>.</p>
+      <details class="privacy-details">
+        <summary class="disclosure-link">Detail <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="privacy-detail-panel"><p>Pencarian formasi, jawaban simulasi tryout, pembacaan PDF, dan progres checklist semuanya berjalan lokal di perangkatmu — tidak ada isian yang dikirim ke server kami. Untuk Audit Berkas, teks berkas hanya dikirim ke layanan AI setelah kamu mencentang persetujuan UU PDP, dan teks itu tidak kami simpan di database. Rinciannya ada di <a href="privacy.html">halaman Kebijakan Privasi</a>.</p></div>
+      </details>
+    </div>
   </div>
 </div>
 </main>

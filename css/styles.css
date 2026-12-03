@@ -100,7 +100,7 @@ main { max-width: 720px; margin: 0 auto; padding: 16px; }
 .card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   padding: 16px;
   margin: 16px 0;
   /* tanpa double-border: bayangan tipis saja */
@@ -192,23 +192,32 @@ main { max-width: 720px; margin: 0 auto; padding: 16px; }
 .toggle-row span { font-weight: 600; }
 
 /* ---------- Notice / badge ---------- */
-.notice {
-  border-radius: var(--radius);
+/* CP-023: satu komponen catatan (dipakai .notice & .note di semua halaman) */
+.notice, .note {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: var(--radius-lg);
   padding: 12px 14px;
-  font-size: 0.9rem;
+  font-size: 14px;
+  line-height: 1.5;
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   color: var(--color-text-secondary);
   margin: 16px 0;
 }
-#privacy-local-notice {
+.notice.note, .note.note {
   background: var(--color-primary-soft);
   border-color: var(--color-primary);
 }
-#privacy-ai-notice {
-  background: var(--color-primary-soft);
-  border-color: var(--color-warning);
-}
+#privacy-ai-notice { border-color: var(--color-warning); }
+.note-body { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; }
+.note-text > p { margin: 0; }
+.note-text a { display: inline; color: var(--accent); font-weight: 600; text-decoration: none; }
+.note-text a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.privacy-lock { color: var(--accent); margin-top: 2px; }
+.privacy-details { margin-top: 4px; }
+.privacy-details summary.disclosure-link { display: block; padding: 10px 0; min-height: 44px; }
 .badge {
   display: inline-block;
   padding: 4px 10px;
@@ -1379,15 +1388,12 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
 /* Kartu ringkas Paket Penuh */
 /* CP-018-A: gaya kartu ringkas Paket Penuh dihapus (kartu tidak ada lagi di beranda) */
 
-/* Privasi ringkas */
-.privacy-note { display: flex; gap: 10px; margin: 24px 0 0; padding: 0; border: 0; background: none; font-size: 13.5px; line-height: 1.5; color: var(--color-text-secondary); max-width: 70ch; }
-.privacy-lock { flex-shrink: 0; margin-top: 2px; color: var(--accent); }
-.privacy-note-body > span { display: inline; }
+/* Privasi ringkas — komponen .note (CP-023) */
+.privacy-note { margin: 24px 0 0; }
 .privacy-details summary { list-style: none; -webkit-tap-highlight-color: transparent; }
 .privacy-details summary::-webkit-details-marker { display: none; }
-.privacy-details summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-.privacy-detail-panel { padding: 4px 0 0; max-width: 65ch; }
-.privacy-detail-panel p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; }
+.privacy-detail-panel { padding: 0 0 8px; }
+.privacy-detail-panel p { margin: 0; max-width: 65ch; }
 
 @media (min-width: 720px) {
   .feature-list { gap: 10px; }
@@ -2210,8 +2216,8 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
 .faq-item summary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 6px; }
 .faq-caret { flex-shrink: 0; display: inline-flex; color: var(--color-text-secondary); transition: transform 160ms ease; transform-origin: center; }
 .faq-item[open] .faq-caret { transform: rotate(180deg); }
-.faq-answer { padding: 0 0 16px; font-size: 15px; line-height: 1.6; color: var(--color-text-secondary); max-width: 65ch; }
-.faq-answer p { margin: 0 0 8px; }
+.faq-answer { padding: 0 0 16px; font-size: 15px; line-height: 1.6; color: var(--color-text-secondary); }
+.faq-answer p { margin: 0 0 8px; max-width: 65ch; }
 .faq-answer p:last-child { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   .faq-caret { transition: none; }
