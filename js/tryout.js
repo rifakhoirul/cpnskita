@@ -103,6 +103,8 @@
       } catch (e) { /* storage tidak tersedia: kartu tetap disembunyikan */ }
       var isPro = !!(lic && LIC_RE.test(lic));
       card.hidden = !(done && !isPro);
+      var price = card.querySelector('.pro-offer-price');
+      if (price && !price.firstChild) price.insertBefore(document.createTextNode('Rp 29.000 '), price.firstChild.nextSibling);
     }
 
     /* ---------------- render(): satu fungsi, semua tampilan dari state ---------------- */
