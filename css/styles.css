@@ -527,7 +527,7 @@ input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; }
   display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px;
   width: 100%; align-items: stretch;
 }
-.pagination-mobile .pagination-btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; }
+.pagination-mobile .pagination-btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
 .pagination-mobile .pagination-side:first-child { grid-column: 1; }
 .pagination-mobile .pagination-status { grid-column: 2; justify-self: center; white-space: nowrap; }
 .pagination-mobile .pagination-side:last-child { grid-column: 3; }
