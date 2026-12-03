@@ -536,10 +536,13 @@ input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; }
   background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600;
 }
 .pagination-status {
-  min-height: 44px; padding: 8px 12px; border: none; background: none;
-  font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums;
-  text-decoration: underline dotted; cursor: pointer;
+  min-height: 44px; padding: 8px 12px; border: 1px solid var(--line, #CBD5E1);
+  border-radius: 10px; background: #fff; font-size: 15px; color: var(--ink);
+  font-variant-numeric: tabular-nums; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
 }
+.pagination-status-chev { color: var(--accent); }
+
 .pagination-jump { display: inline-flex; gap: 8px; align-items: center; }
 .pagination-jump[hidden] { display: none; }
 .pagination-jump input {
@@ -1112,13 +1115,6 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
 .formasi-sheet-foot .btn { flex: 1; min-height: 44px; }
 
 /* Info ringkasan + empty state */
-.formasi-info-line { margin: 4px 0 8px; color: var(--color-text-secondary); font-size: 0.85rem; }
-.formasi-info-toggle {
-  min-height: 44px; border: none; background: none; color: var(--accent);
-  font-weight: 600; cursor: pointer; padding: 0 4px;
-}
-.formasi-info-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
-.formasi-info-detail { color: var(--color-text-secondary); font-size: 0.85rem; margin: 0 0 8px; }
 .formasi-empty { text-align: center; padding: 24px 8px; color: var(--color-text-secondary); }
 .formasi-empty .btn { min-height: 44px; margin: 8px 0; }
 .formasi-empty-link a { color: var(--accent); }
@@ -1957,13 +1953,6 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
 .formasi-sheet-foot .btn { flex: 1; min-height: 44px; }
 
 /* Info ringkasan + empty state */
-.formasi-info-line { margin: 4px 0 8px; color: var(--color-text-secondary); font-size: 0.85rem; }
-.formasi-info-toggle {
-  min-height: 44px; border: none; background: none; color: var(--accent);
-  font-weight: 600; cursor: pointer; padding: 0 4px;
-}
-.formasi-info-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
-.formasi-info-detail { color: var(--color-text-secondary); font-size: 0.85rem; margin: 0 0 8px; }
 .formasi-empty { text-align: center; padding: 24px 8px; color: var(--color-text-secondary); }
 .formasi-empty .btn { min-height: 44px; margin: 8px 0; }
 .formasi-empty-link a { color: var(--accent); }

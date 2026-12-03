@@ -410,7 +410,8 @@
     html.push('<div class="pagination-mobile">');
     html.push(btn('‹ Sebelumnya', page - 1, { disabled: page <= 1, aria: 'Halaman sebelumnya' }));
     html.push('<button type="button" class="pagination-status" id="formasi-page-status"' +
-      ' aria-label="Loncat ke halaman" aria-expanded="false">Hal ' + page + ' dari ' + totalPages + '</button>');
+      ' aria-label="Loncat ke halaman" aria-haspopup="dialog" aria-expanded="false">Hal ' + page +
+      ' dari ' + totalPages + ' <span class="pagination-status-chev" aria-hidden="true">\u25BE</span></button>');
     html.push(btn('Berikutnya ›', page + 1, { disabled: page >= totalPages, aria: 'Halaman berikutnya' }));
     html.push('<span class="pagination-jump" id="formasi-jump-wrap" hidden>' +
       '<label for="formasi-jump-input" class="visually-hidden">Loncat ke halaman</label>' +
@@ -590,6 +591,8 @@
         var jump = document.getElementById('formasi-jump-wrap');
         if (jump.hidden) {
           jump.hidden = false;
+      var st = document.getElementById('formasi-page-status');
+      if (st) st.setAttribute('aria-expanded', 'true');
           t.setAttribute('aria-expanded', 'true');
           var inp = document.getElementById('formasi-jump-input');
           if (inp) inp.focus();
@@ -715,9 +718,14 @@
     var insts = {};
     for (var i = 0; i < fs.length; i++) insts[fs[i].instansi] = true;
     var meta = (data && data._meta) || {};
+    var instsList = [];
+    for (var i = 0; i < fs.length; i++) {
+      if (instsList.indexOf(fs[i].instansi) === -1) instsList.push(fs[i].instansi);
+    }
     return {
       entries: fs.length,
-      instansiCount: Object.keys(insts).length,
+      instansiCount: instsList.length,
+      instansiList: instsList,
       dateText: fmtTanggalIDCp011(meta.dibuat || meta.tanggal || meta.tanggal_diperbarui || '')
     };
   }
@@ -824,10 +832,18 @@
 
   function renderFormasiInfo(data) {
     var stats = computeFormasiStats(data);
-    var stEl = document.getElementById('formasi-info-stats');
+    var stEl = document.getElementById('formasi-sample-stats');
     var upEl = document.getElementById('formasi-updated');
-    if (stEl) stEl.textContent = formatFormasiInfoText(stats);
-    if (upEl) upEl.textContent = 'Data formasi disusun: ' + stats.dateText;
+    var cntEl = document.getElementById('formasi-instansi-count');
+    var listEl = document.getElementById('formasi-instansi-list');
+    if (stEl) stEl.textContent = '(' + formatFormasiInfoText(stats) + ')';
+    if (upEl) upEl.textContent = 'Data formasi disusun: ' + stats.dateText + '.';
+    if (cntEl) cntEl.textContent = stats.instansiCount + ' instansi';
+    if (listEl) {
+      var li = [];
+      for (var i = 0; i < stats.instansiList.length; i++) li.push('<li>' + esc(stats.instansiList[i]) + '</li>');
+      listEl.innerHTML = li.join('');
+    }
   }
 
   function buildFormasiSheetControls() {
@@ -1050,17 +1066,6 @@
         ev.preventDefault(); first.focus();
       }
     });
-    var infoBtn = document.getElementById('formasi-info-toggle');
-    if (infoBtn) {
-      if (infoBtn) infoBtn.addEventListener('click', function () {
-        var det = document.getElementById('formasi-info-detail');
-        if (!det) return;
-        var willOpen = det.hidden;
-        det.hidden = !willOpen;
-        infoBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-        infoBtn.textContent = willOpen ? 'Detail \u25B4' : 'Detail \u25BE';
-      });
-    }
     var listEl = document.getElementById('formasi-result-list');
     if (listEl) {
       if (listEl) if (listEl) listEl.addEventListener('click', function (ev) {

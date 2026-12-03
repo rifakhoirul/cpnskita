@@ -158,11 +158,11 @@ test.describe('focus mode CP-010 (375x667)', () => {
 
   test('kepanjangan CAT/SKD/TWK/TIU/TKP muncul di halaman', async ({ page }) => {
     await page.goto('tryout.html', { waitUntil: 'load' });
-    await expect(page.locator('h1 abbr[title="Computer Assisted Test"]')).toHaveText('CAT');
-    await expect(page.locator('h1 abbr[title="Seleksi Kompetensi Dasar"]')).toHaveText('SKD');
-    await expect(page.locator('#tryout-intro abbr[title="Tes Wawasan Kebangsaan"]')).toHaveCount(1);
-    await expect(page.locator('#tryout-intro abbr[title="Tes Intelegensia Umum"]')).toHaveCount(1);
-    await expect(page.locator('#tryout-intro abbr[title="Tes Karakteristik Pribadi"]')).toHaveCount(1);
+    await expect(page.locator('h1')).toContainText('Computer Assisted Test');
+    await expect(page.locator('h1')).toContainText('Seleksi Kompetensi Dasar');
+    await expect(page.locator('#tryout-intro')).toContainText('Tes Wawasan Kebangsaan');
+    await expect(page.locator('#tryout-intro')).toContainText('Tes Intelegensia Umum');
+    await expect(page.locator('#tryout-intro')).toContainText('Tes Karakteristik Pribadi');
     const ov = await page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(ov).toBeLessThanOrEqual(0);

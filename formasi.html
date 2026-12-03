@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://cpns.cvkita.id/formasi.html">
   <meta property="og:locale" content="id_ID">
   <link rel="canonical" href="https://cpns.cvkita.id/formasi.html">
-  <link rel="stylesheet" href="css/styles.css?v=29">
+  <link rel="stylesheet" href="css/styles.css?v=30">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -121,27 +121,36 @@
 <div id="formasi-result-list"></div>
 <nav id="formasi-pagination" class="pagination" aria-label="Navigasi halaman hasil formasi" hidden></nav>
 
-<div class="formasi-info" id="formasi-info" style="margin-top:12px;">
-  <button type="button" class="disc-btn" id="formasi-info-toggle" aria-expanded="false" aria-controls="formasi-info-detail">
-    <span id="formasi-info-stats">90 entri dari 10 instansi</span> <span aria-hidden="true">▾</span>
-  </button>
-  <div class="disc-panel" id="formasi-info-detail" hidden>
-    <p>Total <strong id="formasi-updated">1 Des 2026</strong></p>
-    <p>Data bersumber dari pengumuman resmi formasi CPNS 2026.</p>
+<div class="note formasi-sample-note" id="formasi-sample-note">
+  <div class="note-body">
+    <svg class="note-ico" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1.1" fill="currentColor"/></svg>
+    <div class="note-text">
+      <p>Contoh sebagian formasi <span id="formasi-sample-stats"></span> — daftar lengkap di <a href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">sscasn.bkn.go.id</a>.</p>
+      <details class="privacy-details">
+        <summary class="disclosure-link">Tentang data ini <svg class="disc-chev" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="privacy-detail-panel">
+          <p id="formasi-updated">Memuat…</p>
+          <p>Disusun dari pengumuman formasi resmi tiap instansi (lampiran rincian jabatan dan kualifikasi); sumber tiap entri tertera di kartu.</p>
+          <p>Bukan daftar lengkap: cek daftar resmi di <a href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">sscasn.bkn.go.id</a>.</p>
+          <p>Instansi yang tercakup (<span id="formasi-instansi-count"></span>):</p>
+          <ul id="formasi-instansi-list" class="formasi-instansi-list"></ul>
+          <p>Kuota dan syarat bisa berubah; ikuti pengumuman instansi.</p>
+        </div>
+      </details>
+    </div>
   </div>
 </div>
 
 <!-- CP-018-B: FAQ dipindah ke index.html#faq -->
 </main>
 
-<footer id="app-footer">
-  <p><a href="index.html#faq">FAQ</a> · <a href="index.html#istilah">Istilah</a> · <a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a></p>
-</footer>
+<footer id="app-footer"></footer>
 
 
 <script src="js/cpns-engine.js?v=4"></script>
-<script src="js/app.js?v=15"></script>
+<script src="js/app.js?v=16"></script>
 <script src="js/checklist.js?v=2"></script>
 
+<script src="js/footer.js?v=1" defer></script>
 </body>
 </html>

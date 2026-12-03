@@ -110,10 +110,10 @@ test.describe('[375px] CP-011 pencari formasi mobile-first', () => {
 
   test('ringkasan hasil: jumlah entri/instansi dari data + tanggal diupdate', async ({ page }) => {
     await gotoBeranda(page);
-    await expect(page.locator('#formasi-info-stats')).toHaveText(/90 entri dari 10 instansi/);
+    await expect(page.locator('#formasi-sample-stats')).toHaveText(/\(90 entri dari 10 instansi\)/);
     await expect(page.locator('#formasi-updated')).toContainText(/1 Des 2026/);
-    await page.click('#formasi-info-toggle');
-    await expect(page.locator('#formasi-info-detail')).toBeVisible();
+    await page.click('.privacy-details summary');
+    await expect(page.locator('.privacy-detail-panel')).toBeVisible();
   });
 
   test('state URL terjaga: reload ?q&jenjang&instansi&str&sort memulihkan chip aktif', async ({ page }) => {
