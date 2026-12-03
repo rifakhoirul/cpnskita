@@ -123,12 +123,14 @@ main { max-width: 720px; margin: 0 auto; padding: 16px; }
   font-size: 0.95rem;
 }
 
-/* CP-016: tautan sumber mengalir inline — tanpa blok 44px yang membuat celah */
+/* CP-016: tautan sumber mengalir inline — tanpa celah, tap target tetap >=44px */
 #countdown-source-link {
-  display: inline;
-  padding: 6px 4px;
-  margin: -6px -4px;
-  line-height: normal;
+  display: inline-block;
+  min-height: 44px;
+  padding: 13px 4px;
+  margin: -13px -4px;
+  vertical-align: middle;
+  line-height: 1.4;
 }
 
 .btn:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
