@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://cpns.cvkita.id/">
   <meta property="og:locale" content="id_ID">
   <link rel="canonical" href="https://cpns.cvkita.id/">
-  <link rel="stylesheet" href="css/styles.css?v=24">
+  <link rel="stylesheet" href="css/styles.css?v=25">
 </head>
 <body class="home">
 
@@ -122,6 +122,32 @@
 <p class="notice privacy-brief" id="privacy-local-notice">
   <strong>Privasi:</strong> semua fitur gratis diproses sepenuhnya di browser-mu — datamu tidak dikirim ke server kami. <a href="privacy.html">Detail ▾</a>
 </p>
+
+<!-- CP-017: istilah penting — satu pengungkap native details, tanpa JS -->
+<section class="card istilah-card" id="istilah">
+  <h2>Istilah penting CPNS</h2>
+  <details class="istilah-details">
+    <summary>Istilah penting <span class="istilah-caret" aria-hidden="true">▾</span></summary>
+    <dl class="istilah-dl">
+      <div class="istilah-entry"><dt><strong>CPNS</strong> — Calon Pegawai Negeri Sipil</dt></div>
+      <div class="istilah-entry"><dt><strong>CASN</strong> — Calon Aparatur Sipil Negara</dt><dd>mencakup CPNS dan PPPK</dd></div>
+      <div class="istilah-entry"><dt><strong>SSCASN</strong> — Sistem Seleksi Calon Aparatur Sipil Negara</dt><dd>portal pendaftaran resmi sscasn.bkn.go.id</dd></div>
+      <div class="istilah-entry"><dt><strong>BKN</strong> — Badan Kepegawaian Negara</dt></div>
+      <div class="istilah-entry"><dt><strong>KemenPANRB</strong> — Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi</dt></div>
+      <div class="istilah-entry"><dt><strong>SKD</strong> — Seleksi Kompetensi Dasar</dt><dd>tahap ujian CAT berisi TWK, TIU, TKP; 110 soal</dd></div>
+      <div class="istilah-entry"><dt><strong>SKB</strong> — Seleksi Kompetensi Bidang</dt><dd>tahap lanjutan sesuai bidang jabatan</dd></div>
+      <div class="istilah-entry"><dt><strong>TWK</strong> — Tes Wawasan Kebangsaan</dt><dd>30 soal</dd></div>
+      <div class="istilah-entry"><dt><strong>TIU</strong> — Tes Intelegensia Umum</dt><dd>35 soal</dd></div>
+      <div class="istilah-entry"><dt><strong>TKP</strong> — Tes Karakteristik Pribadi</dt><dd>45 soal</dd></div>
+      <div class="istilah-entry"><dt><strong>CAT</strong> — Computer Assisted Test</dt><dd>ujian berbasis komputer</dd></div>
+      <div class="istilah-entry"><dt><strong>TMS</strong> — Tidak Memenuhi Syarat</dt><dd>dinyatakan gugur di seleksi administrasi</dd></div>
+      <div class="istilah-entry"><dt><strong>STR</strong> — Surat Tanda Registrasi</dt><dd>syarat sebagian formasi tenaga kesehatan</dd></div>
+      <div class="istilah-entry"><dt><strong>IPK</strong> — Indeks Prestasi Kumulatif</dt></div>
+      <div class="istilah-entry"><dt><strong>NIK</strong> — Nomor Induk Kependudukan</dt></div>
+      <div class="istilah-entry"><dt><strong>JDIH</strong> — Jaringan Dokumentasi dan Informasi Hukum</dt></div>
+    </dl>
+  </details>
+</section>
 </main>
 
 
@@ -133,12 +159,25 @@
 <footer id="app-footer">
   <p>CPNS Kita — alat bantu persiapan CPNS (Calon Pegawai Negeri Sipil) 2026. Independen, bukan bagian dari BKN (Badan Kepegawaian Negara)/SSCASN (Sistem Seleksi Calon Aparatur Sipil Negara)/KemenPANRB (Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi).</p>
   <p>Bantuan &amp; pertanyaan: <a href="mailto:kode@cvkita.id">kode@cvkita.id</a></p>
-  <p><a href="paket.html">Paket</a> · <a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
+  <p><a href="index.html#istilah">Istilah</a> · <a href="paket.html">Paket</a> · <a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
 </footer>
 
 <script src="js/cpns-engine.js?v=4"></script>
-<script src="js/app.js?v=13"></script>
+<script src="js/app.js?v=14"></script>
 <script src="js/checklist.js?v=2"></script>
+<script>
+// CP-017: buka pengungkap istilah saat datang dari tautan #istilah (bukan handler toggle)
+(function () {
+  function openIstilah() {
+    if (location.hash === '#istilah') {
+      var d = document.querySelector('#istilah details');
+      if (d) d.open = true;
+    }
+  }
+  window.addEventListener('hashchange', openIstilah);
+  openIstilah();
+})();
+</script>
 
   <script>
   // Redirect anchor lama (pre-CP-014) ke halaman fitur masing-masing
