@@ -1363,15 +1363,7 @@ body.exam-focus .breakdown-row.exam-controls { border-bottom: none; }
 .chk-mini-fill { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
 
 /* Kartu ringkas Paket Penuh */
-.paket-summary-card {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  margin-top: 12px; padding: 12px 14px;
-  background: var(--color-primary-soft); border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg); color: var(--ink); text-decoration: none;
-}
-.paket-summary-text { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
-.paket-summary-text span { font-size: 12px; color: var(--color-text-secondary); }
-.paket-summary-cta { flex-shrink: 0; font-size: 13px; font-weight: 800; color: var(--color-primary); white-space: nowrap; }
+/* CP-018-A: gaya kartu ringkas Paket Penuh dihapus (kartu tidak ada lagi di beranda) */
 
 /* Privasi ringkas */
 .privacy-brief { margin-top: 12px; }
