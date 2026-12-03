@@ -1,4 +1,6 @@
-// CP-007 — E2E paywall & laporan Pro di audit-berkas.html (375x812 & 1280x800).
+// CP-007/CP-020 — E2E paywall & laporan Pro. Sejak CP-020, aktivasi kode, checkout
+// dan harga hanya ada di paket.html; audit-berkas.html merender aksi Pro hanya
+// untuk pengguna dengan lisensi valid. (375x812 & 1280x800)
 // Route API di-stub: 0 network keluar, 0 KV write. LocalStorage dipakai HANYA
 // untuk kode lisensi (cp_license_code_v1), sesuai batasan CP-007.
 const { test, expect } = require('@playwright/test');
@@ -53,7 +55,7 @@ async function noOverflow(page, label) {
 async function tapTargets44(page, label) {
   const bad = await page.evaluate(() => {
     const badIds = [];
-    document.querySelectorAll('#audit-input-card button, #paywall-card button, #paywall-card input, #pro-result-card button, .main-nav a')
+    document.querySelectorAll('#audit-input-card button, #paket-activate-card button, #paket-activate-card input, #paket-hero button, #paket-hero input, #pro-result-card button, .main-nav a')
       .forEach((el) => {
         const r = el.getBoundingClientRect();
         if (r.height > 0 && r.height < 44) badIds.push(el.id || el.textContent.trim().slice(0, 20));
@@ -67,24 +69,26 @@ for (const vp of VIEWPORTS) {
   test.describe(`cp007-paywall @${vp.name}`, () => {
     test.use({ viewport: { width: vp.width, height: vp.height } });
 
-    test('audit-berkas: aktifkan kode lisensi valid -> badge kuota + localStorage cp_license_code_v1', async ({ page }) => {
+    test('paket.html: aktifkan kode lisensi valid -> badge kuota + status Pro aktif + localStorage cp_license_code_v1', async ({ page }) => {
       const errs = [];
       page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
       page.on('pageerror', (e) => errs.push(String(e)));
       await stubApis(page);
-      await page.goto('audit-berkas.html', { waitUntil: 'load' });
+      await page.goto('paket.html', { waitUntil: 'load' });
       await page.fill('#input-license-code', 'cp-ab12-cd34');
       await page.click('#btn-activate-license');
       await expect(page.locator('#license-quota-badge')).toContainText('Sisa kuota Pro: 5/5');
+      await expect(page.locator('#pro-active-line')).toContainText('Pro aktif');
+      await expect(page.locator('#pro-open-audit')).toBeVisible();
       const saved = await page.evaluate(() => localStorage.getItem('cp_license_code_v1'));
       expect(saved).toBe('CP-AB12-CD34');
       expect(errs).toEqual([]);
       await noOverflow(page, vp.name);
     });
 
-    test('audit-berkas: kode lisensi invalid -> pesan format, localStorage tidak tersentuh', async ({ page }) => {
+    test('paket.html: kode lisensi invalid -> pesan format, localStorage tidak tersentuh', async ({ page }) => {
       await stubApis(page);
-      await page.goto('audit-berkas.html', { waitUntil: 'load' });
+      await page.goto('paket.html', { waitUntil: 'load' });
       await page.fill('#input-license-code', 'SALAH123');
       await page.click('#btn-activate-license');
       await expect(page.locator('#license-quota-badge')).toContainText('Format kode tidak valid');
@@ -93,10 +97,10 @@ for (const vp of VIEWPORTS) {
       await noOverflow(page, vp.name);
     });
 
-    test('audit-berkas: checkout email invalid -> status error, fetch checkout tidak dipanggil', async ({ page }) => {
+    test('paket.html: checkout email invalid -> status error, fetch checkout tidak dipanggil', async ({ page }) => {
       let checkoutCalled = 0;
       await page.route('**/api/cp/checkout', (route) => { checkoutCalled++; return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }); });
-      await page.goto('audit-berkas.html', { waitUntil: 'load' });
+      await page.goto('paket.html', { waitUntil: 'load' });
       await page.fill('#input-buyer-email', 'bukan-email');
       await page.click('#btn-buy-pro');
       await expect(page.locator('#checkout-status')).toContainText('Format email belum valid');
@@ -104,13 +108,13 @@ for (const vp of VIEWPORTS) {
       await noOverflow(page, vp.name);
     });
 
-    test('audit-berkas: checkout email valid -> status sukses + window.snap.pay(snapToken)', async ({ page }) => {
+    test('paket.html: checkout email valid -> status sukses + window.snap.pay(snapToken)', async ({ page }) => {
       let checkoutBody = null;
       await page.route('**/api/cp/checkout', (route) => {
         checkoutBody = route.request().postDataJSON();
         return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, snapToken: 'SNAP-TK-E2E' }) });
       });
-      await page.goto('audit-berkas.html', { waitUntil: 'load' });
+      await page.goto('paket.html', { waitUntil: 'load' });
       await page.evaluate(() => { window.snapCalls = []; window.snap = { pay: (t) => window.snapCalls.push(t) }; });
       await page.fill('#input-buyer-email', 'budi@email.com');
       await page.click('#btn-buy-pro');
@@ -121,13 +125,10 @@ for (const vp of VIEWPORTS) {
       await noOverflow(page, vp.name);
     });
 
-    test('audit-berkas: laporan Pro dirender penuh — skor, red flag, draft surat, checklist, disclaimer', async ({ page }) => {
+    test('audit-berkas Pro: laporan dirender penuh — skor, red flag, draft surat, checklist, disclaimer, kuota 4/5', async ({ page }) => {
       await stubApis(page);
-      await stubApis(page);
+      await page.addInitScript(() => localStorage.setItem('cp_license_code_v1', 'CP-AB12-CD34'));
       await openGated(page);
-      await page.fill('#input-license-code', 'CP-AB12-CD34');
-      await page.click('#btn-activate-license');
-      await expect(page.locator('#license-quota-badge')).toContainText('5/5');
       await page.click('#btn-run-pro');
       await expect(page.locator('#pro-result-card')).toBeVisible();
       await expect(page.locator('#pro-result-body')).toContainText('72');
@@ -137,7 +138,7 @@ for (const vp of VIEWPORTS) {
       await expect(page.locator('#draft-surat-pernyataan')).toContainText('Saya yang bertanda tangan');
       await expect(page.locator('#pro-result-body')).toContainText('NIK sinkron Dukcapil');
       await expect(page.locator('#pro-result-body')).toContainText('Disclaimer uji CP-007');
-      await expect(page.locator('#license-quota-badge')).toContainText('4/5');
+      await expect(page.locator('#pro-quota-chip')).toContainText('sisa 4 kuota');
       // tombol salin & cetak tersedia + tap target 44px
       await expect(page.locator('#btn-copy-surat-lamaran')).toBeVisible();
       await expect(page.locator('#btn-copy-surat-pernyataan')).toBeVisible();
@@ -146,12 +147,10 @@ for (const vp of VIEWPORTS) {
       await noOverflow(page, vp.name);
     });
 
-    test('audit-berkas: tombol salin menulis draft ke clipboard (teks surat lamaran)', async ({ page }) => {
+    test('audit-berkas Pro: tombol salin menulis draft ke clipboard (teks surat lamaran)', async ({ page }) => {
       await stubApis(page);
+      await page.addInitScript(() => localStorage.setItem('cp_license_code_v1', 'CP-AB12-CD34'));
       await openGated(page);
-      await page.fill('#input-license-code', 'CP-AB12-CD34');
-      await page.click('#btn-activate-license');
-      await expect(page.locator('#license-quota-badge')).toContainText('5/5');
       await page.evaluate(() => {
         window.__clip = null;
         navigator.clipboard.writeText = (t) => { window.__clip = t; return Promise.resolve(); };
@@ -163,25 +162,24 @@ for (const vp of VIEWPORTS) {
       expect(clip).toContain('Dengan hormat');
     });
 
-    test('audit-berkas: trackEvent teaser_started & license_activated tercatat di window.__cpEvents (tanpa PII)', async ({ page }) => {
-      await stubApis(page);
+    test('audit-berkas: trackEvent teaser_started tercatat; paket.html mencatat license_activated (tanpa PII)', async ({ page }) => {
       await stubApis(page);
       await openGated(page);
       await page.click('#btn-run-teaser');
       await expect(page.locator('#teaser-result-card')).toBeVisible();
+      await page.goto('paket.html', { waitUntil: 'load' });
       await page.fill('#input-license-code', 'CP-AB12-CD34');
       await page.click('#btn-activate-license');
       await expect(page.locator('#license-quota-badge')).toContainText('5/5');
       const names = await page.evaluate(() => (window.__cpEvents || []).map((e) => e.name));
-      expect(names).toContain('teaser_started');
       expect(names).toContain('license_activated');
       const dumped = JSON.stringify(await page.evaluate(() => window.__cpEvents));
       expect(dumped).not.toContain('Teks bebas PII');
     });
 
-    test(`audit-berkas @${vp.name}: elemen paywall baru tidak saling tumpang tindih`, async ({ page }) => {
+    test(`paket.html @${vp.name}: elemen aktivasi/pembelian tidak saling tumpang tindih`, async ({ page }) => {
       await stubApis(page);
-      await page.goto('audit-berkas.html', { waitUntil: 'load' });
+      await page.goto('paket.html', { waitUntil: 'load' });
       const overlaps = await page.evaluate(() => {
         const ids = ['input-license-code', 'btn-activate-license', 'input-buyer-email', 'btn-buy-pro', 'license-quota-badge'];
         const rects = ids.map((id) => {

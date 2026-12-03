@@ -12,7 +12,7 @@
   <meta property="og:description" content="Mini Tryout CAT SKD: 30 soal orisinal, timer 27 menit, skor TWK+TIU+TKP, cek kelayakan nilai SKD 2026 sesuai KepmenPANRB 674/2026.">
   <meta property="og:url" content="https://cpns.cvkita.id/tryout.html">
   <meta property="og:locale" content="id_ID">
-  <link rel="stylesheet" href="css/styles.css?v=28">
+  <link rel="stylesheet" href="css/styles.css?v=29">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -56,8 +56,8 @@
 </div>
 
 <main>
-<h1>Simulasi Mini <abbr title="Computer Assisted Test">CAT</abbr> untuk <abbr title="Seleksi Kompetensi Dasar">SKD</abbr></h1>
-<p class="intro-short" id="tryout-intro">30 soal orisinal terinspirasi format CAT SKD — timer 27 menit, skor <abbr title="Tes Wawasan Kebangsaan">TWK</abbr>+<abbr title="Tes Intelegensia Umum">TIU</abbr>+<abbr title="Tes Karakteristik Pribadi">TKP</abbr>. Skor adalah estimasi dari 30 soal, bukan prediksi kelulusan.</p>
+<h1>Simulasi Mini CAT (Computer Assisted Test) untuk SKD (Seleksi Kompetensi Dasar)</h1>
+<p class="intro-short" id="tryout-intro">30 soal orisinal terinspirasi format CAT SKD — timer 27 menit, skor TWK (Tes Wawasan Kebangsaan) + TIU (Tes Intelegensia Umum) + TKP (Tes Karakteristik Pribadi). Skor adalah estimasi dari 30 soal, bukan prediksi kelulusan.</p>
 <button type="button" class="disc-btn" id="btn-intro-more" data-target="tryout-intro-detail" aria-expanded="false" aria-controls="tryout-intro-detail">Selengkapnya &#9662;</button>
 <div class="disc-panel" id="tryout-intro-detail" hidden>
   <p>Navigasi nomor soal, tandai ragu-ragu, dan semua subtes (<abbr title="Tes Wawasan Kebangsaan">TWK</abbr>, <abbr title="Tes Intelegensia Umum">TIU</abbr>, <abbr title="Tes Karakteristik Pribadi">TKP</abbr>) ikut dihitung lalu dikonversi ke skala penuh di hasil. Dikerjakan langsung di browser.</p>
@@ -80,13 +80,8 @@
     <span class="chip">27 menit</span>
     <span class="chip">TWK+TIU+TKP</span>
   </div>
-  <div class="access-row"><span class="label">1 set percobaan</span><span class="badge badge-success">Gratis</span></div>
-  <div class="access-row">
-    <span class="label">Paket penuh — audit berkas AI <strong>5 berkas</strong><br><span class="sub-label">Kuota untuk audit berkas; Mini CAT selalu gratis.</span></span>
-  </div>
-  <div class="access-price">Rp 29.000</div>
+  <div class="access-row"><span class="label">Mini CAT gratis, bisa diulang</span><span class="badge badge-success">Gratis</span></div>
   <button class="btn btn-block" id="btn-start-cat">Mulai Mini CAT</button>
-  <a class="btn btn-ghost btn-block" href="paket.html">Beli akses</a>
 </div>
 
 <div class="card" id="cat-exam-panel" hidden>
@@ -127,10 +122,17 @@
   <button class="btn btn-ghost btn-block" id="btn-retry-cat">Ulangi Mini CAT</button>
 </div>
 
+<!-- CP-020: penawaran CPNS Kita Pro — hanya muncul setelah satu set selesai (lihat tryout.js) -->
+<div class="card pro-offer-card" id="pro-offer-card" hidden>
+  <h3>CPNS Kita Pro</h3>
+  <p class="pro-offer-benefit">Audit berkas lengkap, draft surat, dan strategi SKD (Seleksi Kompetensi Dasar)</p>
+  <p class="pro-offer-price">Rp 29.000 <span class="sub-label">sekali bayar · tanpa langganan</span></p>
+  <a class="btn btn-block" href="paket.html">Lihat CPNS Kita Pro</a>
+</div>
+
 <div class="card" id="calc-skd-panel" hidden>
   <h2>Kalkulator Passing Grade 2026</h2>
-  <p class="notice">Dasar hukum: <a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" rel="noopener"><abbr title="Keputusan Menteri Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi">KepmenPANRB</abbr> No. 674 Tahun 2026</a>, ditetapkan 20 November 2026 (MenPANRB Rini Widyantini), berlaku sejak tanggal ditetapkan (Diktum KEEMPAT). SKD berisi 110 soal: TWK 30, TIU 35, TKP 45; durasi 100 menit (130 menit bagi penyandang disabilitas sensorik netra) — Lampiran I hlm. 18. Nilai maksimal kumulatif 550: TWK 150 · TIU 175 · TKP 225 — Lampiran I hlm. 19. KepmenPANRB 406/2026 (TKP 156) hanya berlaku untuk seleksi sekolah kedinasan, bukan jalur ini.</p>
-  <p class="notice">Batas nilai (Diktum KETIGA → Lampiran II, KepmenPANRB 674/2026): Kebutuhan umum — TWK 65 · TIU 80 · TKP 166. Khusus cum laude &amp; diaspora — kumulatif 311 dengan TIU 85. Khusus disabilitas &amp; putra/putri Papua — kumulatif 286 dengan TIU 60. Olahragawan berprestasi — nilai terendah pelamar kelompok tersebut. (Lampiran II, hlm. 23–24.)</p>
+  <p class="notice">Batas nilai SKD formasi umum (KepmenPANRB 674/2026): TWK 65 · TIU 80 · TKP 166</p>
   <div class="field">
     <label for="input-score-twk">Skor TWK (0–150)</label>
     <input type="number" id="input-score-twk" inputmode="numeric" min="0" max="150" value="0">
@@ -153,6 +155,19 @@
   </div>
   <button class="btn btn-block" id="btn-evaluate-pg">Cek Kelulusan</button>
   <p id="skd-pg-result" class="notice" aria-live="polite"></p>
+  <details class="legal-details">
+    <summary>Dasar hukum &amp; ketentuan &#9662;</summary>
+    <p>KepmenPANRB (Keputusan Menteri PANRB) Nomor 674 Tahun 2026, ditetapkan 20 November 2026 — <a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" rel="noopener">PDF JDIH KemenPANRB</a>. Berlaku sejak tanggal ditetapkan.</p>
+    <div class="legal-table">
+      <div class="legal-row"><span class="legal-group">Umum</span><span class="legal-vals">TWK 65 · TIU 80 · TKP 166</span></div>
+      <div class="legal-row"><span class="legal-group">Cum laude &amp; diaspora</span><span class="legal-vals">Kumulatif 311 dengan TIU 85</span></div>
+      <div class="legal-row"><span class="legal-group">Disabilitas &amp; Papua</span><span class="legal-vals">Kumulatif 286 dengan TIU 60</span></div>
+      <div class="legal-row"><span class="legal-group">Olahragawan berprestasi</span><span class="legal-vals">Nilai terendah pelamar kelompok tersebut</span></div>
+    </div>
+    <p>Format SKD: 110 soal — TWK 30, TIU 35, TKP 45; durasi 100 menit (130 menit bagi penyandang disabilitas sensorik netra). Nilai maksimal kumulatif 550: TWK 150 · TIU 175 · TKP 225.</p>
+    <p class="legal-note">KepmenPANRB 406/2026 (TKP 156) berlaku untuk sekolah kedinasan, bukan CPNS.</p>
+    <p class="legal-refs">Rujukan: Diktum KETIGA &amp; KEEMPAT; Lampiran I hlm. 18–19; Lampiran II hlm. 23–24, KepmenPANRB 674/2026.</p>
+  </details>
   <h3>Cek Kelayakan Memakai Nilai SKD 2024</h3>
   <p>Nilai SKD 2024 bisa dipakai di seleksi 2026 hanya jika semua syarat ini terpenuhi: <strong><abbr title="Nomor Induk Kependudukan">NIK</abbr> sama</strong>, <strong>jenjang pendidikan sama</strong>, <strong>memenuhi nilai ambang batas SKD 2026</strong>, dan <strong>lulus seleksi administrasi</strong>. Peringatan resmi: peserta yang memakai nilai SKD 2024 tidak diperbolehkan mengikuti ujian SKD 2026. Dasar ketentuan: <a href="https://jdih.menpan.go.id" rel="noopener">KepmenPANRB No. 674 Tahun 2026 (<abbr title="Jaringan Dokumentasi dan Informasi Hukum">JDIH</abbr> KemenPANRB)</a>.</p>
   <div id="skd-2024-check">
@@ -207,11 +222,11 @@
 <footer id="app-footer">
   <p>CPNS Kita — alat bantu persiapan CPNS (Calon Pegawai Negeri Sipil) 2026. Independen, bukan bagian dari BKN (Badan Kepegawaian Negara)/SSCASN (Sistem Seleksi Calon Aparatur Sipil Negara)/KemenPANRB (Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi).</p>
   <p>Bantuan &amp; pertanyaan: <a href="mailto:kode@cvkita.id">kode@cvkita.id</a></p>
-  <p><a href="index.html#faq">FAQ</a> · <a href="index.html#istilah">Istilah</a> · <a href="paket.html">Paket</a> · <a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
+  <p><a href="index.html#faq">FAQ</a> · <a href="index.html#istilah">Istilah</a> · <a href="paket.html">CPNS Kita Pro</a> · <a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
 </footer>
 <!-- CP-010: bottom tab bar untuk mobile -->
 
 <script src="js/cpns-engine.js?v=4"></script>
-<script src="js/tryout.js?v=4"></script>
+<script src="js/tryout.js?v=6"></script>
 </body>
 </html>

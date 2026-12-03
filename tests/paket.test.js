@@ -38,15 +38,15 @@ describe('CP-013 teks manfaat dari konfigurasi kuota', () => {
 });
 
 describe('CP-013 aria-label tombol beli dari konfigurasi harga', () => {
-  test('29000 → "Beli Paket Penuh seharga 29 ribu rupiah"', () => {
-    expect(buildBuyAriaLabel()).toBe('Beli Paket Penuh seharga 29 ribu rupiah');
+  test('29000 → "Beli CPNS Kita Pro seharga 29 ribu rupiah"', () => {
+    expect(buildBuyAriaLabel()).toBe('Beli CPNS Kita Pro seharga 29 ribu rupiah');
   });
 });
 
 describe('CP-013 metode bayar & alur (dari kode, tidak mengarang)', () => {
-  test('penyedia pembayaran Midtrans; beli & aktivasi ke alur lama audit-berkas.html#paywall-card', () => {
+  test('penyedia pembayaran Midtrans; kartu harga beranda & aktivasi menaut ke paket.html (CP-020)', () => {
     expect(PAKET.paymentProvider).toBe('Midtrans');
-    expect(PAKET.buyHref).toBe('audit-berkas.html#paywall-card');
-    expect(PAKET.activateHref).toBe('audit-berkas.html#paywall-card');
+    expect(PAKET.buyHref).toBe('paket.html');
+    expect(PAKET.activateHref).toBe('paket.html');
   });
 });

@@ -1,13 +1,17 @@
-// CP-005 — Playwright E2E audit-berkas.html (375x812 & 1280x800), mock api.cvkita.id/api/cp/*.
+// CP-005/CP-020 — Playwright E2E audit-berkas.html (375x812 & 1280x800), mock api.cvkita.id/api/cp/*.
+// CP-020: audit-berkas.html TIDAK lagi memuat blok Pro (harga/kode/aktivasi) — itu pindah ke paket.html.
+// Tombol Audit Penuh (#btn-run-pro) hanya dirender untuk pengguna Pro (lisensi valid di localStorage).
 const { test, expect } = require('@playwright/test');
 
 const REQUIRED_IDS = [
   'pdf-dropzone', 'input-pdf-file', 'textarea-doc-text', 'input-target-instansi',
   'input-opt-twk', 'input-opt-tiu', 'input-opt-tkp', 'btn-mask-pii',
-  'checkbox-pdp-consent', 'btn-run-teaser', 'btn-run-pro',
-  'teaser-result-card', 'pro-result-card', 'paywall-card', 'input-license-code',
-  'btn-activate-license', 'btn-buy-pro', 'license-quota-badge', 'privacy-ai-notice',
+  'checkbox-pdp-consent', 'btn-run-teaser',
+  'teaser-result-card', 'pro-result-card', 'privacy-ai-notice',
 ];
+
+// ID yang TIDAK boleh ada di audit-berkas.html (pindah ke paket.html)
+const FORBIDDEN_ON_AUDIT = ['paywall-card', 'input-license-code', 'btn-activate-license', 'btn-buy-pro', 'license-quota-badge'];
 
 const SAMPLE_TEXT = 'Surat pernyataan bermaterai. Saya, NIK 3204010101900001, email budi@mail.com, HP 081234567890, menyatakan seluruh data lamaran CPNS 2026 benar dan dapat dipertanggungjawabkan.';
 
@@ -48,39 +52,44 @@ async function fillConsentedText(page) {
   await page.fill('#textarea-doc-text', SAMPLE_TEXT);
   await page.check('#checkbox-pdp-consent');
   await expect(page.locator('#btn-run-teaser')).toBeEnabled();
-  await expect(page.locator('#btn-run-pro')).toBeEnabled();
 }
 
 test.describe('analyzer CP-005 (375x812)', () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
-  test('(struktur) 19 ID wajib ada + <label for> textarea/instansi/lisensi', async ({ page }) => {
+  test('(struktur) ID wajib ada, blok Pro TIDAK ada di audit-berkas.html', async ({ page }) => {
     await mockApi(page);
     await page.goto('audit-berkas.html', { waitUntil: 'load' });
     for (const id of REQUIRED_IDS) {
       await expect(page.locator(`#${id}`), `#${id}`).toHaveCount(1);
     }
-    for (const id of ['textarea-doc-text', 'input-target-instansi', 'input-license-code']) {
+    for (const id of FORBIDDEN_ON_AUDIT) {
+      await expect(page.locator(`#${id}`), `#${id} harus tidak ada (CP-020)`).toHaveCount(0);
+    }
+    // Non-Pro: tombol audit penuh TIDAK dirender di DOM
+    await expect(page.locator('#btn-run-pro')).toHaveCount(0);
+    await expect(page.locator('#pro-quota-chip')).toHaveCount(0);
+    await expect(page.locator('text=29.000')).toHaveCount(0);
+    await expect(page.locator('text=Aktifkan Kode')).toHaveCount(0);
+    for (const id of ['textarea-doc-text', 'input-target-instansi']) {
       const labelFor = await page.locator(`label[for="${id}"]`).count();
       expect(labelFor, `label[for=${id}]`).toBeGreaterThanOrEqual(1);
     }
     await expect(page.locator('#teaser-result-card')).toBeHidden();
     await expect(page.locator('#pro-result-card')).toBeHidden();
-    await expect(page.locator('#paywall-card')).toContainText('CPNS Kita Pro');
   });
 
   test('gate consent real-time: disabled → centang + teks >=30 → enabled; uncheck → disabled lagi', async ({ page }) => {
     await mockApi(page);
     await page.goto('audit-berkas.html', { waitUntil: 'load' });
     await expect(page.locator('#btn-run-teaser')).toBeDisabled();
-    await expect(page.locator('#btn-run-pro')).toBeDisabled();
     await page.fill('#textarea-doc-text', 'terlalu pendek');
     await page.check('#checkbox-pdp-consent');
     await expect(page.locator('#btn-run-teaser')).toBeDisabled(); // teks <30
     await page.fill('#textarea-doc-text', SAMPLE_TEXT);
     await expect(page.locator('#btn-run-teaser')).toBeEnabled();
     await page.uncheck('#checkbox-pdp-consent');
-    await expect(page.locator('#btn-run-pro')).toBeDisabled();
+    await expect(page.locator('#btn-run-teaser')).toBeDisabled();
   });
 
   test('btn-mask-pii menyamarkan PII di textarea', async ({ page }) => {
@@ -111,52 +120,51 @@ test.describe('analyzer CP-005 (375x812)', () => {
     expect(body).not.toContain('poin ke-4');
   });
 
-  test('runProAnalysis tanpa lisensi → fokus ke #paywall-card, tanpa POST analyze', async ({ page }) => {
+  test('Pro (lisensi valid): #btn-run-pro dirender dengan chip kuota, POST analyze jalan', async ({ page }) => {
     const posts = [];
-    const page2 = page;
-    await mockApi(page2);
-    page2.on('request', (r) => { if (r.url().includes('analyze-audit')) posts.push(r.url()); });
-    await page2.goto('audit-berkas.html', { waitUntil: 'load' });
-    await fillConsentedText(page2);
-    await page2.click('#btn-run-pro');
-    await expect(page2.locator('#input-license-code')).toBeFocused();
-    const cardVisible = await page2.locator('#paywall-card').isVisible();
-    expect(cardVisible).toBe(true);
-    expect(posts).toEqual([]);
-  });
-
-  test('lisensi CP-AB12-CD34 tersimpan ke cp_license_code_v1, teks berkas TIDAK tersimpan', async ({ page }) => {
     await mockApi(page);
+    await page.addInitScript(() => localStorage.setItem('cp_license_code_v1', 'CP-AB12-CD34'));
+    page.on('request', (r) => { if (r.url().includes('analyze-audit')) posts.push(r.url()); });
     await page.goto('audit-berkas.html', { waitUntil: 'load' });
     await fillConsentedText(page);
+    await expect(page.locator('#btn-run-pro')).toBeVisible();
+    await expect(page.locator('#btn-run-pro')).toHaveText('Audit Penuh');
+    await expect(page.locator('#pro-quota-chip')).toContainText('sisa 5 kuota');
+    await page.click('#btn-run-pro');
+    await expect(page.locator('#pro-result-card')).toBeVisible();
+    await expect(page.locator('#pro-result-card')).toContainText('Audit penuh');
+    expect(posts.length).toBe(1);
+  });
+
+  test('lisensi CP-AB12-CD34 tersimpan ke cp_license_code_v1 (aktivasi di paket.html), teks berkas TIDAK tersimpan', async ({ page }) => {
+    await mockApi(page);
+    await page.goto('paket.html', { waitUntil: 'load' });
     await page.fill('#input-license-code', 'CP-AB12-CD34');
     await page.click('#btn-activate-license');
     await expect(page.locator('#license-quota-badge')).toContainText(/kuota/i);
     await expect.poll(() => page.evaluate(() => localStorage.getItem('cp_license_code_v1')), { timeout: 10000 }).toBe('CP-AB12-CD34');
-    const stored = 'CP-AB12-CD34';
+    // status Pro aktif + tombol buka audit
+    await expect(page.locator('#pro-active-line')).toContainText('Pro aktif');
+    await expect(page.locator('#pro-open-audit')).toBeVisible();
+    // kembali ke audit: tombol Pro tampil
+    await page.goto('audit-berkas.html', { waitUntil: 'load' });
+    await fillConsentedText(page);
+    await page.click('#btn-run-pro');
+    await expect(page.locator('#pro-result-card')).toBeVisible();
     const lsAll = await page.evaluate(() => JSON.stringify(localStorage));
     expect(lsAll).not.toContain('Surat pernyataan');
     expect(lsAll).not.toContain('NIK');
-    // mock Pro POST
-    await page.click('#btn-run-pro');
-    await expect(page.locator('#pro-result-card')).toBeVisible();
-    await expect(page.locator('#pro-result-card')).toContainText('Audit penuh');
   });
 
-  test('MOBILE_375: overflow=no, overlap=no, wrap_rp=no (Rp 29.000 1 baris), tap target >=44px', async ({ page }) => {
+  test('MOBILE_375: overflow=no, tap target >=44px, tanpa kartu harga', async ({ page }) => {
     await mockApi(page);
     await page.goto('audit-berkas.html', { waitUntil: 'load' });
     const ov = await page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(ov).toBeLessThanOrEqual(0);
-    const rp = await page.evaluate(() => {
-      const el = document.querySelector('#paywall-card .access-price');
-      return el ? el.getBoundingClientRect().height : 0;
-    });
-    expect(rp).toBeLessThanOrEqual(40); // 1 baris, tidak wrap
     const small = await page.evaluate(() => {
       const out = [];
-      document.querySelectorAll('#audit-input-card button, #paywall-card button, #audit-input-card input, #paywall-card input, .toggle-row')
+      document.querySelectorAll('#audit-input-card button, #audit-input-card input, .toggle-row')
         .forEach((el) => {
           if (el.type === 'checkbox') return; // dinilai via wrapper .toggle-row
           const r = el.getBoundingClientRect();
@@ -175,7 +183,6 @@ test.describe('analyzer CP-005 (375x812)', () => {
     await page.goto('audit-berkas.html', { waitUntil: 'load' });
     await fillConsentedText(page);
     await page.click('#btn-run-teaser');
-    await page.click('#btn-run-pro'); // lisensi sudah tersimpan di test lain? fresh ctx → fokus paywall
     const stored = await page.evaluate(() => JSON.stringify(localStorage) + JSON.stringify(sessionStorage));
     expect(stored).not.toContain('Surat pernyataan bermaterai');
     const joined = logs.join(' ');

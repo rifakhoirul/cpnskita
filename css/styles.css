@@ -816,7 +816,7 @@ input.mode-radio { position: absolute; width: 1px; height: 1px; opacity: 0; marg
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-abbr[title] { text-decoration: underline dotted; text-underline-offset: 2px; }
+abbr[title] { text-decoration: none; }
 
 /* --- Transisi fokus mode --- */
 body.exam-focus #app-header,
@@ -1651,7 +1651,7 @@ input.mode-radio { position: absolute; width: 1px; height: 1px; opacity: 0; marg
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-abbr[title] { text-decoration: underline dotted; text-underline-offset: 2px; }
+abbr[title] { text-decoration: none; }
 
 /* --- Transisi fokus mode --- */
 body.exam-focus #app-header,

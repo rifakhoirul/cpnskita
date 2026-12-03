@@ -1,4 +1,4 @@
-// CP-013 — E2E paket.html + kartu harga ringkas beranda.
+// CP-013/CP-020 — E2E paket.html (CPNS Kita Pro) — harga, accordion, aktivasi in-page.
 // Viewport: 375x667, 360x640 (spec) + 1280x800 (desktop).
 import { test, expect } from '@playwright/test';
 
@@ -52,18 +52,19 @@ test.describe(() => {
       await expect(panel).toBeHidden();
     });
 
-    test(`paket @${vp.name}: link "Sudah punya kode? Aktifkan" ke alur aktivasi lama`, async ({ page }) => {
+    test(`paket @${vp.name}: aktivasi kode ada di halaman (in-page)`, async ({ page }) => {
       await page.goto('/paket.html', { waitUntil: 'networkidle' });
-      await expect(page.locator('#paket-activate')).toContainText('Sudah punya kode?');
-      await expect(page.locator('#paket-activate-link')).toHaveAttribute('href', /audit-berkas\.html#paywall-card/);
+      await expect(page.locator('#paket-activate-card')).toContainText('Punya kode lisensi?');
+      await expect(page.locator('#btn-activate-license')).toBeVisible();
+      await expect(page.locator('#input-license-code')).toBeVisible();
     });
   }
 
-  test('paket @m375: tombol "Beli Paket Penuh" terlihat tanpa scroll', async ({ page }) => {
+  test('paket @m375: tombol "Beli CPNS Kita Pro" terlihat tanpa scroll', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto('/paket.html', { waitUntil: 'networkidle' });
-    await expect(page.locator('#paket-buy')).toBeVisible();
-    const box = await page.locator('#paket-buy').boundingBox();
+    await expect(page.locator('#btn-buy-pro')).toBeVisible();
+    const box = await page.locator('#btn-buy-pro').boundingBox();
     expect(box.y + box.height).toBeLessThanOrEqual(667);
   });
 
@@ -86,18 +87,16 @@ test.describe(() => {
     expect(w).toBeLessThanOrEqual(576);
   });
 
-  test('semua tombol beli menuju alur sama (paket → audit-berkas.html#paywall-card)', async ({ page }) => {
+  test('titik masuk Pro: kartu harga beranda → paket.html; audit-berkas non-Pro tanpa tombol beli', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto('/paket.html', { waitUntil: 'networkidle' });
-    await expect(page.locator('#paket-buy')).toHaveAttribute('href', /audit-berkas\.html#paywall-card/);
-    await expect(page.locator('#paket-sticky-buy')).toHaveAttribute('href', /audit-berkas\.html#paywall-card/);
-    // tryout: Beli akses → paket.html
-    await page.goto('/tryout.html', { waitUntil: 'networkidle' });
-    const beli = page.locator('#cat-intro-card a', { hasText: 'Beli akses' });
-    await expect(beli).toHaveAttribute('href', /paket\.html/);
-    // paket → audit-berkas (alur lama tetap ada)
+    await page.goto('/index.html', { waitUntil: 'networkidle' });
+    // kartu harga beranda (paket.js) menaut ke halaman Pro
+    const kartu = page.locator('#app-footer a[href="paket.html"]');
+    await expect(kartu).toBeVisible();
+    // audit non-Pro: tidak ada tombol beli/kode
     await page.goto('/audit-berkas.html', { waitUntil: 'networkidle' });
-    await expect(page.locator('#btn-buy-pro')).toBeVisible();
+    await expect(page.locator('#btn-buy-pro')).toHaveCount(0);
+    await expect(page.locator('#btn-run-pro')).toHaveCount(0);
   });
 
   test('beranda CP-014: Home murni — tanpa kartu harga/checklist, ada link paket di footer', async ({ page }) => {

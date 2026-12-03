@@ -12,7 +12,7 @@
   <meta property="og:description" content="Cari formasi CPNS 2026 dan hindari TMS dengan checklist berkas yang teliti.">
   <meta property="og:url" content="https://cpns.cvkita.id/">
   <meta property="og:locale" content="id_ID">
-  <link rel="stylesheet" href="css/styles.css?v=28">
+  <link rel="stylesheet" href="css/styles.css?v=29">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -92,8 +92,8 @@
   </label>
 
   <button class="btn btn-block" type="button" id="btn-run-teaser" disabled>Cek 3 Risiko TMS Gratis</button>
-  <button class="btn btn-block" type="button" id="btn-run-pro" disabled>Audit Penuh, Draft Surat &amp; Strategi SKD (Seleksi Kompetensi Dasar) (Pro)</button>
-  <p class="sub-label privacy-inline">Teks hanya dikirim setelah persetujuanmu — lihat <a href="privacy.html">Kebijakan Privasi</a>.</p>
+  <!-- CP-020: aksi Pro dirender dinamis oleh analyzer.js (renderProAction) — hanya untuk pengguna Pro -->
+  <div id="pro-action-slot"></div>
 </div>
 
 <div class="card" id="teaser-result-card" hidden>
@@ -107,32 +107,6 @@
   <div id="pro-result-body"></div>
 </div>
 
-<div class="card" id="paywall-card">
-  <h2>CPNS Kita Pro</h2>
-  <div class="access-row">
-    <span class="label">Paket penuh — audit penuh + draft surat + strategi SKD<br><span class="sub-label">1x bayar, <strong>5 berkas audit AI</strong> — tanpa langganan.</span></span>
-    <span class="access-price">Rp&nbsp;29.000</span>
-  </div>
-  <ul class="pro-benefits">
-    <li>Audit penuh kelengkapan &amp; risiko TMS berkas lamaran</li>
-    <li>Draft surat pernyataan/lamaran siap pakai</li>
-    <li>Strategi SKD berbasis skor opsional TWK (Tes Wawasan Kebangsaan)/TIU (Tes Intelegensia Umum)/TKP (Tes Karakteristik Pribadi)</li>
-  </ul>
-  <div class="field">
-    <label for="input-license-code">Punya kode lisensi?</label>
-    <input type="text" id="input-license-code" placeholder="CP-XXXX-XXXX" autocomplete="off">
-  </div>
-  <button class="btn btn-block" type="button" id="btn-activate-license">Aktifkan Kode</button>
-  <div class="field">
-    <label for="input-buyer-email">Email pembeli (kode Pro dikirim ke email ini)</label>
-    <input type="email" id="input-buyer-email" placeholder="contoh@contoh.id" autocomplete="email">
-  </div>
-  <button class="btn btn-block" type="button" id="btn-buy-pro">Beli Pro Rp 29.000</button>
-  <p id="checkout-status" class="badge" hidden></p>
-  <p id="license-quota-badge" class="badge badge-success">Kuota: belum aktif</p>
-  <p class="paket-activate-line"><a href="paket.html">Lihat detail paket</a></p>
-</div>
-
 <div class="notice" id="privacy-ai-notice">
   <strong>Privasi AI:</strong> file PDF tidak pernah diunggah — dibaca lokal via PDF.js di browsermu. Teks berkas hanya dikirim sesaat ke layanan AI setelah persetujuanmu. Teks berkas <strong>tidak kami simpan di database kami</strong> — kami tidak menyimpan salinan maupun log teks di server CPNS Kita. Namun, pemrosesan sesaat dilakukan penyedia AI pihak ketiga, dan retensi data di sisi penyedia berada di luar kendali kami. <strong>Disclaimer:</strong> CPNS Kita independen, bukan bagian dari BKN/SSCASN/KemenPANRB; hasil analisis AI bersifat edukatif, bukan keputusan resmi. <strong>Catatan:</strong> persyaratan berkas tiap instansi bisa berbeda — selalu ikuti pengumuman instansi yang kamu lamar.
 </div>
@@ -141,10 +115,10 @@
 <footer id="app-footer">
   <p>CPNS Kita — alat bantu persiapan CPNS (Calon Pegawai Negeri Sipil) 2026. Independen, bukan bagian dari BKN (Badan Kepegawaian Negara)/SSCASN (Sistem Seleksi Calon Aparatur Sipil Negara)/KemenPANRB (Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi).</p>
   <p>Bantuan &amp; pertanyaan: <a href="mailto:kode@cvkita.id">kode@cvkita.id</a></p>
-  <p><a href="index.html#faq">FAQ</a> · <a href="index.html#istilah">Istilah</a> · <a href="paket.html">Paket</a> · <a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
+  <p><a href="index.html#faq">FAQ</a> · <a href="index.html#istilah">Istilah</a> · <a href="paket.html">CPNS Kita Pro</a> · <a href="privacy.html">Privasi</a> · <a href="terms.html">Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
 </footer>
 
 <script src="js/cpns-engine.js?v=4"></script>
-<script src="js/analyzer.js?v=4"></script>
+<script src="js/analyzer.js?v=6"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@ test('beranda tanpa "Paket Penuh"; paket.html tetap terbuka dari footer; tombol 
 
   await page.locator('#app-footer a[href="paket.html"]').tap();
   await expect(page).toHaveURL(/paket\.html/);
-  await expect(page.getByText('Paket Penuh').first()).toBeVisible();
+  await expect(page.getByText('CPNS Kita Pro').first()).toBeVisible();
 
   await page.goto('/tryout.html', { waitUntil: 'networkidle' });
   await expect(page.locator('a[href="paket.html"]').first()).toBeVisible();

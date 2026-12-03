@@ -15,8 +15,8 @@
     price: 29000,
     quota: 5,
     paymentProvider: 'Midtrans',
-    buyHref: 'audit-berkas.html#paywall-card', // alur pembelian lama (email + Midtrans Snap)
-    activateHref: 'audit-berkas.html#paywall-card' // aktivasi kode lisensi yang sudah ada
+    buyHref: 'paket.html', // CP-020: kartu harga beranda menaut ke halaman CPNS Kita Pro
+    activateHref: 'paket.html' // aktivasi kode lisensi kini di paket.html
   };
 
   /* Format harga id-ID: 29000 → "Rp 29.000" */
@@ -52,7 +52,7 @@
   function buildBuyAriaLabel(cfg) {
     cfg = cfg || PAKET;
     var ribu = Math.round(cfg.price / 1000);
-    return 'Beli Paket Penuh seharga ' + ribu + ' ribu rupiah';
+    return 'Beli CPNS Kita Pro seharga ' + ribu + ' ribu rupiah';
   }
 
   function mount(root) {
@@ -73,13 +73,10 @@
     var buy = doc.getElementById('paket-buy');
     if (buy) {
       buy.href = PAKET.buyHref;
-      buy.setAttribute('aria-label', buildBuyAriaLabel());
+      buy.setAttribute('aria-label', 'Beli CPNS Kita Pro seharga ' + Math.round(PAKET.price / 1000) + ' ribu rupiah');
     }
     var stick = doc.getElementById('paket-sticky-buy');
-    if (stick) {
-      stick.href = PAKET.buyHref;
-      stick.setAttribute('aria-label', buildBuyAriaLabel());
-    }
+    if (stick && !stick.getAttribute('href')) { /* di paket.html sticky tetap in-page */ stick.href = PAKET.buyHref; }
     var act = doc.getElementById('paket-activate-link');
     if (act) act.href = PAKET.activateHref;
   }

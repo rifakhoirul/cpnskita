@@ -17,6 +17,9 @@
   'use strict';
 
   var LS_KEY = 'cp_last_skd_v1';
+  var LS_DONE_KEY = 'cp_tryout_done_v1'; // CP-020: penanda boolean "pernah menyelesaikan 1 set"
+  var LS_LICENSE_KEY = 'cp_license_code_v1';
+  var LIC_RE = /^CP-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
   var DURATION_S = 27 * 60; // 27:00
 
   function scaleSubtest(subtest, correct, total) {
@@ -87,6 +90,19 @@
         var el = $(p);
         if (el) el.hidden = (p !== id);
       });
+    }
+
+    /* CP-020: kartu penawaran Pro — hanya setelah 1 set selesai (flag LS) & belum Pro */
+    function renderProOffer() {
+      var card = $('pro-offer-card');
+      if (!card) return;
+      var done = false, lic = null;
+      try {
+        done = localStorage.getItem(LS_DONE_KEY) === 'true';
+        lic = localStorage.getItem(LS_LICENSE_KEY);
+      } catch (e) { /* storage tidak tersedia: kartu tetap disembunyikan */ }
+      var isPro = !!(lic && LIC_RE.test(lic));
+      card.hidden = !(done && !isPro);
     }
 
     /* ---------------- render(): satu fungsi, semua tampilan dari state ---------------- */
@@ -239,6 +255,7 @@
       state.answers = {}; state.flags = {}; state.idx = 0;
       state.remaining = DURATION_S; state.finished = false;
       state.startedAt = new Date().toISOString();
+      var pc = $('pro-offer-card'); if (pc) pc.hidden = true;
       showPanel('cat-exam-panel');
       document.body.classList.add('exam-focus');
       $('exam-topbar').hidden = false;
@@ -287,6 +304,8 @@
       });
       var rev = $('cat-result-review');
       rev.innerHTML = '';
+      try { localStorage.setItem(LS_DONE_KEY, 'true'); } catch (e) {}
+      renderProOffer();
       state.bank.forEach(function (q, i) {
         var a = state.answers[q.id] || '-';
         var right = q.options.filter(function (o) { return o.score === 5; })[0].key;
@@ -376,12 +395,14 @@
 
     /* ---------------- wiring ---------------- */
 
+    renderProOffer(); // CP-020: pengguna yang sudah pernah selesai 1 set melihat kartu Pro saat kembali ke tab Tryout
+
     $('btn-start-cat').addEventListener('click', function () {
       fetchBank().then(function (d) { state.bank = d.soal; start(); });
     });
     $('btn-retry-cat').addEventListener('click', start);
     $('tab-mode-cat').addEventListener('change', function () {
-      if (this.checked) { exitExamView(false); showPanel('cat-intro-card'); }
+      if (this.checked) { exitExamView(false); showPanel('cat-intro-card'); renderProOffer(); }
     });
     $('tab-mode-calc').addEventListener('change', function () {
       if (this.checked) { exitExamView(false); showPanel('calc-skd-panel'); }

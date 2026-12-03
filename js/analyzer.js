@@ -114,12 +114,13 @@
     var textarea = $('textarea-doc-text');
     var consent = $('checkbox-pdp-consent');
     var btnTeaser = $('btn-run-teaser');
-    var btnPro = $('btn-run-pro');
 
     function gate() {
       var ok = consent.checked && textarea.value.trim().length >= 30;
       btnTeaser.disabled = !ok;
-      btnPro.disabled = !ok;
+      /* CP-020: tombol Pro dirender dinamis (hanya utk pengguna Pro) */
+      var btnPro = $('btn-run-pro');
+      if (btnPro) btnPro.disabled = !ok;
       return ok;
     }
     consent.addEventListener('change', gate);
@@ -160,11 +161,48 @@
     /* CP-007: auto-sync kuota saat halaman dimuat & kode lisensi sudah tersimpan */
     try {
       var saved = localStorage.getItem(LICENSE_STORAGE_KEY);
-      if (saved && LICENSE_RE.test(saved)) {
+      if (saved && LICENSE_RE.test(saved) && $('input-license-code')) {
         $('input-license-code').value = saved;
         activateLicenseCode(saved);
       }
     } catch (e) { /* noop */ }
+    /* CP-020: render aksi Pro di audit-berkas.html hanya jika lisensi valid */
+    renderProAction();
+  }
+
+  /* CP-020: non-Pro -> slot kosong (tombol tidak ada di DOM); Pro -> tombol + chip kuota */
+  function renderProAction() {
+    var slot = byId('pro-action-slot');
+    if (!slot) return;
+    var saved = null;
+    try { saved = localStorage.getItem(LICENSE_STORAGE_KEY); } catch (e) { /* noop */ }
+    if (!saved || !LICENSE_RE.test(saved)) return;
+    fetch(API_BASE + '/api/cp/license-status?code=' + encodeURIComponent(saved))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.valid) return;
+        var chip = document.createElement('span');
+        chip.id = 'pro-quota-chip';
+        chip.className = 'badge badge-success';
+        chip.textContent = 'Pro · sisa ' + d.quota + ' kuota';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'btn-run-pro';
+        btn.className = 'btn';
+        btn.textContent = 'Audit Penuh';
+        var note = document.createElement('p');
+        note.className = 'pro-note';
+        note.innerHTML = 'Termasuk draft surat dan strategi SKD (Seleksi Kompetensi Dasar). ' +
+          '<span class="sub-label">Hasil dikirim setelah persetujuanmu — lihat <a href="privacy.html">Kebijakan Privasi</a>.</span>';
+        slot.appendChild(chip);
+        slot.appendChild(btn);
+        slot.appendChild(note);
+        btn.addEventListener('click', runProAnalysis);
+        var consent = byId('checkbox-pdp-consent');
+        var ta = byId('textarea-doc-text');
+        btn.disabled = !(consent && consent.checked && ta && ta.value.trim().length >= 30);
+      })
+      .catch(function () { /* noop: slot tetap kosong tanpa tombol */ });
   }
 
   function collectPayload() {
@@ -239,11 +277,10 @@
     if (text.trim().length < 30) { alert('Isi berkas minimal 30 karakter.'); return Promise.resolve(null); }
     var saved = null;
     try { saved = localStorage.getItem(LICENSE_STORAGE_KEY); } catch (e) { /* noop */ }
-    var code = ($('input-license-code').value || '').trim().toUpperCase() || saved || '';
+    var code = saved || '';
     if (!LICENSE_RE.test(code)) {
-      alert('Kode lisensi belum ada / format tidak valid (contoh: CP-AB12-CD34). Aktifkan dulu di kartu CPNS Kita Pro.');
-      $('paywall-card').scrollIntoView({ behavior: 'smooth' });
-      $('input-license-code').focus();
+      alert('Kode lisensi belum ada / format tidak valid (contoh: CP-AB12-CD34). Aktifkan dulu di halaman CPNS Kita Pro.');
+      window.location.href = 'paket.html';
       return Promise.resolve(null);
     }
     try { localStorage.setItem(LICENSE_STORAGE_KEY, code); } catch (e) { /* noop */ }
@@ -332,6 +369,14 @@
         if (d && d.valid) {
           try { localStorage.setItem(LICENSE_STORAGE_KEY, code); } catch (e) { /* noop */ }
           updateQuotaBadge(d.quota);
+          /* CP-020: di paket.html — tampilkan status Pro aktif + tombol ke Audit */
+          var act = byId('pro-active-line');
+          if (act) {
+            act.textContent = 'Pro aktif · sisa ' + d.quota + ' dari 5 kuota';
+            act.hidden = false;
+            var open = byId('pro-open-audit');
+            if (open) open.hidden = false;
+          }
           trackEvent('license_activated', { valid: true });
           return { valid: true, quota: d.quota };
         }
@@ -420,7 +465,12 @@
     if (!card || !body) return null;
     card.hidden = false;
     body.innerHTML = buildProReportHtml(data);
-    if (data && typeof data.quotaRemaining === 'number') updateQuotaBadge(data.quotaRemaining);
+    if (data && typeof data.quotaRemaining === 'number') {
+      updateQuotaBadge(data.quotaRemaining);
+      /* CP-020: chip kuota di audit-berkas.html ikut berkurang */
+      var chip = byId('pro-quota-chip');
+      if (chip) chip.textContent = 'Pro · sisa ' + data.quotaRemaining + ' kuota';
+    }
     var wiring = [['btn-copy-surat-lamaran', 'draft-surat-lamaran'], ['btn-copy-surat-pernyataan', 'draft-surat-pernyataan']];
     wiring.forEach(function (w) {
       var btn = byId(w[0]);
