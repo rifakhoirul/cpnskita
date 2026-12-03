@@ -30,7 +30,9 @@
 
 * { box-sizing: border-box; }
 
-html { overflow-x: hidden; }
+/* CP-016: jangan kunci scroll html/body — overflow-x pakai clip di html saja;
+   overflow-y WAJIB default (visible) agar halaman bisa di-scroll. */
+html { overflow-x: clip; }
 html, body {
   margin: 0;
   padding: 0;
@@ -39,7 +41,6 @@ html, body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.55;
-  overflow-y: hidden;
 }
 
 /* Skala tipografi 14/16/20/28/40 */
@@ -128,7 +129,6 @@ main { max-width: 720px; margin: 0 auto; padding: 16px; }
   min-height: 44px;
   padding: 6px 10px;
   line-height: 1.4;
-}
 
 .btn:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
 .btn.btn-ghost {
