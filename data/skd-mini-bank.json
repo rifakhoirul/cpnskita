@@ -21,8 +21,8 @@
    "options": [
     {
      "key": "A",
-     "text": "Warga mengutamakan kepentingan golongan sendiri di atas kepentingan bersama",
-     "score": 5
+     "text": "Warga lebih disiplin mematuhi aturan lalu lintas",
+     "score": 0
     },
     {
      "key": "B",
@@ -31,17 +31,17 @@
     },
     {
      "key": "C",
-     "text": "Warga lebih disiplin mematuhi aturan lalu lintas",
-     "score": 0
+     "text": "Warga mengutamakan kepentingan golongan sendiri di atas kepentingan bersama",
+     "score": 5
     },
     {
      "key": "D",
-     "text": "Kerja sama antarwarga dalam gotong royong meningkat",
+     "text": "Kebebasan berpendapat masyarakat makin terjamin",
      "score": 0
     },
     {
      "key": "E",
-     "text": "Kebebasan berpendapat masyarakat makin terjamin",
+     "text": "Kerja sama antarwarga dalam gotong royong meningkat",
      "score": 0
     }
    ],
@@ -61,12 +61,12 @@
     },
     {
      "key": "B",
-     "text": "Pancasila hanya berlaku untuk urusan keagamaan",
+     "text": "Pancasila boleh diganti melalui keputusan menteri",
      "score": 0
     },
     {
      "key": "C",
-     "text": "Pancasila boleh diganti melalui keputusan menteri",
+     "text": "Pancasila hanya berlaku untuk urusan keagamaan",
      "score": 0
     },
     {
@@ -91,31 +91,31 @@
    "options": [
     {
      "key": "A",
-     "text": "MPR dengan usulan seperempat anggota dan kehadiran dua pertiga anggota",
-     "score": 5
-    },
-    {
-     "key": "B",
      "text": "Presiden dengan persetujuan DPR",
      "score": 0
     },
     {
-     "key": "C",
-     "text": "Mahkamah Konstitusi atas permohonan warga negara",
-     "score": 0
+     "key": "B",
+     "text": "MPR dengan usulan sepertiga anggota dan kehadiran dua pertiga anggota",
+     "score": 5
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "MPR dengan suara mayoritas sederhana tanpa syarat kehadiran",
      "score": 0
     },
     {
-     "key": "E",
+     "key": "D",
      "text": "DPR melalui undang-undang perubahan konstitusi",
+     "score": 0
+    },
+    {
+     "key": "E",
+     "text": "Mahkamah Konstitusi atas permohonan warga negara",
      "score": 0
     }
    ],
-   "explanation": "Pasal 37 UUD NRI 1945: usul perubahan diajukan seperempat anggota MPR, sidang dihadiri sekurang-lebihnya dua pertiga anggota, keputusan disetujui lewat persetujuan sekurang-lebihnya lima puluh persen ditambah satu anggota.",
+   "explanation": "Pasal 37 ayat (1) UUD NRI 1945: usul perubahan diajukan oleh sekurang-lebihnya sepertiga (1/3) anggota MPR, sidang dihadiri sekurang-lebihnya dua pertiga anggota MPR, dan keputusan disetujui dengan persetujuan sekurang-lebihnya lima puluh persen ditambah satu suara.",
    "submateri": "Empat Konsensus Kebangsaan"
   },
   {
@@ -126,22 +126,22 @@
    "options": [
     {
      "key": "A",
-     "text": "Pasal 27 ayat (2) UUD NRI 1945",
-     "score": 5
-    },
-    {
-     "key": "B",
      "text": "Pasal 1 ayat (3) UUD NRI 1945",
      "score": 0
     },
     {
-     "key": "C",
-     "text": "Pasal 31 ayat (1) UUD NRI 1945",
+     "key": "B",
+     "text": "Pasal 33 ayat (1) UUD NRI 1945",
      "score": 0
     },
     {
+     "key": "C",
+     "text": "Pasal 27 ayat (2) UUD NRI 1945",
+     "score": 5
+    },
+    {
      "key": "D",
-     "text": "Pasal 33 ayat (1) UUD NRI 1945",
+     "text": "Pasal 31 ayat (1) UUD NRI 1945",
      "score": 0
     },
     {
@@ -157,31 +157,31 @@
    "id": 5,
    "subtest": "TWK",
    "topic": "NKRI",
-   "question": "Semangat Bhineka Tunggal Ika pada era kolonial menjadi dasar penyatukan perjuangan bangsa melalui ...",
+   "question": "Semangat Bhinneka Tunggal Ika pada era kolonial menjadi dasar penyatuan perjuangan bangsa melalui ...",
    "options": [
     {
      "key": "A",
+     "text": "Pembentukan VOC sebagai pengikat wilayah timur",
+     "score": 0
+    },
+    {
+     "key": "B",
      "text": "Sumpah Pemuda 1928 yang mempersatukan rasa senasib seperjuangan seluruh pemuda Nusantara",
      "score": 5
     },
     {
-     "key": "B",
-     "text": "Politik etis Belanda untuk pendidikan kaum pribumi",
-     "score": 0
-    },
-    {
      "key": "C",
-     "text": "Sistem tanam paksa yang menguntungkan kerajaan lokal",
-     "score": 0
-    },
-    {
-     "key": "D",
      "text": "Perjanjian Linggarjati antara Indonesia dan Belanda",
      "score": 0
     },
     {
+     "key": "D",
+     "text": "Sistem tanam paksa yang menguntungkan kerajaan lokal",
+     "score": 0
+    },
+    {
      "key": "E",
-     "text": "Pembentukan VOC sebagai pengikat wilayah timur",
+     "text": "Politik etis Belanda untuk pendidikan kaum pribumi",
      "score": 0
     }
    ],
@@ -196,27 +196,27 @@
    "options": [
     {
      "key": "A",
-     "text": "Perairan pedalaman yang kedaulatannya penuh milik negara kepulauan",
-     "score": 5
-    },
-    {
-     "key": "B",
-     "text": "Laut bebas milik bersama dunia",
-     "score": 0
-    },
-    {
-     "key": "C",
-     "text": "Zona ekonomi negara tetangga terdekat",
-     "score": 0
-    },
-    {
-     "key": "D",
      "text": "Wilayah yang hanya bisa diatur melalui perjanjian internasional",
      "score": 0
     },
     {
-     "key": "E",
+     "key": "B",
+     "text": "Perairan pedalaman yang kedaulatannya penuh milik negara kepulauan",
+     "score": 5
+    },
+    {
+     "key": "C",
      "text": "Lautan yang hanya boleh dilalui kapal bendera Indonesia",
+     "score": 0
+    },
+    {
+     "key": "D",
+     "text": "Laut bebas milik bersama dunia",
+     "score": 0
+    },
+    {
+     "key": "E",
+     "text": "Zona ekonomi negara tetangga terdekat",
      "score": 0
     }
    ],
@@ -231,17 +231,17 @@
    "options": [
     {
      "key": "A",
-     "text": "Merancang forum musyawarah lintas kelompok untuk mencari kesepakatan bersama",
-     "score": 5
-    },
-    {
-     "key": "B",
      "text": "Membiarkan kedua pihak menyelesaikan sendiri tanpa campur tangan",
      "score": 0
     },
     {
+     "key": "B",
+     "text": "Merancang forum musyawarah lintas kelompok untuk mencari kesepakatan bersama",
+     "score": 5
+    },
+    {
      "key": "C",
-     "text": "Menyebelahi pihak pendatang karena mereka yang datang belakangan",
+     "text": "Memisahkan area hunian pendatang dan lokal secara permanen",
      "score": 0
     },
     {
@@ -251,7 +251,7 @@
     },
     {
      "key": "E",
-     "text": "Memisahkan area hunian pendatang dan lokal secara permanen",
+     "text": "Menyebelahi pihak pendatang karena mereka yang datang belakangan",
      "score": 0
     }
    ],
@@ -266,17 +266,17 @@
    "options": [
     {
      "key": "A",
-     "text": "Mengikuti pendidikan kewarganegaraan serta menjaga nama baik bangsa di ruang digital",
-     "score": 5
-    },
-    {
-     "key": "B",
      "text": "Membeli hanya produk luar negeri agar terlihat modern",
      "score": 0
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "Menolak ikut pemilu karena politik itu kotor",
+     "score": 0
+    },
+    {
+     "key": "C",
+     "text": "Menolak membayar pajak karena merasa tidak diuntungkan",
      "score": 0
     },
     {
@@ -286,8 +286,8 @@
     },
     {
      "key": "E",
-     "text": "Menolak membayar pajak karena merasa tidak diuntungkan",
-     "score": 0
+     "text": "Mengikuti pendidikan kewarganegaraan serta menjaga nama baik bangsa di ruang digital",
+     "score": 5
     }
    ],
    "explanation": "Bela negara non-fisik meliputi kewaspadaan, pendidikan kewarganegaraan, menjaga nama baik bangsa, dan perilaku kewargaan positif termasuk di ruang digital.",
@@ -306,12 +306,12 @@
     },
     {
      "key": "B",
-     "text": "Pimpinan rapat meminta seluruh peserta mengisi daftar hadir sebelum diskusi di mulai.",
+     "text": "Pimpinan rapat meminta seluruh peserta mengisi daftar hadir sebelum diskusi di-mulai.",
      "score": 0
     },
     {
      "key": "C",
-     "text": "Pimpinan rapat meminta seluruh peserta mengisi daftar hadir sebelum diskusi di-mulai.",
+     "text": "Pimpinan rapat meminta seluruh peserta mengisi daftar hadir sebelum diskusi di mulai.",
      "score": 0
     },
     {
@@ -325,7 +325,7 @@
      "score": 0
     }
    ],
-   "explanation": "Kata kerja pasafian 'dimulai' ditulis serangkai. 'Di mulai' (dipisah) dan 'di-mulai' salah menurut EYD; 'memintah' dan tambahan 'duluan' tidak efektif.",
+   "explanation": "Kata kerja pasif 'dimulai' ditulis serangkai. 'Di mulai' (dipisah) dan 'di-mulai' salah menurut EYD; 'memintah' dan tambahan 'duluan' tidak efektif.",
    "submateri": "Bahasa Indonesia"
   },
   {
@@ -336,8 +336,8 @@
    "options": [
     {
      "key": "A",
-     "text": "Kotak kosong (hanya garis tepi)",
-     "score": 5
+     "text": "Kotak bergaris diagonal",
+     "score": 0
     },
     {
      "key": "B",
@@ -346,23 +346,23 @@
     },
     {
      "key": "C",
+     "text": "Kotak kosong (hanya garis tepi)",
+     "score": 5
+    },
+    {
+     "key": "D",
      "text": "Lingkaran hitam penuh",
      "score": 0
     },
     {
-     "key": "D",
-     "text": "Kotak abu-abu setengah penuh",
-     "score": 0
-    },
-    {
      "key": "E",
-     "text": "Kotak bergaris diagonal",
+     "text": "Kotak abu-abu setengah penuh",
      "score": 0
     }
    ],
    "explanation": "Pola analogi: panel kanan adalah versi kosong (outline) dari panel kirinya. Karena panel kiri-bawah kotak hitam penuh, pasangannya di kanan-bawah adalah kotak kosong bergaris tepi.",
    "submateri": "Analogi Gambar",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect x=\"8\" y=\"8\" width=\"50\" height=\"50\" fill=\"#222\"/><rect x=\"62\" y=\"8\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"#222\" stroke-width=\"3\"/><rect x=\"8\" y=\"62\" width=\"50\" height=\"50\" fill=\"#222\"/><rect x=\"62\" y=\"62\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"#222\" stroke-width=\"3\"/></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect x=\"8\" y=\"8\" width=\"50\" height=\"50\" fill=\"#222\"/><rect x=\"62\" y=\"8\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"#222\" stroke-width=\"3\"/><rect x=\"8\" y=\"62\" width=\"50\" height=\"50\" fill=\"#222\"/><rect x=\"62\" y=\"62\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"#222\" stroke-width=\"3\"/><text x=\"87.0\" y=\"94.0\" font-size=\"22\" text-anchor=\"middle\" fill=\"#222\" font-family=\"Arial\">?</text></svg>"
   },
   {
    "id": 11,
@@ -372,18 +372,18 @@
    "options": [
     {
      "key": "A",
-     "text": "Rani bukan pegawai yang lulus audit berkas",
-     "score": 5
+     "text": "Tidak ada pegawai yang mengikuti SKB",
+     "score": 0
     },
     {
      "key": "B",
-     "text": "Rani gagal dalam SKD",
+     "text": "Rani lulus audit berkas tetapi tidak hadir",
      "score": 0
     },
     {
      "key": "C",
-     "text": "Rani lulus audit berkas tetapi tidak hadir",
-     "score": 0
+     "text": "Rani bukan pegawai yang lulus audit berkas",
+     "score": 5
     },
     {
      "key": "D",
@@ -392,7 +392,7 @@
     },
     {
      "key": "E",
-     "text": "Tidak ada pegawai yang mengikuti SKB",
+     "text": "Rani gagal dalam SKD",
      "score": 0
     }
    ],
@@ -407,27 +407,27 @@
    "options": [
     {
      "key": "A",
-     "text": "Rp 320.000",
-     "score": 5
-    },
-    {
-     "key": "B",
-     "text": "Rp 400.000",
-     "score": 0
-    },
-    {
-     "key": "C",
-     "text": "Rp 300.000",
-     "score": 0
-    },
-    {
-     "key": "D",
      "text": "Rp 360.000",
      "score": 0
     },
     {
-     "key": "E",
+     "key": "B",
+     "text": "Rp 320.000",
+     "score": 5
+    },
+    {
+     "key": "C",
      "text": "Rp 288.000",
+     "score": 0
+    },
+    {
+     "key": "D",
+     "text": "Rp 300.000",
+     "score": 0
+    },
+    {
+     "key": "E",
+     "text": "Rp 400.000",
      "score": 0
     }
    ],
@@ -447,8 +447,8 @@
     },
     {
      "key": "B",
-     "text": "72",
-     "score": 5
+     "text": "120",
+     "score": 0
     },
     {
      "key": "C",
@@ -457,12 +457,12 @@
     },
     {
      "key": "D",
-     "text": "96",
-     "score": 0
+     "text": "72",
+     "score": 5
     },
     {
      "key": "E",
-     "text": "120",
+     "text": "96",
      "score": 0
     }
    ],
@@ -477,27 +477,27 @@
    "options": [
     {
      "key": "A",
-     "text": "96",
-     "score": 5
-    },
-    {
-     "key": "B",
-     "text": "72",
+     "text": "120",
      "score": 0
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "84",
      "score": 0
     },
     {
-     "key": "D",
-     "text": "108",
+     "key": "C",
+     "text": "72",
      "score": 0
     },
     {
+     "key": "D",
+     "text": "96",
+     "score": 5
+    },
+    {
      "key": "E",
-     "text": "120",
+     "text": "108",
      "score": 0
     }
    ],
@@ -512,8 +512,8 @@
    "options": [
     {
      "key": "A",
-     "text": "23",
-     "score": 5
+     "text": "25",
+     "score": 0
     },
     {
      "key": "B",
@@ -522,18 +522,18 @@
     },
     {
      "key": "C",
-     "text": "22",
-     "score": 0
-    },
-    {
-     "key": "D",
      "text": "24",
      "score": 0
     },
     {
-     "key": "E",
-     "text": "25",
+     "key": "D",
+     "text": "22",
      "score": 0
+    },
+    {
+     "key": "E",
+     "text": "23",
+     "score": 5
     }
    ],
    "explanation": "Selisih naik 1: +1, +2, +3, +4, +5, lalu +6 → 17 + 6 = 23.",
@@ -543,36 +543,37 @@
    "id": 16,
    "subtest": "TIU",
    "topic": "Verbal (sinonim)",
-   "question": "Sinonim paling tepat untuk kata 'kompeten' adalah ...",
+   "question": "Selama tiga pekan pengamatan di kantor pelayanan, setiap kali hujan deras turun pada jam istirahat, jumlah kunjungan layanan daring selalu meningkat dibanding hari cerah. Berdasarkan pola pengamatan itu, simpulan paling wajar adalah ...",
    "options": [
     {
      "key": "A",
-     "text": "Cakap",
-     "score": 5
+     "score": 0,
+     "text": "Jumlah kunjungan daring akan terus meningkat tanpa henti"
     },
     {
      "key": "B",
-     "text": "Rajin",
-     "score": 0
+     "score": 5,
+     "text": "Kunjungan layanan daring cenderung meningkat saat hujan deras di jam istirahat"
     },
     {
      "key": "C",
-     "text": "Setia",
-     "score": 0
+     "score": 0,
+     "text": "Petugas lebih rajin bekerja saat hujan deras"
     },
     {
      "key": "D",
-     "text": "Sopan",
-     "score": 0
+     "score": 0,
+     "text": "Layanan daring hanya digunakan saat hujan deras"
     },
     {
      "key": "E",
-     "text": "Tekun",
-     "score": 0
+     "score": 0,
+     "text": "Hujan deras pasti terjadi setiap hari kerja"
     }
    ],
-   "explanation": "Kompeten berarti mampu/ahli/cakap dalam bidang tertentu.",
-   "submateri": "Penalaran Induktif"
+   "explanation": "Simpulan induktif dibatasi pada pola yang teramati: kunjungan layanan daring cenderung meningkat saat hujan deras di jam istirahat, tanpa mengklaim hubungan pasti di luar data pengamatan.",
+   "submateri": "Penalaran Induktif",
+   "svg": ""
   },
   {
    "id": 17,
@@ -582,23 +583,23 @@
    "options": [
     {
      "key": "A",
-     "text": "Rp 10.000",
-     "score": 5
-    },
-    {
-     "key": "B",
      "text": "Rp 8.000",
      "score": 0
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "Rp 12.000",
      "score": 0
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "Rp 9.000",
      "score": 0
+    },
+    {
+     "key": "D",
+     "text": "Rp 10.000",
+     "score": 5
     },
     {
      "key": "E",
@@ -617,18 +618,18 @@
    "options": [
     {
      "key": "A",
-     "text": "Rp 1.560.000",
-     "score": 5
-    },
-    {
-     "key": "B",
      "text": "Rp 1.620.000",
      "score": 0
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "Rp 1.500.000",
      "score": 0
+    },
+    {
+     "key": "C",
+     "text": "Rp 1.560.000",
+     "score": 5
     },
     {
      "key": "D",
@@ -652,27 +653,27 @@
    "options": [
     {
      "key": "A",
-     "text": "Hari ini tidak hujan deras",
-     "score": 5
-    },
-    {
-     "key": "B",
-     "text": "Hari ini hujan tetapi ringan",
-     "score": 0
-    },
-    {
-     "key": "C",
      "text": "Hari ini pasti libur kerja",
      "score": 0
     },
     {
-     "key": "D",
+     "key": "B",
      "text": "Hujan deras tidak pernah membuat macet",
      "score": 0
     },
     {
-     "key": "E",
+     "key": "C",
      "text": "Tidak dapat disimpulkan apa pun",
+     "score": 0
+    },
+    {
+     "key": "D",
+     "text": "Hari ini tidak hujan deras",
+     "score": 5
+    },
+    {
+     "key": "E",
+     "text": "Hari ini hujan tetapi ringan",
      "score": 0
     }
    ],
@@ -687,6 +688,21 @@
    "options": [
     {
      "key": "A",
+     "text": "Menyuruhnya datang besok karena antrean terlalu panjang",
+     "score": 1
+    },
+    {
+     "key": "B",
+     "text": "Meminta petugas lain menanganinya agar pekerjaan Anda tidak terganggu",
+     "score": 3
+    },
+    {
+     "key": "C",
+     "text": "Membiarkannya antre seperti lain karena semua setara",
+     "score": 2
+    },
+    {
+     "key": "D",
      "text": "Menghadapinya sejenak, membantu karena prioritas layanan, lalu menyapa antrean dengan salam dan penjelasan",
      "score": 5
     },
@@ -694,21 +710,6 @@
      "key": "E",
      "text": "Membantunya sampai selesai meskipun seluruh antrean menunggu lebih lama",
      "score": 4
-    },
-    {
-     "key": "C",
-     "text": "Meminta petugas lain menanganinya agar pekerjaan Anda tidak terganggu",
-     "score": 3
-    },
-    {
-     "key": "B",
-     "text": "Membiarkannya antre seperti lain karena semua setara",
-     "score": 2
-    },
-    {
-     "key": "D",
-     "text": "Menyuruhnya datang besok karena antrean terlalu panjang",
-     "score": 1
     }
    ],
    "explanation": "Pelayanan publik yang baik menyeimbangkan prioritas kelompok rentan dengan transparansi kepada antrean: bantu, lalu komunikasikan kepada pengantre lain.",
@@ -722,28 +723,28 @@
    "options": [
     {
      "key": "A",
+     "text": "Menyalahkan pemohon karena terlalu banyak mengakses sistem",
+     "score": 2
+    },
+    {
+     "key": "B",
+     "text": "Menutup loket dan menyuruh pemohon pulang",
+     "score": 3
+    },
+    {
+     "key": "C",
+     "text": "Melanjutkan istirahat karena gangguan bukan tanggung jawab Anda",
+     "score": 1
+    },
+    {
+     "key": "D",
      "text": "Mengaktifkan prosedur layanan manual sambil melapor ke tim teknis dan memberi info ke pemohon",
      "score": 5
     },
     {
      "key": "E",
-     "text": "Melanjutkan istirahat karena gangguan bukan tanggung jawab Anda",
-     "score": 4
-    },
-    {
-     "key": "B",
      "text": "Menunggu tim teknis selesai tanpa menjelaskan apa pun kepada pemohon",
-     "score": 3
-    },
-    {
-     "key": "C",
-     "text": "Menutup loket dan menyuruh pemohon pulang",
-     "score": 2
-    },
-    {
-     "key": "D",
-     "text": "Menyalahkan pemohon karena terlalu banyak mengakses sistem",
-     "score": 1
+     "score": 4
     }
    ],
    "explanation": "Antisipasi gangguan: jalankan prosedur cadangan, koordinasi dengan tim teknis, dan komunikasi terbuka kepada pemohon.",
@@ -757,28 +758,28 @@
    "options": [
     {
      "key": "A",
-     "text": "Menyepakati format bersama, menyesuaikan data, dan mencatat kesepakatan agar tim lain bisa mengikuti",
-     "score": 5
+     "text": "Menolak karena format tidak sesuai standar divisi Anda",
+     "score": 1
     },
     {
-     "key": "D",
+     "key": "B",
      "text": "Menunggu atasan memutuskan format sebelum bergerak",
      "score": 4
     },
     {
-     "key": "E",
+     "key": "C",
      "text": "Membuat format baru tanpa memberi tahu rekan tim",
      "score": 3
     },
     {
-     "key": "B",
+     "key": "D",
      "text": "Mengirim data apa adanya dan membiarkan mereka mengatur sendiri",
      "score": 2
     },
     {
-     "key": "C",
-     "text": "Menolak karena format tidak sesuai standar divisi Anda",
-     "score": 1
+     "key": "E",
+     "text": "Menyepakati format bersama, menyesuaikan data, dan mencatat kesepakatan agar tim lain bisa mengikuti",
+     "score": 5
     }
    ],
    "explanation": "Kolaborasi lintas divisi menuntut kesepakatan format yang disosialisasikan, bukan kompromi sepihak atau penolakan.",
@@ -792,23 +793,23 @@
    "options": [
     {
      "key": "A",
-     "text": "Menerima dengan menyusun prioritas dan menyepakati pembagian beban yang realistis",
-     "score": 5
-    },
-    {
-     "key": "C",
-     "text": "Menolak langsung karena beban Anda sudah penuh",
-     "score": 4
-    },
-    {
-     "key": "B",
      "text": "Menerima semua permintaan lalu mengerjakan semampunya tanpa menyampaikan kendala",
      "score": 3
     },
     {
-     "key": "D",
+     "key": "B",
      "text": "Menerima tetapi mendelegasikan seluruh tugas kepada staf junior",
      "score": 2
+    },
+    {
+     "key": "C",
+     "text": "Menerima dengan menyusun prioritas dan menyepakati pembagian beban yang realistis",
+     "score": 5
+    },
+    {
+     "key": "D",
+     "text": "Menolak langsung karena beban Anda sudah penuh",
+     "score": 4
     },
     {
      "key": "E",
@@ -831,19 +832,19 @@
      "score": 5
     },
     {
-     "key": "C",
-     "text": "Ikut merayakan seolah-olah keyakinan itu keyakinan Anda",
+     "key": "B",
+     "text": "Mengabaikannya karena berbeda keyakinan",
      "score": 4
     },
     {
-     "key": "B",
-     "text": "Mengabaikannya karena berbeda keyakinan",
-     "score": 3
+     "key": "C",
+     "text": "Meminta ia merayakan di luar kantor agar tidak mengganggu",
+     "score": 2
     },
     {
      "key": "D",
-     "text": "Meminta ia merayakan di luar kantor agar tidak mengganggu",
-     "score": 2
+     "text": "Ikut merayakan seolah-olah keyakinan itu keyakinan Anda",
+     "score": 3
     },
     {
      "key": "E",
@@ -862,8 +863,18 @@
    "options": [
     {
      "key": "A",
-     "text": "Menyampaikan temuan dan mengusulkan adaptasi program dengan pendekatan budaya setempat",
-     "score": 5
+     "text": "Melanjutkan program karena desain sudah disetujui pimpinan",
+     "score": 2
+    },
+    {
+     "key": "B",
+     "text": "Menghentikan program sepihak tanpa usulan perbaikan",
+     "score": 3
+    },
+    {
+     "key": "C",
+     "text": "Menyalahkan masyarakat karena tidak kooperatif",
+     "score": 1
     },
     {
      "key": "D",
@@ -872,18 +883,8 @@
     },
     {
      "key": "E",
-     "text": "Menghentikan program sepihak tanpa usulan perbaikan",
-     "score": 3
-    },
-    {
-     "key": "B",
-     "text": "Melanjutkan program karena desain sudah disetujui pimpinan",
-     "score": 2
-    },
-    {
-     "key": "C",
-     "text": "Menyalahkan masyarakat karena tidak kooperatif",
-     "score": 1
+     "text": "Menyampaikan temuan dan mengusulkan adaptasi program dengan pendekatan budaya setempat",
+     "score": 5
     }
    ],
    "explanation": "Kebijakan yang berpihak pada masyarakat harus adaptif terhadap budaya lokal; kritik konstruktif disertai usulan solusi adalah sikap profesional.",
@@ -897,28 +898,28 @@
    "options": [
     {
      "key": "A",
-     "text": "Tidak mengeklik apa pun, memverifikasi ke kanal resmi IT, dan melaporkan surel sebagai percobaan phishing",
-     "score": 5
-    },
-    {
-     "key": "D",
-     "text": "Meneruskan surel ke rekan lain untuk dimintai pendapat",
-     "score": 4
-    },
-    {
-     "key": "E",
      "text": "Mengabaikan surel tanpa melapor ke siapa pun",
      "score": 3
     },
     {
      "key": "B",
+     "text": "Tidak mengeklik apa pun, memverifikasi ke kanal resmi IT, dan melaporkan surel sebagai percobaan phishing",
+     "score": 5
+    },
+    {
+     "key": "C",
      "text": "Mengirim kredensial karena mengaku bagian IT",
      "score": 2
     },
     {
-     "key": "C",
+     "key": "D",
      "text": "Mengklik tautannya untuk memastikan apakah benar situs kantor",
      "score": 1
+    },
+    {
+     "key": "E",
+     "text": "Meneruskan surel ke rekan lain untuk dimintai pendapat",
+     "score": 4
     }
    ],
    "explanation": "Prinsip keamanan TIK: jangan pernah menyerahkan kredensial lewat tautan tak terverifikasi; verifikasi ke kanal resmi dan laporkan phishing.",
@@ -932,18 +933,13 @@
    "options": [
     {
      "key": "A",
-     "text": "Mengusulkan otomatisasi sederhana dengan spreadsheet/aplikasi yang tersedia sambil membagi tugas manual yang mendesak",
-     "score": 5
+     "text": "Mengunduh data pribadi ke perangkat sendiri agar bisa dikerjakan di rumah",
+     "score": 1
     },
     {
      "key": "B",
-     "text": "Mengerjakan semuanya manual sendirian meskipun berisiko telat",
-     "score": 4
-    },
-    {
-     "key": "D",
-     "text": "Meminta tenggat mundur tanpa solusi alternatif",
-     "score": 3
+     "text": "Mengusulkan otomatisasi sederhana dengan spreadsheet/aplikasi yang tersedia sambil membagi tugas manual yang mendesak",
+     "score": 5
     },
     {
      "key": "C",
@@ -951,9 +947,14 @@
      "score": 2
     },
     {
+     "key": "D",
+     "text": "Mengerjakan semuanya manual sendirian meskipun berisiko telat",
+     "score": 4
+    },
+    {
      "key": "E",
-     "text": "Mengunduh data pribadi ke perangkat sendiri agar bisa dikerjakan di rumah",
-     "score": 1
+     "text": "Meminta tenggat mundur tanpa solusi alternatif",
+     "score": 3
     }
    ],
    "explanation": "Penguasaan TIK diwujudkan lewat solusi otomatisasi yang aman dan pembagian kerja efisien, bukan mengorbankan keamanan data atau tenggat.",
@@ -971,24 +972,24 @@
      "score": 5
     },
     {
-     "key": "E",
-     "text": "Menerima dan langsung menunda seluruh pekerjaan rutin yang lebih prioritas",
-     "score": 4
-    },
-    {
      "key": "B",
-     "text": "Menolak karena sudah melewati jam kerja",
-     "score": 3
-    },
-    {
-     "key": "C",
      "text": "Menerima lalu mengerjakan sambil mengeluh di grup media sosial",
      "score": 2
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "Menerima tetapi membiarkan tugas itu tidak selesai",
      "score": 1
+    },
+    {
+     "key": "D",
+     "text": "Menolak karena sudah melewati jam kerja",
+     "score": 4
+    },
+    {
+     "key": "E",
+     "text": "Menerima dan langsung menunda seluruh pekerjaan rutin yang lebih prioritas",
+     "score": 3
     }
    ],
    "explanation": "Profesionalisme berarti fleksibel terhadap tugas organisasi sambil menegaskan prioritas dan tenggat secara komunikatif.",
@@ -1002,6 +1003,11 @@
    "options": [
     {
      "key": "A",
+     "text": "Menyebarkan pesan yang sama ke grup lain untuk menguji reaksi",
+     "score": 1
+    },
+    {
+     "key": "B",
      "text": "Menegur dengan sopan, meminta bukti, dan mengingatkan aturan penggunaan grup kantor untuk narasi pembelaan",
      "score": 5
     },
@@ -1011,19 +1017,14 @@
      "score": 4
     },
     {
-     "key": "E",
+     "key": "D",
      "text": "Diam saja karena ini urusan pribadi anggota grup",
      "score": 3
     },
     {
-     "key": "B",
+     "key": "E",
      "text": "Mendukung pesan itu karena warga berhak berpendapat",
      "score": 2
-    },
-    {
-     "key": "D",
-     "text": "Menyebarkan pesan yang sama ke grup lain untuk menguji reaksi",
-     "score": 1
     }
    ],
    "explanation": "Sikap anti-radikalisme: menolak dan menegur narasi kebencian tanpa bukti, meminta verifikasi, dan menjaga ruang digital kantor tetap sehat.",
@@ -1037,28 +1038,28 @@
    "options": [
     {
      "key": "A",
+     "text": "Menyalahkan sistem yang menghasilkan angka tersebut",
+     "score": 1
+    },
+    {
+     "key": "B",
      "text": "Segera melapor kesalahan, mengirimkan koreksi resmi, dan menjelaskan langkah pencegahan",
      "score": 5
     },
     {
-     "key": "E",
+     "key": "C",
      "text": "Menunggu rapat evaluasi berikutnya untuk menyampaikannya",
      "score": 4
     },
     {
-     "key": "B",
+     "key": "D",
      "text": "Menunggu pimpinan menemukannya sendiri agar tidak dianggap ceroboh",
      "score": 3
     },
     {
-     "key": "C",
+     "key": "E",
      "text": "Memperbaiki diam-diam tanpa memberi tahu bahwa versi lama salah",
      "score": 2
-    },
-    {
-     "key": "D",
-     "text": "Menyalahkan sistem yang menghasilkan angka tersebut",
-     "score": 1
     }
    ],
    "explanation": "Integritas profesional: laporkan kesalahan secepatnya dengan koreksi resmi dan langkah pencegahan, bukan menyembunyikan atau menunggu.",

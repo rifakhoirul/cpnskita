@@ -13,7 +13,7 @@
    "options": [
     {
      "key": "A",
-     "text": "Pertama, karena keputusan musyawarah wajib diserahkan kepada kepala desa",
+     "text": "Kedua, karena warga desa wajib taat pada kepala desa",
      "score": 0
     },
     {
@@ -23,17 +23,17 @@
     },
     {
      "key": "C",
-     "text": "Kedua, karena warga desa wajib taat pada kepala desa",
+     "text": "Pertama, karena keputusan musyawarah wajib diserahkan kepada kepala desa",
      "score": 0
     },
     {
      "key": "D",
-     "text": "Ketiga, karena musyawarah mempererat persatuan antardesa",
+     "text": "Kelima, karena kepala desa mewakili keadilan sosial",
      "score": 0
     },
     {
      "key": "E",
-     "text": "Kelima, karena kepala desa mewakili keadilan sosial",
+     "text": "Ketiga, karena musyawarah mempererat persatuan antardesa",
      "score": 0
     }
    ],
@@ -53,13 +53,13 @@
     },
     {
      "key": "B",
-     "text": "Pasal 29 ayat (2) tentang negara tidak berdasar atas satu agama",
-     "score": 0
+     "text": "Pasal 29 ayat (2) tentang kebebasan setiap penduduk memeluk agama dan beribadat menurut agamanya",
+     "score": 5
     },
     {
      "key": "C",
-     "text": "Pasal 29 ayat (2) tentang kebebasan setiap penduduk memeluk agama dan beribadat menurut agamanya",
-     "score": 5
+     "text": "Pasal 29 ayat (2) tentang negara tidak berdasar atas satu agama",
+     "score": 0
     },
     {
      "key": "D",
@@ -83,28 +83,28 @@
    "options": [
     {
      "key": "A",
-     "text": "Menawarkan referendum kemerdekaan kepada penduduk setempat",
-     "score": 0
-    },
-    {
-     "key": "B",
      "text": "Mengakui pemerintahan baru demi menghindari pertumpahan darah",
      "score": 0
     },
     {
-     "key": "C",
-     "text": "Menegaskan wilayah itu tetap bagian NKRI dan mengambil langkah penegakan kedaulatan sesuai hukum",
-     "score": 5
+     "key": "B",
+     "text": "Menawarkan referendum kemerdekaan kepada penduduk setempat",
+     "score": 0
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "Menyerahkan penyelesaian sepenuhnya kepada organisasi internasional",
      "score": 0
     },
     {
-     "key": "E",
+     "key": "D",
      "text": "Membiarkan wilayah tersebut mengatur dirinya sendiri tanpa campur tangan",
      "score": 0
+    },
+    {
+     "key": "E",
+     "text": "Menegaskan wilayah itu tetap bagian NKRI dan mengambil langkah penegakan kedaulatan sesuai hukum",
+     "score": 5
     }
    ],
    "explanation": "Salah satu konsensus kebangsaan adalah Negara Kesatuan Republik Indonesia yang wilayahnya tidak dapat dipisah-pisahkan. Deklarasi pemisahan diri bertentangan dengan konsensus itu, sehingga negara menegaskan kedaulatan atas wilayahnya melalui cara-cara yang sah."
@@ -118,23 +118,23 @@
    "options": [
     {
      "key": "A",
-     "text": "seragam sekolah adalah penyeragaman identitas yang dijamin negara",
-     "score": 0
-    },
-    {
-     "key": "B",
      "text": "keputusan sekolah sudah disetujui mayoritas orang tua",
      "score": 0
     },
     {
+     "key": "B",
+     "text": "Bhinneka Tunggal Ika hanya berlaku untuk perbedaan suku bangsa",
+     "score": 0
+    },
+    {
      "key": "C",
-     "text": "keberagaman cara beribadah dan berpakaian selayaknya dihargai, bukan disatukan secara paksa",
-     "score": 5
+     "text": "seragam sekolah adalah penyeragaman identitas yang dijamin negara",
+     "score": 0
     },
     {
      "key": "D",
-     "text": "Bhinneka Tunggal Ika hanya berlaku untuk perbedaan suku bangsa",
-     "score": 0
+     "text": "keberagaman cara beribadah dan berpakaian selayaknya dihargai, bukan disatukan secara paksa",
+     "score": 5
     },
     {
      "key": "E",
@@ -153,28 +153,28 @@
    "options": [
     {
      "key": "A",
-     "text": "Pancasila, UUD NRI Tahun 1945, otonomi daerah, dan Bhinneka Tunggal Ika",
+     "text": "Pancasila, UUD NRI Tahun 1945, pembukaan UUD, dan NKRI",
      "score": 0
     },
     {
      "key": "B",
-     "text": "Pancasila, UUD NRI Tahun 1945, Negara Kesatuan Republik Indonesia, dan Bhinneka Tunggal Ika",
-     "score": 5
-    },
-    {
-     "key": "C",
-     "text": "Pancasila, Sumpah Pemuda, Garuda Pancasila, dan Bhinneka Tunggal Ika",
+     "text": "Pancasila, UUD NRI Tahun 1945, otonomi daerah, dan Bhinneka Tunggal Ika",
      "score": 0
     },
     {
-     "key": "D",
+     "key": "C",
      "text": "UUD NRI Tahun 1945, NKRI, amandemen konstitusi, dan Bhinneka Tunggal Ika",
      "score": 0
     },
     {
-     "key": "E",
-     "text": "Pancasila, UUD NRI Tahun 1945, pembukaan UUD, dan NKRI",
+     "key": "D",
+     "text": "Pancasila, Sumpah Pemuda, Garuda Pancasila, dan Bhinneka Tunggal Ika",
      "score": 0
+    },
+    {
+     "key": "E",
+     "text": "Pancasila, UUD NRI Tahun 1945, Negara Kesatuan Republik Indonesia, dan Bhinneka Tunggal Ika",
+     "score": 5
     }
    ],
    "explanation": "Empat konsensus kebangsaan bangsa Indonesia adalah Pancasila sebagai dasar negara, UUD NRI Tahun 1945 sebagai konstitusi, NKRI sebagai bentuk negara, dan Bhinneka Tunggal Ika sebagai semboyan pemersatu keberagaman."
@@ -188,27 +188,27 @@
    "options": [
     {
      "key": "A",
-     "text": "warga kepulauan rajin bepergian ke ibu kota kabupaten",
-     "score": 0
-    },
-    {
-     "key": "B",
-     "text": "perluasan layanan administrasi digital membantu warga pelosok mengurus dokumen tanpa perjalanan jauh",
-     "score": 5
-    },
-    {
-     "key": "C",
-     "text": "aplikasi daring menggantikan seluruh pekerjaan kantor kependudukan",
-     "score": 0
-    },
-    {
-     "key": "D",
      "text": "pemerintah membangun jaringan internet di seluruh kepulauan",
      "score": 0
     },
     {
-     "key": "E",
+     "key": "B",
+     "text": "warga kepulauan rajin bepergian ke ibu kota kabupaten",
+     "score": 0
+    },
+    {
+     "key": "C",
      "text": "perjalanan berhari-hari ke ibu kota kabupaten sudah tidak ada lagi",
+     "score": 0
+    },
+    {
+     "key": "D",
+     "text": "perluasan layanan administrasi digital membantu warga pelosok mengurus dokumen tanpa perjalanan jauh",
+     "score": 5
+    },
+    {
+     "key": "E",
+     "text": "aplikasi daring menggantikan seluruh pekerjaan kantor kependudukan",
      "score": 0
     }
    ],
@@ -223,31 +223,31 @@
    "options": [
     {
      "key": "A",
-     "text": "Petugas menutup loker pukul dua belas, tetapi layanan kios mandiri tetap beroperasi.",
-     "score": 5
-    },
-    {
-     "key": "B",
-     "text": "Petugas menutup loker pukul dua belas, sehingga layanan kios mandiri tetap beroperasi.",
+     "text": "Petugas menutup loket pukul dua belas, sehingga layanan kios mandiri tetap beroperasi.",
      "score": 0
     },
     {
+     "key": "B",
+     "text": "Petugas menutup loket pukul dua belas, tetapi layanan kios mandiri tetap beroperasi.",
+     "score": 5
+    },
+    {
      "key": "C",
-     "text": "Petugas menutup loker pukul dua belas, karena layanan kios mandiri tetap beroperasi.",
+     "text": "Petugas menutup loket pukul dua belas, namun juga karena kios mandiri tetap buka.",
      "score": 0
     },
     {
      "key": "D",
-     "text": "Petugas menutup loker pukul dua belas, sedangkan ada jadwal baru mulai pekan depan.",
+     "text": "Petugas menutup loket pukul dua belas, sedangkan ada jadwal baru mulai pekan depan.",
      "score": 0
     },
     {
      "key": "E",
-     "text": "Petugas menutup loker pukul dua belas, namun juga karena kios mandiri tetap buka.",
+     "text": "Petugas menutup loket pukul dua belas, karena layanan kios mandiri tetap beroperasi.",
      "score": 0
     }
    ],
-   "explanation": "'Tetapi' tepat untuk menghubungkan dua pernyataan yang berlawanan arah: loker ditutup, tetapi kios mandiri tetap buka. 'Sehingga' dan 'karena' menyatakan sebab-akibat yang tidak logis pada kalimat itu."
+   "explanation": "'Tetapi' tepat untuk menghubungkan dua pernyataan yang berlawanan arah: loket ditutup, tetapi kios mandiri tetap buka. 'Sehingga' dan 'karena' menyatakan sebab-akibat yang tidak logis pada kalimat itu."
   },
   {
    "id": 308,
@@ -258,17 +258,17 @@
    "options": [
     {
      "key": "A",
-     "text": "Pemohon diminta membawa pas photo dan fotokopi kartu keluarga.",
-     "score": 0
-    },
-    {
-     "key": "B",
      "text": "Pemohon diminta membawa pasfoto dan fotokopi kartu keluarga.",
      "score": 5
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "Pemohon diminta membawa pas photo dan foto kopi kartu keluarga.",
+     "score": 0
+    },
+    {
+     "key": "C",
+     "text": "Pemohon diminta membawa passfoto dan fotocopy kartu keluarga.",
      "score": 0
     },
     {
@@ -278,46 +278,46 @@
     },
     {
      "key": "E",
-     "text": "Pemohon diminta membawa passfoto dan fotocopy kartu keluarga.",
+     "text": "Pemohon diminta membawa pas photo dan fotokopi kartu keluarga.",
      "score": 0
     }
    ],
-   "explanation": "Bentuk baku yang digabung adalah 'pasfoto' (satu kata) dan 'fotokopi' (bukan fotokopi/fotocopy/foto kopi). Kalimat B menggunakan keduanya secara baku."
+   "explanation": "'pasfoto' (satu kata) dan 'fotokopi' adalah bentuk baku; 'pas photo', 'foto kopi', 'fotocopy', dan 'passfoto' tidak baku. Kalimat B menggunakan keduanya secara baku."
   },
   {
    "id": 309,
    "subtest": "TWK",
    "submateri": "Bahasa Indonesia",
    "topic": "Analogi",
-   "question": "Kepala daerah : rencana kerja = ...",
+   "question": "Kalimat berikut yang paling sesuai kaidah bahasa Indonesia adalah ...",
    "options": [
     {
      "key": "A",
-     "text": "guru : gelar keilmuan",
-     "score": 0
+     "score": 5,
+     "text": "Para peserta seleksi diminta mengisi formulir data diri secara lengkap"
     },
     {
      "key": "B",
-     "text": "arsitek : cetak biru",
-     "score": 5
+     "score": 0,
+     "text": "Peserta-peserta seleksi semua diminta agar mengisi formulir lengkap"
     },
     {
      "key": "C",
-     "text": "pelukis : warna cat",
-     "score": 0
+     "score": 0,
+     "text": "Para peserta seleksi diminta untuk mengisi formulir secara lengkap data diri"
     },
     {
      "key": "D",
-     "text": "hakim : putusan pengadilan banding",
-     "score": 0
+     "score": 0,
+     "text": "Formulir data diri diisi oleh para peserta seleksi dengan lengkapnya"
     },
     {
      "key": "E",
-     "text": "wali kelas : jadwal piket murid",
-     "score": 0
+     "score": 0,
+     "text": "Para peserta seleksi diminta agar mengisi formulir secara lengkap data dirinya"
     }
    ],
-   "explanation": "Kepala daerah menyusun rencana kerja sebagai panduan menjalankan tugasnya, seperti arsitek menyusun cetak biru sebagai panduan membangun. Relasinya sama: pembuat dan dokumen perencanaan yang dibuatnya."
+   "explanation": "Kalimat efektif menempatkan pelengkap \"secara lengkap\" tepat setelah objek \"mengisi formulir data diri\". Varian lain meletakkan pelengkap atau unsur berantai di posisi yang tidak tepat sehingga tidak efektif."
   },
   {
    "id": 310,
@@ -328,8 +328,8 @@
    "options": [
     {
      "key": "A",
-     "text": "Dengan kemungkinan besar, diskon layanan digital pada akhir pekan menggeser antrean dari loket fisik ke kanal daring",
-     "score": 5
+     "text": "Aplikasi pemerintah bebas biaya sepanjang tahun",
+     "score": 0
     },
     {
      "key": "B",
@@ -338,17 +338,17 @@
     },
     {
      "key": "C",
+     "text": "Dengan kemungkinan besar, diskon layanan digital pada akhir pekan menggeser antrean dari loket fisik ke kanal daring",
+     "score": 5
+    },
+    {
+     "key": "D",
      "text": "Seluruh warga kini memakai aplikasi pemerintah",
      "score": 0
     },
     {
-     "key": "D",
-     "text": "Diskon akhir pekan menyebabkan antrean loket fisik naik dua kali lipat",
-     "score": 0
-    },
-    {
      "key": "E",
-     "text": "Aplikasi pemerintah bebas biaya sepanjang tahun",
+     "text": "Diskon akhir pekan menyebabkan antrean loket fisik naik dua kali lipat",
      "score": 0
     }
    ],
@@ -363,17 +363,17 @@
    "options": [
     {
      "key": "A",
-     "text": "36",
+     "text": "40",
      "score": 0
     },
     {
      "key": "B",
-     "text": "38",
-     "score": 5
+     "text": "37",
+     "score": 0
     },
     {
      "key": "C",
-     "text": "37",
+     "text": "36",
      "score": 0
     },
     {
@@ -383,8 +383,8 @@
     },
     {
      "key": "E",
-     "text": "40",
-     "score": 0
+     "text": "38",
+     "score": 5
     }
    ],
    "explanation": "Selisih antarsuku: +3, +5, +7, +9, sehingga suku berikutnya +11: 27+11=38. Pola kenaikan bilangan ganjil berurutan adalah kesimpulan yang diinduksi dari empat langkah yang teramati."
@@ -394,35 +394,35 @@
    "subtest": "TIU",
    "submateri": "Penalaran Induktif",
    "topic": "Generalisasi Kasus",
-   "question": "Semua peserta uji petik empat layanan samedan tahun lalu menyelesaikan berkas dalam waktu di bawah 15 menit; tahun ini sepuluh peserta uji coba awal juga selesai di bawah 15 menit. Simpulan paling wajar adalah ...",
+   "question": "Semua peserta uji petik empat layanan satu hari selesai tahun lalu menyelesaikan berkas dalam waktu di bawah 15 menit; tahun ini sepuluh peserta uji coba awal juga selesai di bawah 15 menit. Simpulan paling wajar adalah ...",
    "options": [
     {
      "key": "A",
-     "text": "Uji petik empat tahun ini dijamin selesai dalam waktu 10 menit",
+     "text": "Tidak ada lagi peserta yang akan menggunakan layanan satu hari selesai",
      "score": 0
     },
     {
      "key": "B",
-     "text": "Layanan samedan akan dihentikan tahun depan",
+     "text": "Uji petik empat tahun ini dijamin selesai dalam waktu 10 menit",
      "score": 0
     },
     {
      "key": "C",
-     "text": "Layanan samedan kemungkinan besar memang mampu menyelesaikan berkas di bawah 15 menit",
-     "score": 5
+     "text": "Peserta uji coba adalah petugas yang menyamar",
+     "score": 0
     },
     {
      "key": "D",
-     "text": "Tidak ada lagi peserta yang akan menggunakan layanan samedan",
-     "score": 0
+     "text": "Layanan satu hari selesai kemungkinan besar memang mampu menyelesaikan berkas di bawah 15 menit",
+     "score": 5
     },
     {
      "key": "E",
-     "text": "Peserta uji coba adalah petugas yang menyamar",
+     "text": "Layanan satu hari selesai akan dihentikan tahun depan",
      "score": 0
     }
    ],
-   "explanation": "Dari pengamatan berulang yang konsisten (uji tahun lalu dan uji coba tahun ini), simpulan induktif yang wajar adalah layanan samedan umumnya selesai di bawah 15 menit — bukan kepastian mutlak, karena induktif bersifat probabilistik."
+   "explanation": "Dari pengamatan berulang yang konsisten (uji tahun lalu dan uji coba tahun ini), simpulan induktif yang wajar adalah layanan satu hari selesai umumnya selesai di bawah 15 menit — bukan kepastian mutlak, karena induktif bersifat probabilistik."
   },
   {
    "id": 313,
@@ -438,7 +438,7 @@
     },
     {
      "key": "B",
-     "text": "S",
+     "text": "V",
      "score": 0
     },
     {
@@ -448,12 +448,12 @@
     },
     {
      "key": "D",
-     "text": "R",
+     "text": "S",
      "score": 0
     },
     {
      "key": "E",
-     "text": "V",
+     "text": "R",
      "score": 0
     }
    ],
@@ -468,27 +468,27 @@
    "options": [
     {
      "key": "A",
-     "text": "Semua kantor tanpa tanda tangan digital pasti bangkrut",
+     "text": "Kantor E tidak boleh menerapkan tanda tangan digital",
      "score": 0
     },
     {
      "key": "B",
-     "text": "Penerapan tanda tangan digital cenderung menurunkan jumlah antrean layanan",
-     "score": 5
-    },
-    {
-     "key": "C",
      "text": "Tanda tangan digital hanya cocok untuk kantor A dan B",
      "score": 0
     },
     {
+     "key": "C",
+     "text": "Penerapan tanda tangan digital cenderung menurunkan jumlah antrean layanan",
+     "score": 5
+    },
+    {
      "key": "D",
-     "text": "Penurunan antrean disebabkan penurunan jumlah pegawai",
+     "text": "Semua kantor tanpa tanda tangan digital pasti bangkrut",
      "score": 0
     },
     {
      "key": "E",
-     "text": "Kantor E tidak boleh menerapkan tanda tangan digital",
+     "text": "Penurunan antrean disebabkan penurunan jumlah pegawai",
      "score": 0
     }
    ],
@@ -503,8 +503,8 @@
    "options": [
     {
      "key": "A",
-     "text": "Sel dengan 6 titik",
-     "score": 5
+     "text": "Sel dengan 2 titik",
+     "score": 0
     },
     {
      "key": "B",
@@ -513,94 +513,94 @@
     },
     {
      "key": "C",
-     "text": "Sel dengan 5 titik",
-     "score": 0
-    },
-    {
-     "key": "D",
      "text": "Sel dengan 4 titik",
      "score": 0
     },
     {
-     "key": "E",
-     "text": "Sel dengan 2 titik",
+     "key": "D",
+     "text": "Sel dengan 5 titik",
      "score": 0
+    },
+    {
+     "key": "E",
+     "text": "Sel dengan 6 titik",
+     "score": 5
     }
    ],
    "explanation": "Kolom-kolom matriks mengikuti urutan jumlah titik 3, 4, 5, sehingga sel ? berisi 6 titik. Pola kenaikan +1 terbaca dari tiga sel pertama.",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><g stroke=\"#333\" fill=\"none\"><rect x=\"5\" y=\"5\" width=\"50\" height=\"50\"/><rect x=\"65\" y=\"5\" width=\"50\" height=\"50\"/><rect x=\"5\" y=\"65\" width=\"50\" height=\"50\"/><rect x=\"65\" y=\"65\" width=\"50\" height=\"50\"/></g><g fill=\"#333\"><circle cx=\"22\" cy=\"22\" r=\"4\"/><circle cx=\"38\" cy=\"22\" r=\"4\"/><circle cx=\"30\" cy=\"38\" r=\"4\"/><circle cx=\"82\" cy=\"22\" r=\"4\"/><circle cx=\"98\" cy=\"22\" r=\"4\"/><circle cx=\"82\" cy=\"38\" r=\"4\"/><circle cx=\"98\" cy=\"38\" r=\"4\"/><circle cx=\"90\" cy=\"54\" r=\"4\"/><circle cx=\"22\" cy=\"82\" r=\"4\"/><circle cx=\"38\" cy=\"82\" r=\"4\"/><circle cx=\"22\" cy=\"98\" r=\"4\"/><circle cx=\"38\" cy=\"98\" r=\"4\"/><circle cx=\"30\" cy=\"90\" r=\"4\"/><text x=\"90\" y=\"98\" font-size=\"24\" text-anchor=\"middle\">?</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><g stroke=\"#333\" fill=\"none\"><rect x=\"5\" y=\"5\" width=\"50\" height=\"50\"/><rect x=\"65\" y=\"5\" width=\"50\" height=\"50\"/><rect x=\"5\" y=\"65\" width=\"50\" height=\"50\"/><rect x=\"65\" y=\"65\" width=\"50\" height=\"50\"/></g><g fill=\"#333\"><circle cx=\"22\" cy=\"22\" r=\"4\"/><circle cx=\"38\" cy=\"22\" r=\"4\"/><circle cx=\"30\" cy=\"38\" r=\"4\"/><circle cx=\"82\" cy=\"22\" r=\"4\"/><circle cx=\"98\" cy=\"22\" r=\"4\"/><circle cx=\"82\" cy=\"38\" r=\"4\"/><circle cx=\"98\" cy=\"38\" r=\"4\"/><circle cx=\"22\" cy=\"82\" r=\"4\"/><circle cx=\"38\" cy=\"82\" r=\"4\"/><circle cx=\"22\" cy=\"98\" r=\"4\"/><circle cx=\"38\" cy=\"98\" r=\"4\"/><circle cx=\"30\" cy=\"90\" r=\"4\"/><text x=\"90\" y=\"98\" font-size=\"24\" text-anchor=\"middle\">?</text></g></svg>"
   },
   {
    "id": 316,
    "subtest": "TIU",
    "submateri": "Penalaran Matriks",
    "topic": "Matriks Jumlah Sisi",
-   "question": "Matriks 2x2: segitiga (3 sisi), persegi (4 sisi), belah ketupat (persegi yang diputar 45 derajat, 4 sisi), lalu satu sel kosong bertanda ?. Pola: setiap langkah berikutnya, jumlah sisi bangun bertambah satu. Bentuk pengisi sel ? adalah ...",
+   "question": "Perhatikan matriks 2x2 berikut. Segitiga memiliki 3 sisi, persegi memiliki 4 sisi, dan pentagon memiliki 5 sisi. Pola: jumlah sisi bertambah satu pada setiap sel. Bangun yang tepat untuk mengisi sel bertanda tanya (?) adalah ...",
    "options": [
     {
      "key": "A",
-     "text": "Lingkaran tanpa sudut",
-     "score": 0
+     "score": 0,
+     "text": "Persegi panjang"
     },
     {
      "key": "B",
-     "text": "Pentagon (lima sisi)",
-     "score": 5
+     "score": 0,
+     "text": "Lingkaran tanpa sudut"
     },
     {
      "key": "C",
-     "text": "Segitiga lagi",
-     "score": 0
+     "score": 0,
+     "text": "Segitiga sama sisi"
     },
     {
      "key": "D",
-     "text": "Persegi yang diperbesar",
-     "score": 0
+     "score": 0,
+     "text": "Pentagon (lima sisi)"
     },
     {
      "key": "E",
-     "text": "Garis lurus",
-     "score": 0
+     "score": 5,
+     "text": "Heksagon (enam sisi)"
     }
    ],
-   "explanation": "Urutan sisi: 3 (segitiga), 4 (persegi), 4 (belah ketupat, hanya rotasi persegi sehingga sisi tetap), sehingga sel ? berisi bangun 5 sisi, yaitu pentagon.",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><g stroke=\"#333\" fill=\"none\"><rect x=\"5\" y=\"5\" width=\"50\" height=\"50\"/><rect x=\"65\" y=\"5\" width=\"50\" height=\"50\"/><rect x=\"5\" y=\"65\" width=\"50\" height=\"50\"/><rect x=\"65\" y=\"65\" width=\"50\" height=\"50\"/></g><polygon points=\"30,15 45,45 15,45\" fill=\"#333\"/><rect x=\"75\" y=\"15\" width=\"30\" height=\"30\" fill=\"#333\"/><polygon points=\"30,75 45,90 30,105 15,90\" fill=\"#333\"/><text x=\"90\" y=\"100\" font-size=\"24\" text-anchor=\"middle\">?</text></svg>"
+   "explanation": "Jumlah sisi naik satu pada setiap sel: 3 (segitiga), 4 (persegi), 5 (pentagon), sehingga sel ? berisi bangun dengan 6 sisi, yaitu heksagon.",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 126 126\" width=\"180\" height=\"180\"><rect width=\"126\" height=\"126\" fill=\"white\"/><rect x=\"7\" y=\"7\" width=\"50\" height=\"50\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><rect x=\"68\" y=\"7\" width=\"50\" height=\"50\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><rect x=\"7\" y=\"68\" width=\"50\" height=\"50\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><rect x=\"68\" y=\"68\" width=\"50\" height=\"50\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><polygon points=\"32.0,17.0 45.0,39.5 19.0,39.5\" fill=\"#333\"/><rect x=\"78\" y=\"18\" width=\"30\" height=\"30\" fill=\"#333\"/><polygon points=\"32.0,78.0 46.3,88.4 40.8,105.1 23.2,105.1 17.7,88.4\" fill=\"#333\"/><text x=\"93\" y=\"99\" font-size=\"16\" text-anchor=\"middle\" fill=\"#333\" font-family=\"Arial\">?</text></svg>"
   },
   {
    "id": 317,
    "subtest": "TIU",
    "submateri": "Penalaran Matriks",
    "topic": "Matriks Pola Arsiran",
-   "question": "Matriks 2x2: sel kiri atas penuh arsir, sel kanan atas penuh arsir, sel kiri bawah penuh arsir, sel kanan bawah kosong bertanda ?. Pola: sel-sel penuh arsir tersusun diagonal berulang seperti papan catur yang disebarkan. Isi sel ? yang melanjutkan pola adalah ...",
+   "question": "Perhatikan matriks 2x2 berikut. Sel kiri-atas berisi kotak hitam penuh, sel kanan-atas kotak kosong, sel kiri-bawah kotak kosong; polanya berselang-seling seperti papan catur dengan ukuran bentuk seragam. Bentuk pada sel bertanda tanya (?) adalah ...",
    "options": [
     {
      "key": "A",
-     "text": "Sel berbentuk lingkaran arsir",
-     "score": 0
+     "score": 5,
+     "text": "Kotak hitam penuh (ukuran sama dengan lainnya)"
     },
     {
      "key": "B",
-     "text": "Sel penuh arsir (persegi hitam)",
-     "score": 5
+     "score": 0,
+     "text": "Lingkaran hitam kecil"
     },
     {
      "key": "C",
-     "text": "Sel kosong tanpa bentuk",
-     "score": 0
+     "score": 0,
+     "text": "Kotak bergaris diagonal"
     },
     {
      "key": "D",
-     "text": "Sel berisi dua garis melintang",
-     "score": 0
+     "score": 0,
+     "text": "Sel kosong tanpa bentuk"
     },
     {
      "key": "E",
-     "text": "Sel berisi huruf X kecil",
-     "score": 0
+     "score": 0,
+     "text": "Huruf X kecil"
     }
    ],
-   "explanation": "Tiga sel pertama semuanya penuh arsir mengikuti pola berulang, sehingga sel ? yang menutup pola juga sel penuh arsir. Pola berulang diinduksi dari tiga sel teramati.",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><g stroke=\"#333\" fill=\"none\"><rect x=\"5\" y=\"5\" width=\"50\" height=\"50\"/><rect x=\"65\" y=\"5\" width=\"50\" height=\"50\"/><rect x=\"5\" y=\"65\" width=\"50\" height=\"50\"/><rect x=\"65\" y=\"65\" width=\"50\" height=\"50\"/></g><rect x=\"5\" y=\"5\" width=\"50\" height=\"50\" fill=\"#333\"/><rect x=\"75\" y=\"15\" width=\"30\" height=\"30\" fill=\"#333\"/><rect x=\"15\" y=\"75\" width=\"30\" height=\"30\" fill=\"#333\"/><text x=\"90\" y=\"100\" font-size=\"24\" text-anchor=\"middle\">?</text></svg>"
+   "explanation": "Pola selang-seling hitam-kosong: sel ? berada diagonal dengan sel hitam kiri-atas, sehingga berisi kotak hitam penuh berukuran sama dengan kotak-kotak lainnya.",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 126 126\" width=\"180\" height=\"180\"><rect width=\"126\" height=\"126\" fill=\"white\"/><rect x=\"8\" y=\"8\" width=\"44\" height=\"44\" fill=\"#333\"/><rect x=\"68\" y=\"8\" width=\"44\" height=\"44\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><rect x=\"8\" y=\"68\" width=\"44\" height=\"44\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"90\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#333\" font-family=\"Arial\">?</text></svg>"
   },
   {
    "id": 318,
@@ -611,18 +611,18 @@
    "options": [
     {
      "key": "A",
-     "text": "Persegi",
-     "score": 5
-    },
-    {
-     "key": "B",
      "text": "Lingkaran",
      "score": 0
     },
     {
-     "key": "C",
+     "key": "B",
      "text": "Segitiga",
      "score": 0
+    },
+    {
+     "key": "C",
+     "text": "Persegi",
+     "score": 5
     },
     {
      "key": "D",
@@ -647,27 +647,27 @@
    "options": [
     {
      "key": "A",
-     "text": "Sisi bawah-tengah",
-     "score": 0
-    },
-    {
-     "key": "B",
-     "text": "Sisi atas-tengah lagi",
-     "score": 0
-    },
-    {
-     "key": "C",
      "text": "Sisi kiri-tengah",
      "score": 5
     },
     {
-     "key": "D",
+     "key": "B",
      "text": "Di tengah persegi",
      "score": 0
     },
     {
-     "key": "E",
+     "key": "C",
      "text": "Di sudut kiri atas",
+     "score": 0
+    },
+    {
+     "key": "D",
+     "text": "Sisi bawah-tengah",
+     "score": 0
+    },
+    {
+     "key": "E",
+     "text": "Sisi atas-tengah lagi",
      "score": 0
     }
    ],
@@ -683,28 +683,28 @@
    "options": [
     {
      "key": "A",
-     "text": "Mempelajari aplikasi secepat mungkin dan meminta contoh tugas digital dari rekan agar cepat setara dengan tim",
-     "score": 5
+     "text": "Memakai aplikasi sesekali tetapi menyimpan salinan manual untuk diri sendiri",
+     "score": 1
     },
     {
      "key": "B",
-     "text": "Meminta tim kembali memakai catatan manual karena Andi lebih nyaman",
+     "text": "Menunggu pelatihan resmi sebelum menyentuh aplikasi sama sekali",
      "score": 4
     },
     {
      "key": "C",
-     "text": "Menunggu pelatihan resmi sebelum menyentuh aplikasi sama sekali",
-     "score": 3
-    },
-    {
-     "key": "D",
      "text": "Hanya mengerjakan bagian yang bisa lewat pesan singkat",
      "score": 2
     },
     {
+     "key": "D",
+     "text": "Mempelajari aplikasi secepat mungkin dan meminta contoh tugas digital dari rekan agar cepat setara dengan tim",
+     "score": 5
+    },
+    {
      "key": "E",
-     "text": "Memakai aplikasi sesekali tetapi menyimpan salinan manual untuk diri sendiri",
-     "score": 1
+     "text": "Meminta tim kembali memakai catatan manual karena Andi lebih nyaman",
+     "score": 3
     }
    ],
    "explanation": "Sikap adaptif adalah cepat belajar dan mencari bantuan untuk mengejar ketertinggalan, bukan menolak perubahan atau menunggu pasif."
@@ -718,28 +718,28 @@
    "options": [
     {
      "key": "A",
-     "text": "Menunggu rekan lain memakainya lebih dulu lalu meniru tanpa memahami",
-     "score": 4
+     "text": "Meminta seluruh proses dilakukan rekan lain",
+     "score": 1
     },
     {
      "key": "B",
-     "text": "Menjelajahi fitur secara mandiri, membaca informasi resmi yang tersedia, dan mencatat langkah-langkahnya",
-     "score": 5
-    },
-    {
-     "key": "C",
-     "text": "Melaporkan bahwa sistem bermasalah karena tidak ada panduan",
-     "score": 3
-    },
-    {
-     "key": "D",
      "text": "Melanjutkan cara lama sampai ada sosialisasi wajib",
      "score": 2
     },
     {
+     "key": "C",
+     "text": "Menjelajahi fitur secara mandiri, membaca informasi resmi yang tersedia, dan mencatat langkah-langkahnya",
+     "score": 5
+    },
+    {
+     "key": "D",
+     "text": "Menunggu rekan lain memakainya lebih dulu lalu meniru tanpa memahami",
+     "score": 3
+    },
+    {
      "key": "E",
-     "text": "Meminta seluruh proses dilakukan rekan lain",
-     "score": 1
+     "text": "Melaporkan bahwa sistem bermasalah karena tidak ada panduan",
+     "score": 4
     }
    ],
    "explanation": "Adaptasi TIK menuntut inisiatif belajar mandiri: mencoba, membaca informasi resmi, dan mendokumentasikan prosedur agar mampu mandiri ke depan."
@@ -753,28 +753,28 @@
    "options": [
     {
      "key": "A",
-     "text": "Membantu menyelesaikan urusan warga saat itu juga, lalu menunjukkan langkah daring dengan bahasa sederhana agar berikutnya bisa mandiri",
-     "score": 5
+     "text": "Mencatat keluhan warga untuk diteruskan ke unit lain tanpa bertindak",
+     "score": 1
     },
     {
      "key": "B",
      "text": "Menyuruh warga pulang dan mencoba lagi sendiri di rumah",
-     "score": 4
+     "score": 2
     },
     {
      "key": "C",
      "text": "Menyelesaikan urusan tanpa menjelaskan apa pun agar antrean cepat habis",
-     "score": 3
+     "score": 4
     },
     {
      "key": "D",
      "text": "Menyarankan warga membawa anggota keluarga muda setiap kali datang",
-     "score": 2
+     "score": 3
     },
     {
      "key": "E",
-     "text": "Mencatat keluhan warga untuk diteruskan ke unit lain tanpa bertindak",
-     "score": 1
+     "text": "Membantu menyelesaikan urusan warga saat itu juga, lalu menunjukkan langkah daring dengan bahasa sederhana agar berikutnya bisa mandiri",
+     "score": 5
     }
    ],
    "explanation": "Adaptasi TIK dalam pelayanan berarti mengakomodasi pengguna yang kesulitan: layani dulu, edukasi cara digital, tanpa menyalahkan pengguna."
@@ -788,23 +788,23 @@
    "options": [
     {
      "key": "A",
-     "text": "Membuat sesi berbagi tips singkat antaranggota dan menugaskan rekan yang sudah mahir mendampingi yang kesulitan",
-     "score": 5
+     "text": "Melaporkan rekan yang mencela karena merusak semangat tim",
+     "score": 2
     },
     {
      "key": "B",
-     "text": "Membiarkan keluhan mengalir agar rekan merasa didengar, tanpa tindak lanjut",
+     "text": "Menunda migrasi sampai semua anggota merasa siap",
      "score": 4
     },
     {
      "key": "C",
-     "text": "Melaporkan rekan yang mencela karena merusak semangat tim",
-     "score": 3
+     "text": "Membuat sesi berbagi tips singkat antaranggota dan menugaskan rekan yang sudah mahir mendampingi yang kesulitan",
+     "score": 5
     },
     {
      "key": "D",
-     "text": "Menunda migrasi sampai semua anggota merasa siap",
-     "score": 2
+     "text": "Membiarkan keluhan mengalir agar rekan merasa didengar, tanpa tindak lanjut",
+     "score": 3
     },
     {
      "key": "E",
@@ -828,18 +828,18 @@
     },
     {
      "key": "B",
-     "text": "Keluar rapat diam-diam dan membaca notula nanti",
+     "text": "Menyalakan data pribadi tanpa memberi tahu siapa pun dan berharap stabil",
      "score": 4
     },
     {
      "key": "C",
-     "text": "Menyalakan data pribadi tanpa memberi tahu siapa pun dan berharap stabil",
-     "score": 3
+     "text": "Menuntut panitia menyediakan internet yang lebih baik sebelum lanjut",
+     "score": 2
     },
     {
      "key": "D",
-     "text": "Menuntut panitia menyediakan internet yang lebih baik sebelum lanjut",
-     "score": 2
+     "text": "Keluar rapat diam-diam dan membaca notula nanti",
+     "score": 3
     },
     {
      "key": "E",
@@ -858,28 +858,28 @@
    "options": [
     {
      "key": "A",
-     "text": "Menerima tugas, menyusun jadwal belajar bertahap, dan meminta akses sandbox untuk berlatih tanpa risiko",
-     "score": 5
-    },
-    {
-     "key": "B",
-     "text": "Mengatakan tidak mampu dan meminta tugas ditukar dengan rekan",
-     "score": 4
-    },
-    {
-     "key": "C",
-     "text": "Menerima, tetapi baru mulai belajar menjelang tenggat",
-     "score": 3
-    },
-    {
-     "key": "D",
      "text": "Meminta pelatihan berbayar eksternal sebelum mau mulai",
      "score": 2
     },
     {
-     "key": "E",
+     "key": "B",
+     "text": "Menerima, tetapi baru mulai belajar menjelang tenggat",
+     "score": 4
+    },
+    {
+     "key": "C",
      "text": "Belajar sambil bekerja langsung pada data produksi",
      "score": 1
+    },
+    {
+     "key": "D",
+     "text": "Mengatakan tidak mampu dan meminta tugas ditukar dengan rekan",
+     "score": 3
+    },
+    {
+     "key": "E",
+     "text": "Menerima tugas, menyusun jadwal belajar bertahap, dan meminta akses sandbox untuk berlatih tanpa risiko",
+     "score": 5
     }
    ],
    "explanation": "Respons adaptif: terima tantangan, pecah target belajar menjadi bertahap, dan cari lingkungan latihan aman. Menunda atau menolak menunjukkan resistensi terhadap TIK baru."
@@ -893,27 +893,27 @@
    "options": [
     {
      "key": "A",
-     "text": "Menawarkan bantuan secara pribadi dengan nada menghargai pengalaman senior, misalnya berbagi ringkasan langkah yang Anda buat",
-     "score": 5
-    },
-    {
-     "key": "B",
-     "text": "Membahas kelemahan senior dalam rapat agar semua sadar perlu pelatihan",
-     "score": 4
-    },
-    {
-     "key": "C",
      "text": "Membiarkan senior belajar sendiri demi menjaga gengsi",
      "score": 3
     },
     {
-     "key": "D",
+     "key": "B",
+     "text": "Menawarkan bantuan secara pribadi dengan nada menghargai pengalaman senior, misalnya berbagi ringkasan langkah yang Anda buat",
+     "score": 5
+    },
+    {
+     "key": "C",
      "text": "Mengerjakan seluruh pekerjaan digital senior tanpa bicara",
+     "score": 4
+    },
+    {
+     "key": "D",
+     "text": "Melaporkan senior ke atasan sebagai hambatan migrasi",
      "score": 2
     },
     {
      "key": "E",
-     "text": "Melaporkan senior ke atasan sebagai hambatan migrasi",
+     "text": "Membahas kelemahan senior dalam rapat agar semua sadar perlu pelatihan",
      "score": 1
     }
    ],
@@ -928,28 +928,28 @@
    "options": [
     {
      "key": "A",
-     "text": "Menyalahkan pihak pengelola sistem di depan warga agar mereka paham penyebabnya",
-     "score": 4
-    },
-    {
-     "key": "B",
-     "text": "Menutup loket sampai sistem pulih agar warga berhenti menunggu",
+     "text": "Menunggu pulih sambil membiarkan warga menunggu tanpa informasi",
      "score": 3
     },
     {
-     "key": "C",
-     "text": "Mengumumkan gangguan dengan tenang, melayani yang bisa lewat jalur alternatif, dan mencatat data warga untuk diproses begitu sistem pulih",
-     "score": 5
-    },
-    {
-     "key": "D",
-     "text": "Melayani hanya warga yang paling keras bersuara",
+     "key": "B",
+     "text": "Menyalahkan pihak pengelola sistem di depan warga agar mereka paham penyebabnya",
      "score": 2
     },
     {
-     "key": "E",
-     "text": "Menunggu pulih sambil membiarkan warga menunggu tanpa informasi",
+     "key": "C",
+     "text": "Melayani hanya warga yang paling keras bersuara",
      "score": 1
+    },
+    {
+     "key": "D",
+     "text": "Menutup loket sampai sistem pulih agar warga berhenti menunggu",
+     "score": 4
+    },
+    {
+     "key": "E",
+     "text": "Mengumumkan gangguan dengan tenang, melayani yang bisa lewat jalur alternatif, dan mencatat data warga untuk diproses begitu sistem pulih",
+     "score": 5
     }
    ],
    "explanation": "Adaptasi TIK mencakup penanganan gangguan: komunikasi tenang, jalur alternatif, dan pencatatan agar tidak ada warga tergelincir saat sistem pulih."
@@ -968,23 +968,23 @@
     },
     {
      "key": "B",
-     "text": "Langsung menerapkannya untuk seluruh kantor tanpa izin",
+     "text": "Menunggu kantor lain lebih dulu menerapkannya",
      "score": 4
     },
     {
      "key": "C",
-     "text": "Menyimpan temuan untuk diri sendiri agar tetap diungguli",
-     "score": 3
+     "text": "Menolak karena AI berisiko meskipun belum dianalisis",
+     "score": 1
     },
     {
      "key": "D",
-     "text": "Menunggu kantor lain lebih dulu menerapkannya",
+     "text": "Menyimpan temuan untuk diri sendiri agar tetap diungguli",
      "score": 2
     },
     {
      "key": "E",
-     "text": "Menolak karena AI berisiko meskipun belum dianalisis",
-     "score": 1
+     "text": "Langsung menerapkannya untuk seluruh kantor tanpa izin",
+     "score": 3
     }
    ],
    "explanation": "Sikap adaptif yang bertanggung jawab: uji, ukur, lalu usulkan resmi dengan data. Menerapkan tanpa izin atau menyimpan untuk diri sama-sama merugikan organisasi."
@@ -998,28 +998,28 @@
    "options": [
     {
      "key": "A",
+     "text": "Menunggu semua pegawai mahir sebelum menetapkan pembagian",
+     "score": 1
+    },
+    {
+     "key": "B",
      "text": "Membagi tugas menurut kemampuan sementara, sambil menyediakan pendampingan agar rekan manual meningkat bertahap",
      "score": 5
     },
     {
-     "key": "B",
-     "text": "Memberi seluruh tugas digital pada yang mahir sampai transisi tuntas",
-     "score": 4
-    },
-    {
      "key": "C",
-     "text": "Memberi tugas digital sama rata tanpa memandang kemampuan",
+     "text": "Memberi seluruh tugas digital pada yang mahir sampai transisi tuntas",
      "score": 3
     },
     {
      "key": "D",
-     "text": "Memisahkan tim menjadi kelompok manual dan kelompok digital permanen",
-     "score": 2
+     "text": "Memberi tugas digital sama rata tanpa memandang kemampuan",
+     "score": 4
     },
     {
      "key": "E",
-     "text": "Menunggu semua pegawai mahir sebelum menetapkan pembagian",
-     "score": 1
+     "text": "Memisahkan tim menjadi kelompok manual dan kelompok digital permanen",
+     "score": 2
     }
    ],
    "explanation": "Pembagian adaptif menjaga layanan tetap jalan, sementara pendampingan memastikan seluruh anggota naik kelas — bukan membiarkan kesenjangan mengeras."
@@ -1033,28 +1033,28 @@
    "options": [
     {
      "key": "A",
+     "text": "Memindahkan sebagian kecil data lalu membiarkan sisanya",
+     "score": 1
+    },
+    {
+     "key": "B",
      "text": "Memverifikasi data di aplikasi lama, mencadangkannya, lalu mempelajari format impor aplikasi baru sebelum memindahkan",
      "score": 5
     },
     {
-     "key": "B",
-     "text": "Mengetik ulang seluruh data tanpa pencadangan agar cepat selesai",
-     "score": 4
-    },
-    {
      "key": "C",
-     "text": "Menunggu teknisi memindahkan semua tanpa keterlibatan Anda",
+     "text": "Mengetik ulang seluruh data tanpa pencadangan agar cepat selesai",
      "score": 3
     },
     {
      "key": "D",
-     "text": "Melaporkan aplikasi baru rusak dan tetap memakai aplikasi lama",
-     "score": 2
+     "text": "Menunggu teknisi memindahkan semua tanpa keterlibatan Anda",
+     "score": 4
     },
     {
      "key": "E",
-     "text": "Memindahkan sebagian kecil data lalu membiarkan sisanya",
-     "score": 1
+     "text": "Melaporkan aplikasi baru rusak dan tetap memakai aplikasi lama",
+     "score": 2
     }
    ],
    "explanation": "Langkah adaptif yang aman: verifikasi, cadangkan, pahami format, baru migrasi. Tanpa cadangan, kesalahan migrasi bisa berakibat data hilang permanen."

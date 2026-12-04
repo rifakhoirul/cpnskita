@@ -2,7 +2,7 @@
 import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import CPNSEngine from '../js/cpns-engine.js';
-import CPNSTryout from '../js/tryout.js';
+import CPNSTryout from '../js/tryout-3.js';
 
 const bank = JSON.parse(readFileSync(new URL('../data/skd-mini-bank.json', import.meta.url), 'utf-8'));
 const soal = bank.soal;
@@ -146,6 +146,69 @@ describe('skd-packages.json — manifest multi-paket', () => {
       'Penalaran Induktif', 'Silogisme', 'Penalaran Analitis', 'Berhitung', 'Deret Angka',
       'Perbandingan Kuantitatif', 'Soal Cerita', 'Figural Serial', 'Analogi Gambar', 'Penalaran Matriks',
     ]));
+  });
+});
+
+describe('revisi audit kualitas — distribusi kunci & konten tetap', () => {
+  const fiveKey = (q) => q.options.filter((o) => o.score === 5)[0].key;
+  test('distribusi opsi skor 5 tiap paket menjangkau A-E & tidak ada huruf > 40%', () => {
+    for (const { pkg, bank } of allBanks) {
+      const cnt = {};
+      'ABCDE'.split('').forEach((k) => { cnt[k] = 0; });
+      bank.soal.forEach((q) => { cnt[fiveKey(q)]++; });
+      'ABCDE'.split('').forEach((k) => expect(cnt[k]).toBeGreaterThan(0));
+      expect(Math.max(...Object.values(cnt))).toBeLessThanOrEqual(Math.ceil(pkg.questions * 0.4));
+    }
+  });
+  test('kunci tetap: #139 = B, #162 = "3 titik", #163 = "Ke kanan", mini #3 = "sepertiga"', () => {
+    const q139 = fullBank.soal.find((q) => q.id === 139);
+    expect(q139.options.find((o) => o.score === 5).text).toBe('B');
+    expect(q139.explanation).toContain('tertinggi kedua adalah B');
+    const q162 = fullBank.soal.find((q) => q.id === 162);
+    expect(q162.options.find((o) => o.score === 5).text).toContain('3 titik');
+    expect(q162.options.find((o) => o.score === 5).text).not.toContain('4 titik');
+    const q163 = fullBank.soal.find((q) => q.id === 163);
+    expect(q163.options.find((o) => o.score === 5).text).toContain('Ke kanan');
+    const q3 = bank.soal.find((q) => q.id === 3);
+    expect(JSON.stringify(q3.options)).toContain('sepertiga');
+    expect(q3.explanation).toContain('sepertiga');
+    expect(JSON.stringify(q3)).not.toContain('seperempat');
+    expect(bank.soal.find((q) => q.id === 16).submateri).toBe('Penalaran Induktif');
+    const q309 = updateBank.soal.find((q) => q.id === 309);
+    expect(q309.question).not.toContain('rencana kerja');
+    const q315 = updateBank.soal.find((q) => q.id === 315);
+    expect(q315.options.find((o) => o.score === 5).text).toContain('6 titik');
+  });
+  test('SVG tidak membocorkan jawaban (#156 & mini #10 pakai tanda "?")', () => {
+    const q156 = fullBank.soal.find((q) => q.id === 156);
+    expect(q156.svg).toContain('?');
+    const q10 = bank.soal.find((q) => q.id === 10);
+    expect(q10.svg).toContain('?');
+    const q316 = updateBank.soal.find((q) => q.id === 316);
+    expect(q316.options.find((o) => o.score === 5).text).toContain('Heksagon');
+    const q317 = updateBank.soal.find((q) => q.id === 317);
+    expect(q317.options.find((o) => o.score === 5).text).toContain('Kotak hitam penuh');
+  });
+  test('tidak ada opsi TKP skor 4 yang berisi pelanggaran integritas/etika', () => {
+    const deny = ['suap', 'phishing', 'membentak', 'hasutan', 'melanggar prosedur',
+      'menyalahkan', 'akun pribadi', 'istirahat saat', 'mengisi data karena',
+      'memihak yang paling banyak', 'menolak mentah', 'tanda tangan dokumen',
+      'menandatangani karena atasan'];
+    for (const { bank } of allBanks) {
+      for (const q of bank.soal.filter((x) => x.subtest === 'TKP')) {
+        for (const o of q.options.filter((x) => x.score === 4)) {
+          for (const d of deny) {
+            expect(o.text.toLowerCase(), `#${q.id} skor4: ${o.text}`).not.toContain(d);
+          }
+        }
+      }
+    }
+  });
+  test('tanpa typo yang sudah direvisi', () => {
+    const blob = JSON.stringify([bank, fullBank, updateBank]);
+    ['samedan', 'pasafian', 'formil', 'kuasahi', 'akantor', 'Bhineka', 'penyatukan'].forEach((t) => {
+      expect(blob).not.toContain(t);
+    });
   });
 });
 

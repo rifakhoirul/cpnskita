@@ -606,7 +606,7 @@
     },
     {
      "key": "C",
-     "text": "Penyebaran informasi hoaks dan ideologi yang memecah bela melalui media digital",
+     "text": "Penyebaran informasi hoaks dan ideologi yang memecah belah melalui media digital",
      "score": 5
     },
     {
@@ -1367,7 +1367,7 @@
     {
      "key": "A",
      "text": "B",
-     "score": 0
+     "score": 5
     },
     {
      "key": "B",
@@ -1387,10 +1387,10 @@
     {
      "key": "E",
      "text": "A",
-     "score": 5
+     "score": 0
     }
    ],
-   "explanation": "Urutan dari tertinggi: A > B > C > D, sehingga yang tertinggi kedua adalah A."
+   "explanation": "Urutan dari tertinggi: A > B > C > D, sehingga yang tertinggi kedua adalah B."
   },
   {
    "id": 140,
@@ -1986,7 +1986,7 @@
     }
    ],
    "explanation": "Jumlah titik bertambah satu pada setiap kotak (1, 2, 3, ...) sehingga kotak keempat berisi 4 titik.",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect x=\"6\" y=\"40\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"19\" cy=\"53\" r=\"3\" fill=\"#333\"/><rect x=\"35\" y=\"40\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"44\" cy=\"48\" r=\"3\" fill=\"#333\"/><circle cx=\"52\" cy=\"58\" r=\"3\" fill=\"#333\"/><rect x=\"64\" y=\"40\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"77\" cy=\"47\" r=\"3\" fill=\"#333\"/><circle cx=\"72\" cy=\"58\" r=\"3\" fill=\"#333\"/><circle cx=\"82\" cy=\"58\" r=\"3\" fill=\"#333\"/><rect x=\"93\" y=\"40\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"102\" cy=\"48\" r=\"3\" fill=\"#333\"/><circle cx=\"110\" cy=\"48\" r=\"3\" fill=\"#333\"/><circle cx=\"102\" cy=\"58\" r=\"3\" fill=\"#333\"/><circle cx=\"110\" cy=\"58\" r=\"3\" fill=\"#333\"/><text x=\"106\" y=\"85\" font-size=\"14\" text-anchor=\"middle\">?</text></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect x=\"6\" y=\"40\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"19\" cy=\"53\" r=\"3\" fill=\"#333\"/><rect x=\"35\" y=\"40\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"44\" cy=\"48\" r=\"3\" fill=\"#333\"/><circle cx=\"52\" cy=\"58\" r=\"3\" fill=\"#333\"/><rect x=\"64\" y=\"40\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"77\" cy=\"47\" r=\"3\" fill=\"#333\"/><circle cx=\"72\" cy=\"58\" r=\"3\" fill=\"#333\"/><circle cx=\"82\" cy=\"58\" r=\"3\" fill=\"#333\"/><rect x=\"93\" y=\"40\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><text x=\"106\" y=\"58\" font-size=\"14\" text-anchor=\"middle\" fill=\"#333\" font-family=\"Arial\">?</text></svg>"
   },
   {
    "id": 157,
@@ -2165,7 +2165,7 @@
      "score": 5
     }
    ],
-   "explanation": "Relasi pasangan atas adalah pencerminan terhadap garis vertikal, sehingga arsiran bagian atas menjadi arsiran bagian bawah.",
+   "explanation": "Gambar ketiga menunjukkan pembalikan sisi arsiran ke sisi yang berlawanan (kiri↔kanan, atas↔bawah). Gambar yang mengikuti pola ini adalah pilihan B.",
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><path d=\"M40,20 A25,25 0 0 0 40,70 Z\" fill=\"#333\"/><circle cx=\"40\" cy=\"45\" r=\"25\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"72\" y=\"50\" font-size=\"14\">:</text><circle cx=\"100\" cy=\"45\" r=\"25\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M100,20 A25,25 0 0 1 100,70 Z\" fill=\"#333\"/><text x=\"60\" y=\"105\" font-size=\"12\" text-anchor=\"middle\">(pasangan atas)</text></svg>"
   },
   {
@@ -2183,7 +2183,7 @@
     {
      "key": "B",
      "text": "3 titik",
-     "score": 0
+     "score": 5
     },
     {
      "key": "C",
@@ -2198,10 +2198,10 @@
     {
      "key": "E",
      "text": "4 titik",
-     "score": 5
+     "score": 0
     }
    ],
-   "explanation": "Jumlah titik tiap baris = 9 (2+3+4 dan 1+4+4), maka sel tanda tanya = 9 - 3 - 3 = 4 titik.",
+   "explanation": "Jumlah titik tiap baris = 9 (2+3+4 dan 1+4+4), maka sel tanda tanya = 9 - 3 - 3 = 3 titik.",
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect x=\"8\" y=\"8\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"18\" cy=\"18\" r=\"3\" fill=\"#333\"/><circle cx=\"28\" cy=\"18\" r=\"3\" fill=\"#333\"/><rect x=\"44\" y=\"8\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"54\" cy=\"18\" r=\"3\" fill=\"#333\"/><circle cx=\"64\" cy=\"18\" r=\"3\" fill=\"#333\"/><circle cx=\"54\" cy=\"28\" r=\"3\" fill=\"#333\"/><rect x=\"80\" y=\"8\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"90\" cy=\"18\" r=\"3\" fill=\"#333\"/><circle cx=\"100\" cy=\"18\" r=\"3\" fill=\"#333\"/><circle cx=\"90\" cy=\"28\" r=\"3\" fill=\"#333\"/><circle cx=\"100\" cy=\"28\" r=\"3\" fill=\"#333\"/><rect x=\"8\" y=\"44\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"18\" cy=\"54\" r=\"3\" fill=\"#333\"/><rect x=\"44\" y=\"44\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"54\" cy=\"54\" r=\"3\" fill=\"#333\"/><circle cx=\"64\" cy=\"54\" r=\"3\" fill=\"#333\"/><circle cx=\"54\" cy=\"64\" r=\"3\" fill=\"#333\"/><circle cx=\"64\" cy=\"64\" r=\"3\" fill=\"#333\"/><rect x=\"80\" y=\"44\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"90\" cy=\"54\" r=\"3\" fill=\"#333\"/><circle cx=\"100\" cy=\"54\" r=\"3\" fill=\"#333\"/><circle cx=\"90\" cy=\"64\" r=\"3\" fill=\"#333\"/><circle cx=\"100\" cy=\"64\" r=\"3\" fill=\"#333\"/><rect x=\"8\" y=\"80\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"18\" cy=\"90\" r=\"3\" fill=\"#333\"/><circle cx=\"28\" cy=\"90\" r=\"3\" fill=\"#333\"/><circle cx=\"18\" cy=\"100\" r=\"3\" fill=\"#333\"/><rect x=\"44\" y=\"80\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><text x=\"59\" y=\"102\" font-size=\"14\" text-anchor=\"middle\">?</text><rect x=\"80\" y=\"80\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><circle cx=\"90\" cy=\"90\" r=\"3\" fill=\"#333\"/><circle cx=\"100\" cy=\"90\" r=\"3\" fill=\"#333\"/><circle cx=\"90\" cy=\"100\" r=\"3\" fill=\"#333\"/></svg>"
   },
   {
@@ -2209,17 +2209,17 @@
    "subtest": "TIU",
    "submateri": "Penalaran Matriks",
    "topic": "Matriks rotasi",
-   "question": "Gambar kisi 3x3 berisi anak panah. Arah panah berubah 90 derajat searah jarum jam dari satu sel ke sel berikutnya (kanan, bawah, kiri, atas, dan berulang). Sel terakhir kanan bawah bertanda tanya; arah panahnya adalah ...",
+   "question": "Perhatikan pola panah pada matriks 3x3 berikut. Panah pada setiap sel berotasi 90° searah jarum jam dari sel sebelumnya (kanan → bawah → kiri → atas, berulang). Arah panah pada sel bertanda tanya (?) adalah ...",
    "options": [
     {
      "key": "A",
      "text": "Ke kanan",
-     "score": 0
+     "score": 5
     },
     {
      "key": "B",
      "text": "Ke atas",
-     "score": 5
+     "score": 0
     },
     {
      "key": "C",
@@ -2237,8 +2237,8 @@
      "score": 0
     }
    ],
-   "explanation": "Urutan arah berputar 90 derajat searah jarum jam: kanan, bawah, kiri, atas. Sel kesembilan adalah kelanjutan kelima siklus, yaitu kembali ke arah atas setelah keempat sel sebelumnya kanan-bawah-kiri-atas dari awal baris ketiga.",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect x=\"7\" y=\"7\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><line x1=\"15\" y1=\"23\" x2=\"31\" y2=\"23\" stroke=\"#333\" stroke-width=\"3\"/><polygon points=\"31,23 26,19 26,27\" fill=\"#333\"/><rect x=\"43\" y=\"7\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><line x1=\"59\" y1=\"15\" x2=\"59\" y2=\"31\" stroke=\"#333\" stroke-width=\"3\"/><polygon points=\"59,31 55,26 63,26\" fill=\"#333\"/><rect x=\"79\" y=\"7\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><line x1=\"103\" y1=\"23\" x2=\"87\" y2=\"23\" stroke=\"#333\" stroke-width=\"3\"/><polygon points=\"87,23 92,19 92,27\" fill=\"#333\"/><rect x=\"7\" y=\"43\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><line x1=\"23\" y1=\"51\" x2=\"23\" y2=\"67\" stroke=\"#333\" stroke-width=\"3\"/><polygon points=\"23,67 19,62 27,62\" fill=\"#333\"/><rect x=\"43\" y=\"43\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><line x1=\"67\" y1=\"59\" x2=\"51\" y2=\"59\" stroke=\"#333\" stroke-width=\"3\"/><polygon points=\"51,59 56,55 56,63\" fill=\"#333\"/><rect x=\"79\" y=\"43\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><line x1=\"87\" y1=\"59\" x2=\"103\" y2=\"59\" stroke=\"#333\" stroke-width=\"3\"/><polygon points=\"103,59 98,55 98,63\" fill=\"#333\"/><rect x=\"7\" y=\"79\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><line x1=\"31\" y1=\"95\" x2=\"15\" y2=\"95\" stroke=\"#333\" stroke-width=\"3\"/><polygon points=\"15,95 20,91 20,99\" fill=\"#333\"/><rect x=\"43\" y=\"79\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><line x1=\"51\" y1=\"95\" x2=\"67\" y2=\"95\" stroke=\"#333\" stroke-width=\"3\"/><polygon points=\"67,95 62,91 62,99\" fill=\"#333\"/><rect x=\"79\" y=\"79\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" /><text x=\"95\" y=\"100\" font-size=\"14\" text-anchor=\"middle\">?</text></svg>"
+   "explanation": "Urutan rotasi searah jarum jam: sel 1 kanan, sel 2 bawah, sel 3 kiri, sel 4 atas, sel 5 kanan, sel 6 bawah, sel 7 kiri, sel 8 atas. Sel 9 melanjutkan siklus keempat, yaitu berotasi menuju arah kanan.",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 126 126\" width=\"180\" height=\"180\"><rect width=\"126\" height=\"126\" fill=\"white\"/><rect x=\"7\" y=\"7\" width=\"32\" height=\"32\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><rect x=\"43\" y=\"7\" width=\"32\" height=\"32\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><rect x=\"79\" y=\"7\" width=\"32\" height=\"32\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><rect x=\"7\" y=\"43\" width=\"32\" height=\"32\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><rect x=\"43\" y=\"43\" width=\"32\" height=\"32\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><rect x=\"79\" y=\"43\" width=\"32\" height=\"32\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><rect x=\"7\" y=\"79\" width=\"32\" height=\"32\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><rect x=\"43\" y=\"79\" width=\"32\" height=\"32\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><rect x=\"79\" y=\"79\" width=\"32\" height=\"32\" fill=\"white\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"23\" x2=\"31\" y2=\"23\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"31,23 26,19 26,27\" fill=\"#333\"/><line x1=\"59\" y1=\"15\" x2=\"59\" y2=\"31\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"59,31 55,26 63,26\" fill=\"#333\"/><line x1=\"103\" y1=\"23\" x2=\"87\" y2=\"23\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"87,23 92,19 92,27\" fill=\"#333\"/><line x1=\"23\" y1=\"67\" x2=\"23\" y2=\"51\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"23,51 19,56 27,56\" fill=\"#333\"/><line x1=\"51\" y1=\"59\" x2=\"67\" y2=\"59\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"67,59 62,55 62,63\" fill=\"#333\"/><line x1=\"95\" y1=\"51\" x2=\"95\" y2=\"67\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"95,67 91,62 99,62\" fill=\"#333\"/><line x1=\"31\" y1=\"95\" x2=\"15\" y2=\"95\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"15,95 20,91 20,99\" fill=\"#333\"/><line x1=\"59\" y1=\"103\" x2=\"59\" y2=\"87\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"59,87 55,92 63,92\" fill=\"#333\"/><text x=\"95\" y=\"100\" font-size=\"16\" text-anchor=\"middle\" fill=\"#333\" font-family=\"Arial\">?</text></svg>"
   },
   {
    "id": 164,
@@ -2367,17 +2367,17 @@
     {
      "key": "C",
      "text": "Membentak warga di depan umum agar jadi pelajaran",
-     "score": 3
+     "score": 1
     },
     {
      "key": "D",
      "text": "Membiarkan penyalipan karena hanya satu orang",
-     "score": 2
+     "score": 3
     },
     {
      "key": "E",
      "text": "Menutup loket sementara untuk menghentikan penyalipan",
-     "score": 1
+     "score": 2
     }
    ],
    "explanation": "Asas pelayanan publik adalah keadilan dan kesetaraan; petugas menegakkan antrean dengan sopan tanpa diskriminasi maupun emosi berlebihan."
@@ -2392,7 +2392,7 @@
     {
      "key": "A",
      "text": "Menyalahkan petugas shift sebelumnya di depan warga",
-     "score": 4
+     "score": 2
     },
     {
      "key": "B",
@@ -2402,7 +2402,7 @@
     {
      "key": "C",
      "text": "Meminta warga menunggu tanpa penjelasan apa pun",
-     "score": 2
+     "score": 4
     },
     {
      "key": "D",
@@ -2427,7 +2427,7 @@
     {
      "key": "A",
      "text": "Menyimpannya sendiri agar menjadi yang tercepat di kantor",
-     "score": 4
+     "score": 2
     },
     {
      "key": "B",
@@ -2437,7 +2437,7 @@
     {
      "key": "C",
      "text": "Menunggu semua kantor lain menerapkannya lebih dulu",
-     "score": 2
+     "score": 3
     },
     {
      "key": "D",
@@ -2447,7 +2447,7 @@
     {
      "key": "E",
      "text": "Menerapkan langsung tanpa memberi tahu siapa pun",
-     "score": 3
+     "score": 4
     }
    ],
    "explanation": "Inovasi layanan terbaik diuji, dibuktikan, lalu dibagikan agar seluruh layanan meningkat, dengan tetap melaporkan kepada atasan."
@@ -2472,17 +2472,17 @@
     {
      "key": "C",
      "text": "Memihak yang bicara lebih lama karena tampak tahu aturan",
-     "score": 4
+     "score": 2
     },
     {
      "key": "D",
      "text": "Meminta keduanya menyelesaikan di luar kantor",
-     "score": 2
+     "score": 3
     },
     {
      "key": "E",
      "text": "Memihak warga yang datang lebih dulu tanpa memeriksa berkas",
-     "score": 3
+     "score": 4
     }
    ],
    "explanation": "Petugas publik harus netral, mendengarkan semua pihak, dan mengambil keputusan berdasarkan fakta dan prosedur, bukan kesan atau tekanan."
@@ -2527,22 +2527,22 @@
    "subtest": "TKP",
    "submateri": "Pelayanan Publik",
    "topic": "Empati",
-   "question": "Anda bertugas di daerah dengan banyak warga yang berbahasa daerah dan kurang paham bahasa formil. Sikap terbaik adalah ...",
+   "question": "Anda bertugas di daerah dengan banyak warga yang berbahasa daerah dan kurang paham bahasa formal. Sikap terbaik adalah ...",
    "options": [
     {
      "key": "A",
-     "text": "Melayani hanya warga yang bisa berbahasa formil",
+     "text": "Melayani hanya warga yang bisa berbahasa formal",
      "score": 3
     },
     {
      "key": "B",
      "text": "Membiarkan penerjemah tidak resmi mengurus semua",
-     "score": 2
+     "score": 4
     },
     {
      "key": "C",
-     "text": "Meminta semua warga belajar bahasa formil sebelum dilayani",
-     "score": 4
+     "text": "Meminta semua warga belajar bahasa formal sebelum dilayani",
+     "score": 2
     },
     {
      "key": "D",
@@ -2567,12 +2567,12 @@
     {
      "key": "A",
      "text": "Berpura-pura tidak mendengar tawaran itu",
-     "score": 1
+     "score": 3
     },
     {
      "key": "B",
      "text": "Menerima karena warga yang berinisiatif",
-     "score": 4
+     "score": 1
     },
     {
      "key": "C",
@@ -2587,7 +2587,7 @@
     {
      "key": "E",
      "text": "Menolak tetapi tetap mendahulukan agar tidak dianggap sombong",
-     "score": 3
+     "score": 4
     }
    ],
    "explanation": "Integritas pelayanan menuntut penolakan tegas terhadap pungutan tidak resmi dan penegakan prosedur yang sama bagi semua warga."
@@ -2602,7 +2602,7 @@
     {
      "key": "A",
      "text": "Melapor agar satu rekan dipindahkan",
-     "score": 3
+     "score": 4
     },
     {
      "key": "B",
@@ -2612,12 +2612,12 @@
     {
      "key": "C",
      "text": "Membiarkan sampai salah satu pihak mengalah sendiri",
-     "score": 4
+     "score": 2
     },
     {
      "key": "D",
      "text": "Bekerja sendiri agar tidak terlibat konflik",
-     "score": 2
+     "score": 3
     },
     {
      "key": "E",
@@ -2642,17 +2642,17 @@
     {
      "key": "B",
      "text": "Menyimpannya karena bukan tugas Anda",
-     "score": 4
+     "score": 3
     },
     {
      "key": "C",
      "text": "Menunggu diminta baru berbagi dengan syarat",
-     "score": 1
+     "score": 4
     },
     {
      "key": "D",
      "text": "Menjual informasinya dalam bentuk layanan pribadi",
-     "score": 3
+     "score": 1
     },
     {
      "key": "E",
@@ -2682,7 +2682,7 @@
     {
      "key": "C",
      "text": "Menolak mentah-mentah karena sedang sibuk",
-     "score": 4
+     "score": 2
     },
     {
      "key": "D",
@@ -2692,7 +2692,7 @@
     {
      "key": "E",
      "text": "Meminta unit lain mengurus sendiri datanya",
-     "score": 2
+     "score": 4
     }
    ],
    "explanation": "Mengelola jejaring kerja berarti berkomunikasi terbuka tentang kapasitas dan prioritas agar kedua pihak mendapat solusi, bukan menolak atau menerima tanpa rencana."
@@ -2742,7 +2742,7 @@
     {
      "key": "A",
      "text": "Menghindari diri karena bukan urusan Anda",
-     "score": 2
+     "score": 3
     },
     {
      "key": "B",
@@ -2752,17 +2752,17 @@
     {
      "key": "C",
      "text": "Membiarkan mereka berpanjang lebar sampai selesai",
-     "score": 3
+     "score": 4
     },
     {
      "key": "D",
      "text": "Memihak yang paling banyak bicara",
-     "score": 4
+     "score": 1
     },
     {
      "key": "E",
      "text": "Menyarankan keduanya sama-sama tidak diakui",
-     "score": 1
+     "score": 2
     }
    ],
    "explanation": "Anggota tim yang baik membantu meredakan konflik dengan fakta objektif dan adil, bukan memihak atau menghindar."
@@ -2777,17 +2777,17 @@
     {
      "key": "A",
      "text": "Membiarkan rapat berjalan tanpa mereka",
-     "score": 3
+     "score": 4
     },
     {
      "key": "B",
      "text": "Melaporkan semua anggota absen kepada atasan tanpa peringatan",
-     "score": 4
+     "score": 2
     },
     {
      "key": "C",
      "text": "Membatalkan rapat agar semua setara",
-     "score": 2
+     "score": 3
     },
     {
      "key": "D",
@@ -2847,7 +2847,7 @@
     {
      "key": "A",
      "text": "Menghindari menyapa untuk menghindari kesalahan",
-     "score": 3
+     "score": 4
     },
     {
      "key": "B",
@@ -2857,12 +2857,12 @@
     {
      "key": "C",
      "text": "Menganggap adat itu kuno dan tidak relevan",
-     "score": 2
+     "score": 3
     },
     {
      "key": "D",
      "text": "Menggunakan cara kantor Anda saja karena lebih efisien",
-     "score": 4
+     "score": 2
     },
     {
      "key": "E",
@@ -2917,12 +2917,12 @@
     {
      "key": "A",
      "text": "Memihak kelompok mayoritas demi ketenangan cepat",
-     "score": 4
+     "score": 2
     },
     {
      "key": "B",
      "text": "Membiarkan kedua kelompok menyelesaikan sendiri tanpa arahan",
-     "score": 3
+     "score": 4
     },
     {
      "key": "C",
@@ -2937,7 +2937,7 @@
     {
      "key": "E",
      "text": "Melarang kelompok yang berbeda itu melakukan kebiasaannya",
-     "score": 2
+     "score": 3
     }
    ],
    "explanation": "Perantara yang baik menyeimbangkan semua pihak lewat dialog dan rujukan nilai serta aturan yang berlaku umum."
@@ -2952,7 +2952,7 @@
     {
      "key": "A",
      "text": "Menganggap permintaan itu merepotkan dan menolak",
-     "score": 4
+     "score": 2
     },
     {
      "key": "B",
@@ -2962,12 +2962,12 @@
     {
      "key": "C",
      "text": "Membiarkan tanpa perhatian apa pun",
-     "score": 3
+     "score": 4
     },
     {
      "key": "D",
      "text": "Meminta rekan itu beristirahat di luar gedung",
-     "score": 2
+     "score": 3
     },
     {
      "key": "E",
@@ -2997,17 +2997,17 @@
     {
      "key": "C",
      "text": "Menunggu diundang baru mau hadir dengan bersikap dingin",
-     "score": 2
+     "score": 3
     },
     {
      "key": "D",
      "text": "Mengikuti semua kegiatan hingga tugas utama terbengkalai",
-     "score": 3
+     "score": 4
     },
     {
      "key": "E",
      "text": "Menolak semua undangan demi fokus kerja",
-     "score": 4
+     "score": 2
     }
    ],
    "explanation": "Adaptasi sosial terbaik adalah keseimbangan: terlibat membangun hubungan tanpa mengorbankan tugas utama."
@@ -3027,7 +3027,7 @@
     {
      "key": "B",
      "text": "Menganggap rekan itu sulit diajak kerja sama",
-     "score": 3
+     "score": 4
     },
     {
      "key": "C",
@@ -3037,12 +3037,12 @@
     {
      "key": "D",
      "text": "Mengikuti pendapat itu agar tidak berbeda",
-     "score": 2
+     "score": 3
     },
     {
      "key": "E",
      "text": "Menampik pendapat itu sebelum selesai dibawakan",
-     "score": 4
+     "score": 2
     }
    ],
    "explanation": "Perbedaan pandangan diolah lewat mendengarkan aktif dan argumentasi berbasis data, bukan penolakan instan atau penyerahan diri."
@@ -3057,7 +3057,7 @@
     {
      "key": "A",
      "text": "Membiarkan acara tidak terlaksana karena tidak wajib",
-     "score": 4
+     "score": 3
     },
     {
      "key": "B",
@@ -3072,7 +3072,7 @@
     {
      "key": "D",
      "text": "Mengadakan acara tanpa melibatkan komunitas setempat",
-     "score": 3
+     "score": 4
     },
     {
      "key": "E",
@@ -3087,7 +3087,7 @@
    "subtest": "TKP",
    "submateri": "Adaptasi Perkembangan TIK",
    "topic": "Belajar teknologi baru",
-   "question": "Kantor mengganti aplikasi kerja dengan sistem baru yang belum Anda kuasahi. Sikap terbaik adalah ...",
+   "question": "Kantor mengganti aplikasi kerja dengan sistem baru yang belum Anda kuasai. Sikap terbaik adalah ...",
    "options": [
     {
      "key": "A",
@@ -3102,17 +3102,17 @@
     {
      "key": "C",
      "text": "Menunggu sistem lama dikembalikan karena lebih nyaman",
-     "score": 4
+     "score": 2
     },
     {
      "key": "D",
      "text": "Menghindari sistem baru selama mungkin",
-     "score": 3
+     "score": 4
     },
     {
      "key": "E",
      "text": "Membiarkan rekan lain mengerjakan bagian digital Anda",
-     "score": 2
+     "score": 3
     }
    ],
    "explanation": "Adaptasi TIK terbaik adalah proaktif: belajar segera, praktik mandiri, dan saling membantu agar tim cepat beradaptasi."
@@ -3122,12 +3122,12 @@
    "subtest": "TKP",
    "submateri": "Adaptasi Perkembangan TIK",
    "topic": "Keamanan data",
-   "question": "Anda menerima surel berisi tautan yang meminta nama pengguna dan kata sandi akantor. Sikap terbaik adalah ...",
+   "question": "Anda menerima surel berisi tautan yang meminta nama pengguna dan kata sandi akun kantor. Sikap terbaik adalah ...",
    "options": [
     {
      "key": "A",
      "text": "Mengisi data karena tampak resmi",
-     "score": 4
+     "score": 1
     },
     {
      "key": "B",
@@ -3137,7 +3137,7 @@
     {
      "key": "C",
      "text": "Mengisi data di perangkat pribadi karena lebih aman",
-     "score": 1
+     "score": 2
     },
     {
      "key": "D",
@@ -3147,7 +3147,7 @@
     {
      "key": "E",
      "text": "Mengabaikan surel tanpa melapor apa pun",
-     "score": 2
+     "score": 4
     }
    ],
    "explanation": "Literasi keamanan digital menuntut kecurigaan sehat, verifikasi ke pihak berwenang, dan pelaporan potensi phishing."
@@ -3162,7 +3162,7 @@
     {
      "key": "A",
      "text": "Memindai sebagian arsip saja sesuai selera",
-     "score": 4
+     "score": 2
     },
     {
      "key": "B",
@@ -3182,7 +3182,7 @@
     {
      "key": "E",
      "text": "Menunggu instruksi resmi sebelum berbenah",
-     "score": 2
+     "score": 4
     }
    ],
    "explanation": "Adaptasi TIK yang baik mengutamakan penerapan yang tertata, aman, dan teruji manfaatnya, bukan sekadar mahal atau separuh jalan."
@@ -3207,12 +3207,12 @@
     {
      "key": "C",
      "text": "Menolak memakai media sosial sama sekali tanpa alasan",
-     "score": 2
+     "score": 4
     },
     {
      "key": "D",
      "text": "Menyampaikan keluhan internal kantor di akun pribadi",
-     "score": 4
+     "score": 2
     },
     {
      "key": "E",
@@ -3232,7 +3232,7 @@
     {
      "key": "A",
      "text": "Memakai AI untuk semua pekerjaan tanpa pemeriksaan",
-     "score": 3
+     "score": 4
     },
     {
      "key": "B",
@@ -3247,12 +3247,12 @@
     {
      "key": "D",
      "text": "Menolak segala bentuk bantuan AI karena merasa terancam",
-     "score": 4
+     "score": 2
     },
     {
      "key": "E",
      "text": "Melarang rekan lain memakai AI tanpa dasar kebijakan",
-     "score": 2
+     "score": 3
     }
    ],
    "explanation": "Adaptasi teknologi baru yang tepat: pahami kapasitas dan risiko, gunakan sesuai kebijakan, dan selalu verifikasi hasil sebelum digunakan."
@@ -3267,17 +3267,17 @@
     {
      "key": "A",
      "text": "Mengambil alih semua pekerjaan digital mereka",
-     "score": 4
+     "score": 2
     },
     {
      "key": "B",
      "text": "Membiarkan mereka mencari cara sendiri",
-     "score": 3
+     "score": 4
     },
     {
      "key": "C",
      "text": "Menyarankan mereka dimutasi dari unit digital",
-     "score": 2
+     "score": 3
     },
     {
      "key": "D",
@@ -3372,12 +3372,12 @@
     {
      "key": "A",
      "text": "Menolak tugas baru karena belum mampu",
-     "score": 3
+     "score": 4
     },
     {
      "key": "B",
      "text": "Menyembunyikan keterbatasan dan mengerjakan sebisanya",
-     "score": 4
+     "score": 3
     },
     {
      "key": "C",
@@ -3407,7 +3407,7 @@
     {
      "key": "A",
      "text": "Menolak tugas karena merasa sudah penuh",
-     "score": 3
+     "score": 4
     },
     {
      "key": "B",
@@ -3422,12 +3422,12 @@
     {
      "key": "D",
      "text": "Menerima tugas lalu meninggalkan pekerjaan lama begitu saja",
-     "score": 4
+     "score": 2
     },
     {
      "key": "E",
      "text": "Mengerjakan keduanya sekaligus hingga keduanya terganggu",
-     "score": 2
+     "score": 3
     }
    ],
    "explanation": "Profesional mengelola beban kerja dengan komunikasi prioritas kepada atasan dan perencanaan yang jelas."
@@ -3442,7 +3442,7 @@
     {
      "key": "A",
      "text": "Memperbaiki separuh saja agar cepat selesai",
-     "score": 3
+     "score": 4
     },
     {
      "key": "B",
@@ -3452,12 +3452,12 @@
     {
      "key": "C",
      "text": "Menunggu atasan menunjuk orang lain untuk revisi",
-     "score": 2
+     "score": 3
     },
     {
      "key": "D",
      "text": "Merasa dipermalukan dan mempertahankan versi lama",
-     "score": 4
+     "score": 2
     },
     {
      "key": "E",
@@ -3477,7 +3477,7 @@
     {
      "key": "A",
      "text": "Memakai celah itu karena hasilnya bagus",
-     "score": 4
+     "score": 3
     },
     {
      "key": "B",
@@ -3487,7 +3487,7 @@
     {
      "key": "C",
      "text": "Memakai celah itu hanya saat terdesak waktu",
-     "score": 3
+     "score": 4
     },
     {
      "key": "D",
@@ -3512,7 +3512,7 @@
     {
      "key": "A",
      "text": "Menyalahkan gangguan setiap kali ditanya",
-     "score": 4
+     "score": 2
     },
     {
      "key": "B",
@@ -3527,12 +3527,12 @@
     {
      "key": "D",
      "text": "Menyerahkan pekerjaan tanpa pemeriksaan agar cepat",
-     "score": 2
+     "score": 3
     },
     {
      "key": "E",
      "text": "Mengerjakan mendadak di menit akhir dengan kualitas rendah",
-     "score": 3
+     "score": 4
     }
    ],
    "explanation": "Profesional mengelola waktu dengan prioritas dan komunikasi dini, bukan alasan atau pengerjaan mendadak yang menurunkan mutu."
@@ -3557,7 +3557,7 @@
     {
      "key": "C",
      "text": "Menegur di depan tim agar jadi contoh",
-     "score": 4
+     "score": 3
     },
     {
      "key": "D",
@@ -3567,7 +3567,7 @@
     {
      "key": "E",
      "text": "Membiarkan karena takut merusak suasana",
-     "score": 3
+     "score": 4
     }
    ],
    "explanation": "Kepemimpinan profesional membangun anggota lewat umpan balik konstruktif dan pendampingan, bukan penghinaan atau penghindaran."
@@ -3582,17 +3582,17 @@
     {
      "key": "A",
      "text": "Menandatangani lalu mengoreksi diam-diam nanti",
-     "score": 1
+     "score": 2
     },
     {
      "key": "B",
      "text": "Meminta rekan lain menandatangani sebagai ganti",
-     "score": 2
+     "score": 3
     },
     {
      "key": "C",
      "text": "Menandatangani karena atasan yang minta",
-     "score": 4
+     "score": 1
     },
     {
      "key": "D",
@@ -3602,7 +3602,7 @@
     {
      "key": "E",
      "text": "Menandatangani dengan catatan kecil tanpa perbaikan",
-     "score": 3
+     "score": 4
     }
    ],
    "explanation": "Akuntabilitas profesional menuntut verifikasi sebelum menandatangani dokumen, sekecil apa pun tekanan yang diterima."
@@ -3622,17 +3622,17 @@
     {
      "key": "B",
      "text": "Menolak karena belajar itu beban tambahan",
-     "score": 4
+     "score": 2
     },
     {
      "key": "C",
      "text": "Ikut semua sesi hingga pekerjaan terganggu",
-     "score": 3
+     "score": 4
     },
     {
      "key": "D",
      "text": "Ikut sekadar hadir tanpa berkontribusi",
-     "score": 2
+     "score": 3
     },
     {
      "key": "E",
@@ -3651,28 +3651,28 @@
    "options": [
     {
      "key": "A",
-     "text": "Menyampaikan ketidakan setuju secara jelas dan melaporkan gejala itu kepada pihak berwenang internal",
-     "score": 5
+     "text": "Menyampaikan ketidaksetujuan secara jelas dan melaporkan gejala itu kepada pihak berwenang internal",
+     "score": 2
     },
     {
      "key": "B",
      "text": "Membiarkan karena bukan tugas Anda",
-     "score": 3
+     "score": 4
     },
     {
      "key": "C",
      "text": "Keluar grup diam-diam tanpa tindakan apa pun",
-     "score": 2
+     "score": 5
     },
     {
      "key": "D",
      "text": "Ikut mendukung agar tidak dianggap musuh",
-     "score": 4
+     "score": 1
     },
     {
      "key": "E",
      "text": "Menantang rekan itu bertengkar di grup",
-     "score": 1
+     "score": 3
     }
    ],
    "explanation": "Penanggulangan radikalisme dimulai dari penolakan tegas dan pelaporan melalui saluran resmi, bukan netral atau konfrontatif."
@@ -3687,12 +3687,12 @@
     {
      "key": "A",
      "text": "Ikut berbagi kontennya agar diterima kelompok",
-     "score": 3
+     "score": 1
     },
     {
      "key": "B",
      "text": "Tetap bergabung untuk sekadar menonton",
-     "score": 4
+     "score": 2
     },
     {
      "key": "C",
@@ -3702,12 +3702,12 @@
     {
      "key": "D",
      "text": "Menantang admin secara terbuka lalu tetap bertahan",
-     "score": 1
+     "score": 3
     },
     {
      "key": "E",
      "text": "Mengajak rekan lain bergabung untuk menilai bersama",
-     "score": 2
+     "score": 4
     }
    ],
    "explanation": "Paparan konten pemecah belah sebaiknya diakhiri dengan keluar dan pelaporan, sekaligus menjauh dari risiko radikalisasi bertahap."
@@ -3722,7 +3722,7 @@
     {
      "key": "A",
      "text": "Ikut menyebarkan cerita agar warga senang",
-     "score": 2
+     "score": 1
     },
     {
      "key": "B",
@@ -3732,17 +3732,17 @@
     {
      "key": "C",
      "text": "Membiarkan karena warga berhak berpendapat",
-     "score": 3
+     "score": 4
     },
     {
      "key": "D",
      "text": "Menghindari daerah itu sampai suasana tenang",
-     "score": 1
+     "score": 2
     },
     {
      "key": "E",
      "text": "Melarang warga berbicara tentang cerita itu",
-     "score": 4
+     "score": 3
     }
    ],
    "explanation": "Pencegahan radikalisme berbasis komunitas paling efektif melalui edukasi kolaboratif dengan tokoh setempat, bukan pelarangan atau netralitas."
@@ -3757,7 +3757,7 @@
     {
      "key": "A",
      "text": "Setuju agar tidak berbeda pendapat lama",
-     "score": 4
+     "score": 1
     },
     {
      "key": "B",
@@ -3767,7 +3767,7 @@
     {
      "key": "C",
      "text": "Melaporkan rekan itu tanpa pernah berbicara dulu",
-     "score": 1
+     "score": 4
     },
     {
      "key": "D",
@@ -3797,12 +3797,12 @@
     {
      "key": "B",
      "text": "Menerima sebagian saja yang terasa masuk akal",
-     "score": 3
+     "score": 4
     },
     {
      "key": "C",
      "text": "Mempelajari lebih dalam karena penasaran tanpa batas",
-     "score": 4
+     "score": 2
     },
     {
      "key": "D",
@@ -3812,7 +3812,7 @@
     {
      "key": "E",
      "text": "Menolak sambil mengejek penawarnya",
-     "score": 2
+     "score": 3
     }
    ],
    "explanation": "Resiliensi ideologi dibangun lewat penolakan tegas dan penguatan pemahaman ideologi negara dari sumber resmi."
@@ -3862,22 +3862,22 @@
     {
      "key": "A",
      "text": "Membalas dengan kata-kata kasar kepada pengirim",
-     "score": 3
+     "score": 2
     },
     {
      "key": "B",
      "text": "Diam saja agar tidak merusak suasana keluarga",
-     "score": 2
+     "score": 4
     },
     {
      "key": "C",
      "text": "Meneruskan konten agar keluarga tahu lebih banyak",
-     "score": 4
+     "score": 1
     },
     {
      "key": "D",
      "text": "Keluar dari grup keluarga tanpa penjelasan",
-     "score": 1
+     "score": 3
     },
     {
      "key": "E",

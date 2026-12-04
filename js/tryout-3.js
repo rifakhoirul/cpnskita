@@ -172,6 +172,7 @@
       var pc = $('pro-offer-card'); if (pc) pc.hidden = true;
       if (list) { list.hidden = false; renderPackages(); } /* riwayat skor terbaru */
       if (intro) intro.hidden = false;
+      showExamChrome();
       showPanel('cat-intro-card'); /* state eksklusif: exam & result panel tersembunyi */
     }
 
@@ -401,6 +402,7 @@
       showPanel('cat-exam-panel');
       var list = $('tryout-package-list');
       if (list) list.hidden = true; /* fokus ujian: sembunyikan daftar paket */
+      hideExamChrome();
       document.body.classList.add('exam-focus');
       $('exam-topbar').hidden = false;
       $('exam-timeout-notice').hidden = true;
@@ -411,8 +413,27 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    /* CP-023: saat ujian berlangsung sembunyikan hero & tab switcher (inline hidden,
+       tahan terhadap cache CSS) sehingga kartu soal langsung di bawah topbar */
+    function hideExamChrome() {
+      ['tryout-intro', 'btn-intro-more', 'tryout-intro-detail'].forEach(function (id) {
+        var el = $(id); if (el) el.hidden = true;
+      });
+      var h1 = document.querySelector('main h1'); if (h1) h1.hidden = true;
+      var seg = document.querySelector('.segmented'); if (seg) seg.hidden = true;
+    }
+    function showExamChrome() {
+      ['tryout-intro', 'btn-intro-more'].forEach(function (id) {
+        var el = $(id); if (el) el.hidden = false;
+      });
+      /* intro-detail default tersembunyi (collapse) */
+      var h1 = document.querySelector('main h1'); if (h1) h1.hidden = false;
+      var seg = document.querySelector('.segmented'); if (seg) seg.hidden = false;
+    }
+
     function exitExamView(timeout) {
       document.body.classList.remove('exam-focus');
+      showExamChrome();
       closeSheet();
       closeConfirm();
       $('exam-topbar').hidden = true;
