@@ -173,6 +173,8 @@
       if (list) { list.hidden = false; renderPackages(); } /* riwayat skor terbaru */
       if (intro) intro.hidden = false;
       showExamChrome();
+      var calc = $('calc-skd-panel'); /* CP-024: pastikan panel kalkulator tersembunyi saat kembali ke tab CAT */
+      if (calc) calc.hidden = true;
       showPanel('cat-intro-card'); /* state eksklusif: exam & result panel tersembunyi */
     }
 
@@ -640,7 +642,13 @@
       if (this.checked) { exitExamView(false); showPackageListView(); renderProOffer(); }
     });
     $('tab-mode-calc').addEventListener('change', function () {
-      if (this.checked) { exitExamView(false); showPanel('calc-skd-panel'); }
+      if (this.checked) {
+        exitExamView(false);
+        showPanel('calc-skd-panel');
+        var list = $('tryout-package-list'); /* CP-024: daftar paket tidak ikut tampil di tab Cek Nilai SKD */
+        if (list) list.hidden = true;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     });
     $('btn-prev-q').addEventListener('click', function () {
       if (state.idx > 0) { state.idx--; render(); }

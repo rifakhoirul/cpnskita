@@ -2,7 +2,7 @@
 import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import CPNSEngine from '../js/cpns-engine.js';
-import CPNSTryout from '../js/tryout-3.js';
+import CPNSTryout from '../js/tryout-4.js';
 
 const bank = JSON.parse(readFileSync(new URL('../data/skd-mini-bank.json', import.meta.url), 'utf-8'));
 const soal = bank.soal;

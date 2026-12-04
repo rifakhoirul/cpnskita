@@ -72,6 +72,20 @@ test.describe('tryout UX fokus (375x812)', () => {
     await expect(page.locator('.segmented')).toBeVisible();
   });
 
+  test('CP-024: tab Cek Nilai SKD menyembunyikan daftar paket; kembali ke Tryout CAT menampilkan daftar lagi', async ({ page }) => {
+    await page.goto('tryout.html', { waitUntil: 'load' });
+    await expect(page.locator('#tryout-package-list')).toBeVisible();
+    await page.click('#seg-calc');
+    await expect(page.locator('#calc-skd-panel')).toBeVisible();
+    await expect(page.locator('#tryout-package-list')).toBeHidden();
+    await expect(page.locator('#cat-exam-panel')).toBeHidden();
+    await expect(page.locator('#cat-result-card')).toBeHidden();
+    await page.click('#seg-cat');
+    await expect(page.locator('#calc-skd-panel')).toBeHidden();
+    await expect(page.locator('#tryout-package-list')).toBeVisible();
+    await expect(page.locator('#cat-intro-card')).toBeVisible();
+  });
+
   test('tombol "← Pilih Paket Lain" di layar hasil mengembalikan daftar paket + riwayat', async ({ page }) => {
     await page.goto('tryout.html', { waitUntil: 'load' });
     await page.click('#pkg-card-mini-2026 .pkg-start-btn');
