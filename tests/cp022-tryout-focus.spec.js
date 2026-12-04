@@ -32,8 +32,7 @@ test.describe('tryout UX fokus (375x812)', () => {
     await page.goto('tryout.html', { waitUntil: 'load' });
     await expect(page.locator('#btn-start-cat')).toHaveCount(1); // hanya tombol paket pertama
     await expect(page.locator('.pkg-start-btn')).toHaveCount(3); // 1 tombol per paket
-    await expect(page.locator('#cat-intro-card')).not.toContainText('Mulai Mini CAT');
-    await expect(page.locator('#cat-intro-card button')).toHaveCount(0);
+    await expect(page.locator('#tryout-package-list')).not.toContainText('Mulai Mini CAT');
     await expect(page.locator('#tryout-package-list')).toBeVisible();
   });
 
@@ -42,7 +41,6 @@ test.describe('tryout UX fokus (375x812)', () => {
     await page.click('#pkg-card-mini-2026 .pkg-start-btn');
     await expect(page.locator('#cat-exam-panel')).toBeVisible();
     await expect(page.locator('#tryout-package-list')).toBeHidden();
-    await expect(page.locator('#cat-intro-card')).toBeHidden();
     const scrollTop = await expect
       .poll(() => page.evaluate(() => window.scrollY), { timeout: 3000 })
       .toBeLessThan(50); // smooth scroll selesai → panel di paling atas
@@ -83,7 +81,6 @@ test.describe('tryout UX fokus (375x812)', () => {
     await page.click('#seg-cat');
     await expect(page.locator('#calc-skd-panel')).toBeHidden();
     await expect(page.locator('#tryout-package-list')).toBeVisible();
-    await expect(page.locator('#cat-intro-card')).toBeVisible();
   });
 
   test('tombol "← Pilih Paket Lain" di layar hasil mengembalikan daftar paket + riwayat', async ({ page }) => {

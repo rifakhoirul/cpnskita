@@ -4,7 +4,7 @@ test.setTimeout(120000); // alur multi-soal (30/110 klik) butuh waktu lebih dari
 
 const REQUIRED_IDS = [
   'tab-mode-cat', 'tab-mode-calc',
-  'cat-intro-card', 'btn-start-cat', 'cat-exam-panel', 'cat-timer',
+  'btn-start-cat', 'cat-exam-panel', 'cat-timer',
   'cat-question-counter', 'cat-question-card', 'cat-options-list',
   'btn-prev-q', 'btn-flag-q', 'btn-next-q', 'btn-finish-cat', 'exam-sheet-grid', 'exam-status',
   'cat-result-card', 'btn-retry-cat',
@@ -59,7 +59,7 @@ test.describe('tryout CP-004 (375x812)', () => {
     await expect(page.locator('#calc-skd-panel')).toBeVisible();
     await expect(page.locator('#cat-intro-card')).toBeHidden();
     await page.check('#tab-mode-cat');
-    await expect(page.locator('#cat-intro-card')).toBeVisible();
+    await expect(page.locator('#tryout-package-list')).toBeVisible();
   });
 
   test('(a) mulai Mini CAT, jawab, ragu-ragu, navigasi nomor, selesai → hasil & pembahasan & cp_last_skd_v1', async ({ page }) => {
@@ -82,10 +82,12 @@ test.describe('tryout CP-004 (375x812)', () => {
     await page.click('#exam-sheet-open');
     await expect(page.locator('#exam-sheet-grid .sheet-num.flagged')).toHaveCount(1);
     await page.keyboard.press('Escape');
-    // jawab 2 soal
-    await page.check('#opt-15-A');
+    // jawab 2 soal — kunci diambil dari bank (revisi kunci tidak boleh merusak test)
+    const bank = require('../data/skd-mini-bank.json').soal;
+    const keyOf = id => bank.find(q => q.id === id).options.find(o => o.score === 5).key;
+    await page.check('#opt-15-' + keyOf(15));
     await page.click('#btn-next-q');
-    await page.check('#opt-16-A');
+    await page.check('#opt-16-' + keyOf(16));
     // selesai (tidak semua dijawab → tetap dihitung)
     await finishViaSheet(page);
     await expect(page.locator('#cat-result-card')).toBeVisible();
