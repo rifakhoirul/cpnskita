@@ -58,10 +58,15 @@ test.describe('tryout UX fokus (375x812)', () => {
     await expect(page.locator('#tryout-package-list')).toBeHidden();
     await answerAll(page);
     await expect(page.locator('#cat-result-card')).toBeVisible();
-    await expect(page.locator('#tryout-package-list')).toBeVisible(); // muncul kembali di layar hasil
+    // CP-023: state result eksklusif — daftar paket & panel ujian tetap tersembunyi
+    await expect(page.locator('#tryout-package-list')).toBeHidden();
+    await expect(page.locator('#cat-exam-panel')).toBeHidden();
+    await expect(page.locator('#cat-result-title')).toHaveText('Hasil — Mini Tryout SKD 2026');
+    const top = await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 3000 }).toBeLessThan(50);
     await page.click('#btn-back-to-packages');
     await expect(page.locator('#tryout-package-list')).toBeVisible();
     await expect(page.locator('#cat-result-card')).toBeHidden();
+    await expect(page.locator('#cat-exam-panel')).toBeHidden();
     await expect(page.locator('#pkg-card-mini-2026 .pkg-history')).toContainText('Skor terakhir');
   });
 });

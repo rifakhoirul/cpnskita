@@ -169,9 +169,10 @@
     function showPackageListView() {
       var list = $('tryout-package-list');
       var intro = $('cat-intro-card');
-      if (list) { list.hidden = false; renderPackages(); }
+      var pc = $('pro-offer-card'); if (pc) pc.hidden = true;
+      if (list) { list.hidden = false; renderPackages(); } /* riwayat skor terbaru */
       if (intro) intro.hidden = false;
-      showPanel('cat-intro-card'); /* sembunyikan exam/result panel; intro & list tetap terlihat */
+      showPanel('cat-intro-card'); /* state eksklusif: exam & result panel tersembunyi */
     }
 
     function startPackage(pkgId) {
@@ -366,10 +367,7 @@
     }
 
     function renderSheet() {
-      if ($('exam-sheet').hidden) {
-        // tetap segarkan ringkasan sheet agar konsisten saat dibuka nanti
-        return;
-      }
+      /* CP-023: selalu bangun grid agar nomor soal tersedia meski sheet belum dibuka */
       buildSheet();
     }
 
@@ -434,9 +432,8 @@
       res.lulus = res.passed;
       exitExamView(!!timeout);
       showPanel('cat-result-card');
-      $('cat-result-twk').textContent = String(scores.TWK);
-      $('cat-result-tiu').textContent = String(scores.TIU);
-      $('cat-result-tkp').textContent = String(scores.TKP);
+      var rt = $('cat-result-title');
+      if (rt && state.pkg && (state.pkg.title || state.pkg.name)) rt.textContent = 'Hasil — ' + (state.pkg.title || state.pkg.name);
       $('cat-result-total').textContent = String(scores.total);
       $('cat-result-status').textContent = res.lulus ? 'LULUS' : 'BELUM LULUS';
       $('cat-result-status').className = 'badge ' + (res.lulus ? 'badge-success' : 'badge-warning');
@@ -454,8 +451,10 @@
       rev.innerHTML = '';
       try { localStorage.setItem(LS_DONE_KEY, 'true'); } catch (e) {}
       renderProOffer();
+      /* CP-023: state result eksklusif — daftar paket & panel ujian tetap tersembunyi */
       var list = $('tryout-package-list');
-      if (list) { list.hidden = false; renderPackages(); } /* layar hasil: daftar paket muncul kembali + riwayat terbaru */
+      if (list) list.hidden = true;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       state.bank.forEach(function (q, i) {
         var a = state.answers[q.id] || '-';
         var right = q.options.filter(function (o) { return o.score === 5; })[0].key;
@@ -613,6 +612,10 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     $('tab-mode-cat').addEventListener('change', function () {
+      if (this.checked) { exitExamView(false); showPackageListView(); renderProOffer(); }
+    });
+    /* klik pada tab Tryout yang sudah aktif tetap kembali ke daftar paket (tanpa event change) */
+    $('tab-mode-cat').addEventListener('click', function () {
       if (this.checked) { exitExamView(false); showPackageListView(); renderProOffer(); }
     });
     $('tab-mode-calc').addEventListener('change', function () {
