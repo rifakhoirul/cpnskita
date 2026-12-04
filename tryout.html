@@ -75,13 +75,8 @@
 <input type="radio" id="tab-mode-calc" name="mode" class="mode-radio" aria-hidden="true" tabindex="-1">
 
 <div class="card" id="cat-intro-card">
-  <div class="chips" aria-label="Format mini CAT">
-    <span class="chip">30 soal</span>
-    <span class="chip">27 menit</span>
-    <span class="chip">TWK+TIU+TKP</span>
-  </div>
-  <div class="access-row"><span class="label">Mini CAT gratis, bisa diulang</span><span class="badge badge-success">Gratis</span></div>
-  <button class="btn btn-block" id="btn-start-cat">Mulai Mini CAT</button>
+  <h2>Pilih Paket Tryout</h2>
+  <p class="pkg-summary">Pilih salah satu paket di bawah — riwayat skor terakhirmu ditampilkan di tiap kartu.</p>
 </div>
 
 <!-- Multi-paket: pemilih paket tryout (lazy-load bank saat paket dipilih) -->
@@ -128,6 +123,7 @@
   <h3>Pembahasan</h3>
   <div id="cat-result-review"></div>
   <button class="btn btn-ghost btn-block" id="btn-retry-cat">Ulangi Paket Ini</button>
+  <button class="btn btn-ghost btn-block" id="btn-back-to-packages">← Pilih Paket Lain</button>
 </div>
 
 <!-- CP-020: penawaran CPNS Kita Pro — hanya muncul setelah satu set selesai (lihat tryout.js) -->
@@ -231,7 +227,7 @@
 <!-- CP-010: bottom tab bar untuk mobile -->
 
 <script src="js/cpns-engine.js?v=4"></script>
-<script src="js/tryout.js?v=8"></script>
+<script src="js/tryout.js?v=9"></script>
 <script src="js/footer.js?v=1" defer></script>
 </body>
 </html>

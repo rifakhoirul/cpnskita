@@ -117,7 +117,7 @@
       if (!list) return;
       list.innerHTML = '';
       var history = readHistory();
-      state.packages.forEach(function (pkg) {
+      state.packages.forEach(function (pkg, i) {
         var card = document.createElement('div');
         card.className = 'card pkg-card';
         card.id = 'pkg-card-' + pkg.id;
@@ -158,10 +158,20 @@
         btn.className = 'btn btn-block pkg-start-btn';
         btn.dataset.pkgId = pkg.id;
         btn.textContent = 'Mulai Paket';
+        if (i === 0) btn.id = 'btn-start-cat'; /* kompatibilitas test lama: tombol paket pertama */
         btn.addEventListener('click', function () { startPackage(pkg.id); });
         card.appendChild(btn);
         list.appendChild(card);
       });
+    }
+
+    /* Tampilkan layar pemilihan paket: list muncul lagi + riwayat terbaru */
+    function showPackageListView() {
+      var list = $('tryout-package-list');
+      var intro = $('cat-intro-card');
+      if (list) { list.hidden = false; renderPackages(); }
+      if (intro) intro.hidden = false;
+      showPanel('cat-intro-card'); /* sembunyikan exam/result panel; intro & list tetap terlihat */
     }
 
     function startPackage(pkgId) {
@@ -213,7 +223,7 @@
       var q = state.bank[state.idx];
       $('cat-question-counter').textContent = 'Soal ' + (state.idx + 1) + ' dari ' + state.bank.length;
       $('cat-subtest-badge').textContent = q.subtest;
-      $('cat-question-text').textContent = q.id + '. ' + q.question;
+      $('cat-question-text').textContent = (state.idx + 1) + '. ' + q.question;
       renderQuestionFigure(q);
       var box = $('cat-options-list');
       box.innerHTML = '';
@@ -391,6 +401,8 @@
       state.startedAt = new Date().toISOString();
       var pc = $('pro-offer-card'); if (pc) pc.hidden = true;
       showPanel('cat-exam-panel');
+      var list = $('tryout-package-list');
+      if (list) list.hidden = true; /* fokus ujian: sembunyikan daftar paket */
       document.body.classList.add('exam-focus');
       $('exam-topbar').hidden = false;
       $('exam-timeout-notice').hidden = true;
@@ -398,7 +410,7 @@
       if (state.timerId) clearInterval(state.timerId);
       state.timerId = setInterval(tick, 1000);
       render();
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function exitExamView(timeout) {
@@ -442,6 +454,8 @@
       rev.innerHTML = '';
       try { localStorage.setItem(LS_DONE_KEY, 'true'); } catch (e) {}
       renderProOffer();
+      var list = $('tryout-package-list');
+      if (list) { list.hidden = false; renderPackages(); } /* layar hasil: daftar paket muncul kembali + riwayat terbaru */
       state.bank.forEach(function (q, i) {
         var a = state.answers[q.id] || '-';
         var right = q.options.filter(function (o) { return o.score === 5; })[0].key;
@@ -590,12 +604,16 @@
 
     renderProOffer(); // CP-020: pengguna yang sudah pernah selesai 1 set melihat kartu Pro saat kembali ke tab Tryout
 
-    $('btn-start-cat').addEventListener('click', function () {
-      startPackage(DEFAULT_PACKAGE_ID);
-    });
+    /* btn-start-cat kini dibuat dinamis di renderPackages (tombol paket pertama) */
     $('btn-retry-cat').addEventListener('click', start);
+    $('btn-back-to-packages').addEventListener('click', function () {
+      if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+      exitExamView(false);
+      showPackageListView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     $('tab-mode-cat').addEventListener('change', function () {
-      if (this.checked) { exitExamView(false); showPanel('cat-intro-card'); renderProOffer(); }
+      if (this.checked) { exitExamView(false); showPackageListView(); renderProOffer(); }
     });
     $('tab-mode-calc').addEventListener('change', function () {
       if (this.checked) { exitExamView(false); showPanel('calc-skd-panel'); }
