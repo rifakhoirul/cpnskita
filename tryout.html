@@ -12,7 +12,7 @@
   <meta property="og:description" content="Mini Tryout CAT SKD: 30 soal orisinal, timer 27 menit, skor TWK+TIU+TKP, cek kelayakan nilai SKD 2026 sesuai KepmenPANRB 674/2026.">
   <meta property="og:url" content="https://cpns.cvkita.id/tryout.html">
   <meta property="og:locale" content="id_ID">
-  <link rel="stylesheet" href="css/styles.css?v=31">
+  <link rel="stylesheet" href="css/styles.css?v=32">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -84,6 +84,9 @@
   <button class="btn btn-block" id="btn-start-cat">Mulai Mini CAT</button>
 </div>
 
+<!-- Multi-paket: pemilih paket tryout (lazy-load bank saat paket dipilih) -->
+<div id="tryout-package-list" aria-label="Daftar paket tryout"></div>
+
 <div class="card" id="cat-exam-panel" hidden>
   <div class="breakdown-row">
     <span class="label" id="cat-question-counter">Soal 1 dari 30</span>
@@ -92,6 +95,7 @@
   </div>
   <div id="cat-question-card">
     <p id="cat-question-text" aria-live="polite"></p>
+    <div id="cat-question-figure" class="cat-question-figure" hidden></div>
     <div id="cat-options-list"></div>
   </div>
   <div class="breakdown-row exam-controls">
@@ -116,10 +120,14 @@
   <div class="breakdown-row"><span class="label">Total</span><span class="money-value" id="cat-result-total">0</span></div>
   <div class="breakdown-row"><span class="label">Status</span><span class="badge" id="cat-result-status">-</span></div>
   <div class="breakdown-row"><span class="label">Jalur</span><span class="badge" id="cat-result-jalur">-</span></div>
+  <h3>Skor terhadap Passing Grade (Umum · KepmenPANRB 674/2026)</h3>
+  <div id="cat-result-pg"></div>
+  <h3>Akurasi per Submateri Kisi-Kisi 2026</h3>
+  <div id="cat-result-submateri"></div>
   <p id="cat-result-note" class="notice"></p>
   <h3>Pembahasan</h3>
   <div id="cat-result-review"></div>
-  <button class="btn btn-ghost btn-block" id="btn-retry-cat">Ulangi Mini CAT</button>
+  <button class="btn btn-ghost btn-block" id="btn-retry-cat">Ulangi Paket Ini</button>
 </div>
 
 <!-- CP-020: penawaran CPNS Kita Pro — hanya muncul setelah satu set selesai (lihat tryout.js) -->
@@ -223,7 +231,7 @@
 <!-- CP-010: bottom tab bar untuk mobile -->
 
 <script src="js/cpns-engine.js?v=4"></script>
-<script src="js/tryout.js?v=7"></script>
+<script src="js/tryout.js?v=8"></script>
 <script src="js/footer.js?v=1" defer></script>
 </body>
 </html>

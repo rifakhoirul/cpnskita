@@ -18,9 +18,12 @@
 
   var LS_KEY = 'cp_last_skd_v1';
   var LS_DONE_KEY = 'cp_tryout_done_v1'; // CP-020: penanda boolean "pernah menyelesaikan 1 set"
+  var LS_HISTORY_KEY = 'cp_tryout_history_v1'; // Multi-paket: skor terakhir per paket {pkgId: {scores, lulus, finishedAt}}
   var LS_LICENSE_KEY = 'cp_license_code_v1';
   var LIC_RE = /^CP-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
-  var DURATION_S = 27 * 60; // 27:00
+  var DURATION_S = 27 * 60; // 27:00 (durasi paket mini; paket lain mengikuti manifest)
+  var DEFAULT_PACKAGE_ID = 'mini-2026';
+  var PASSING_UMUM = { TWK: 65, TIU: 80, TKP: 166 }; // KepmenPANRB 674/2026 jalur umum
 
   function scaleSubtest(subtest, correct, total) {
     // Skala penuh: TWK 150, TIU 175, TKP 225 (proporsional banyak soal)
@@ -78,11 +81,99 @@
   }
 
   function init(engine) {
-    var state = { bank: [], answers: {}, flags: {}, idx: 0, timerId: null, remaining: DURATION_S, startedAt: null, finished: false };
+    var state = { bank: [], answers: {}, flags: {}, idx: 0, timerId: null, remaining: DURATION_S, startedAt: null, finished: false, packages: [], pkg: null };
     var $ = function (id) { return document.getElementById(id); };
 
-    function fetchBank() {
-      return fetch('data/skd-mini-bank.json').then(function (r) { return r.json(); });
+    fetchManifest().then(function (m) {
+      state.packages = (m && m.packages) || [];
+      renderPackages();
+    }).catch(function () { /* manifest gagal: kartu intro default tetap ada */ });
+
+    function fetchBank(file) {
+      return fetch(file).then(function (r) { return r.json(); });
+    }
+
+    /* ---------------- Multi-paket: manifest, riwayat, kartu paket ---------------- */
+
+    function readHistory() {
+      try { return JSON.parse(localStorage.getItem(LS_HISTORY_KEY) || '{}') || {}; }
+      catch (e) { return {}; }
+    }
+
+    function saveHistory(pkgId, scores, lulus) {
+      try {
+        var h = readHistory();
+        h[pkgId] = { scores: scores, lulus: lulus, finishedAt: new Date().toISOString() };
+        localStorage.setItem(LS_HISTORY_KEY, JSON.stringify(h));
+      } catch (e) { /* storage tidak tersedia: riwayat dilewati */ }
+    }
+
+    function fetchManifest() {
+      return fetch('data/skd-packages.json').then(function (r) { return r.json(); });
+    }
+
+    function renderPackages() {
+      var list = $('tryout-package-list');
+      if (!list) return;
+      list.innerHTML = '';
+      var history = readHistory();
+      state.packages.forEach(function (pkg) {
+        var card = document.createElement('div');
+        card.className = 'card pkg-card';
+        card.id = 'pkg-card-' + pkg.id;
+        var h = document.createElement('h3');
+        h.textContent = pkg.title;
+        card.appendChild(h);
+        var chips = document.createElement('div');
+        chips.className = 'chips';
+        [['questions', pkg.questions + ' soal'], ['durationMin', pkg.durationMin + ' menit']].forEach(function (p) {
+          var c = document.createElement('span');
+          c.className = 'chip';
+          c.textContent = p[1];
+          chips.appendChild(c);
+        });
+        if (pkg.badge) {
+          var b = document.createElement('span');
+          b.className = 'badge badge-warning';
+          b.textContent = pkg.badge;
+          chips.appendChild(b);
+        }
+        card.appendChild(chips);
+        var sum = document.createElement('p');
+        sum.className = 'pkg-summary';
+        sum.textContent = pkg.summary;
+        card.appendChild(sum);
+        var his = history[pkg.id];
+        var histRow = document.createElement('div');
+        histRow.className = 'pkg-history';
+        if (his && his.scores) {
+          histRow.innerHTML = '<span class="label">Skor terakhir: ' + his.scores.total + '/550</span> <span class="badge ' +
+            (his.lulus ? 'badge-success' : 'badge-warning') + '">' + (his.lulus ? 'LULUS' : 'BELUM LULUS') + '</span>';
+        } else {
+          histRow.innerHTML = '<span class="label">Belum pernah dikerjakan</span>';
+        }
+        card.appendChild(histRow);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-block pkg-start-btn';
+        btn.dataset.pkgId = pkg.id;
+        btn.textContent = 'Mulai Paket';
+        btn.addEventListener('click', function () { startPackage(pkg.id); });
+        card.appendChild(btn);
+        list.appendChild(card);
+      });
+    }
+
+    function startPackage(pkgId) {
+      var pkg = null;
+      state.packages.forEach(function (p) { if (p.id === pkgId) pkg = p; });
+      if (!pkg) pkg = state.packages[0];
+      state.pkg = pkg;
+      var pc = $('pro-offer-card'); if (pc) pc.hidden = true;
+      fetchBank(pkg.file).then(function (d) {
+        state.bank = d.soal;
+        start();
+      }).catch(function () { /* bank gagal dimuat: tetap di layar intro */ });
     }
 
     function showPanel(id) {
@@ -123,6 +214,7 @@
       $('cat-question-counter').textContent = 'Soal ' + (state.idx + 1) + ' dari ' + state.bank.length;
       $('cat-subtest-badge').textContent = q.subtest;
       $('cat-question-text').textContent = q.id + '. ' + q.question;
+      renderQuestionFigure(q);
       var box = $('cat-options-list');
       box.innerHTML = '';
       q.options.forEach(function (o) {
@@ -151,6 +243,43 @@
       var isLast = state.idx === state.bank.length - 1;
       next.disabled = false; // tombol terakhir = "Selesai" (aktif)
       next.textContent = isLast ? 'Selesai' : 'Berikutnya \u2192';
+    }
+
+    /* ---- SVG figural: sanitasi whitelist, responsif (CSS max-width 100%) ---- */
+    var SVG_TAGS = ['svg', 'g', 'rect', 'circle', 'ellipse', 'polygon', 'polyline', 'line', 'path', 'text'];
+    var SVG_ATTRS = ['viewBox', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'points', 'd', 'x', 'y', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height', 'x1', 'y1', 'x2', 'y2', 'transform', 'opacity', 'font-size', 'text-anchor', 'aria-hidden'];
+    function renderQuestionFigure(q) {
+      var fig = $('cat-question-figure');
+      if (!fig) return;
+      fig.innerHTML = '';
+      fig.hidden = true;
+      if (!q.svg) return;
+      try {
+        var doc = new DOMParser().parseFromString(q.svg, 'image/svg+xml');
+        var root = doc.documentElement;
+        if (!root || root.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) return;
+        var clean = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        if (!root.getAttribute('viewBox')) return;
+        clean.setAttribute('viewBox', root.getAttribute('viewBox'));
+        clean.setAttribute('role', 'img');
+        (function walk(src, dst) {
+          Array.prototype.forEach.call(src.childNodes, function (n) {
+            if (n.nodeType !== 1) return;
+            var tag = n.nodeName.toLowerCase();
+            if (SVG_TAGS.indexOf(tag) === -1) return;
+            var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+            Array.prototype.forEach.call(n.attributes, function (a) {
+              if (SVG_ATTRS.indexOf(a.name) !== -1 && !/^(xlink|href|style|on)/i.test(a.name)) {
+                el.setAttribute(a.name, a.value);
+              }
+            });
+            walk(n, el);
+            dst.appendChild(el);
+          });
+        })(root, clean);
+        fig.appendChild(clean);
+        fig.hidden = false;
+      } catch (e) { /* svg tidak valid: soal tetap dikerjakan lewat deskripsi teks */ }
     }
 
     function renderTopbar() {
@@ -257,7 +386,8 @@
 
     function start() {
       state.answers = {}; state.flags = {}; state.idx = 0;
-      state.remaining = DURATION_S; state.finished = false;
+      state.remaining = (state.pkg && state.pkg.durationMin ? state.pkg.durationMin : 27) * 60;
+      state.finished = false;
       state.startedAt = new Date().toISOString();
       var pc = $('pro-offer-card'); if (pc) pc.hidden = true;
       showPanel('cat-exam-panel');
@@ -300,6 +430,8 @@
       $('cat-result-status').className = 'badge ' + (res.lulus ? 'badge-success' : 'badge-warning');
       $('cat-result-jalur').textContent = res.jalur;
       $('cat-result-note').textContent = res.summaryText || '';
+      renderResultPG(scores);
+      renderResultSubmateri();
       [['twk', 150, scores.TWK], ['tiu', 175, scores.TIU], ['tkp', 225, scores.TKP]].forEach(function (p) {
         var fill = $('exam-bar-' + p[0] + '-fill');
         var val = $('exam-bar-' + p[0] + '-val');
@@ -329,14 +461,71 @@
       try {
         localStorage.setItem(LS_KEY, JSON.stringify({
           finishedAt: new Date().toISOString(), startedAt: state.startedAt,
-          scores: scores, lulus: res.lulus, jalur: res.jalur, answers: state.answers
+          scores: scores, lulus: res.lulus, jalur: res.jalur, answers: state.answers,
+          packageId: state.pkg ? state.pkg.id : DEFAULT_PACKAGE_ID
         }));
       } catch (e) { /* localStorage tidak tersedia: tetap lanjut, 0 KV write */ }
-      trackEvent('tryout_finished', { source: 'tryout', total_questions: state.bank.length });
+      saveHistory(state.pkg ? state.pkg.id : DEFAULT_PACKAGE_ID, scores, res.lulus);
+      trackEvent('tryout_finished', { source: 'tryout', total_questions: state.bank.length, package_id: state.pkg ? state.pkg.id : DEFAULT_PACKAGE_ID });
       window.scrollTo(0, 0);
     }
 
     /* ---------------- dialog konfirmasi Selesai ---------------- */
+
+    function renderResultPG(scores) {
+      var box = $('cat-result-pg');
+      if (!box) return;
+      box.innerHTML = '';
+      [['TWK', scores.TWK], ['TIU', scores.TIU], ['TKP', scores.TKP]].forEach(function (p) {
+        var pg = PASSING_UMUM[p[0]];
+        var ok = p[1] >= pg;
+        var row = document.createElement('div');
+        row.className = 'breakdown-row';
+        var sp = document.createElement('span');
+        sp.textContent = p[0] + ': ' + p[1] + ' (PG ' + pg + ')';
+        sp.className = 'label';
+        var badge = document.createElement('span');
+        badge.className = 'badge ' + (ok ? 'badge-success' : 'badge-danger');
+        badge.textContent = ok ? 'Memenuhi PG' : 'Kurang ' + (pg - p[1]);
+        row.appendChild(sp); row.appendChild(badge);
+        box.appendChild(row);
+      });
+    }
+
+    function renderResultSubmateri() {
+      var box = $('cat-result-submateri');
+      if (!box) return;
+      box.innerHTML = '';
+      var acc = {};
+      state.bank.forEach(function (q) {
+        if (!q.submateri) return;
+        if (!acc[q.submateri]) acc[q.submateri] = { total: 0, got: 0, max: 0 };
+        acc[q.submateri].total += 1;
+        var a = state.answers[q.id];
+        if (!a) return;
+        var chosen = q.options.filter(function (o) { return o.key === a; })[0];
+        if (!chosen) return;
+        acc[q.submateri].got += chosen.score;
+        acc[q.submateri].max += 5;
+      });
+      Object.keys(acc).forEach(function (sm) {
+        var pct = acc[sm].max ? Math.round((acc[sm].got / acc[sm].max) * 100) : 0;
+        var row = document.createElement('div');
+        row.className = 'breakdown-row';
+        var sp = document.createElement('span');
+        sp.className = 'label';
+        sp.textContent = sm + ': ' + pct + '%';
+        var bar = document.createElement('span');
+        bar.className = 'pkg-meter';
+        var fill = document.createElement('span');
+        fill.className = 'pkg-meter-fill';
+        fill.style.width = pct + '%';
+        bar.appendChild(fill);
+        row.appendChild(sp); row.appendChild(bar);
+        box.appendChild(row);
+      });
+    }
+
 
     function openConfirm() {
       var st = summarize(state.bank, state.answers, state.flags);
@@ -402,7 +591,7 @@
     renderProOffer(); // CP-020: pengguna yang sudah pernah selesai 1 set melihat kartu Pro saat kembali ke tab Tryout
 
     $('btn-start-cat').addEventListener('click', function () {
-      fetchBank().then(function (d) { state.bank = d.soal; start(); });
+      startPackage(DEFAULT_PACKAGE_ID);
     });
     $('btn-retry-cat').addEventListener('click', start);
     $('tab-mode-cat').addEventListener('change', function () {

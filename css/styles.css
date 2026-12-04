@@ -2258,3 +2258,25 @@ details[open] > summary.disclosure-link svg { transform: rotate(180deg); }
 .terms-section h2 { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
 .terms-section p, .terms-section li { font-size: 15px; line-height: 1.6; }
 @media (min-width: 480px) { .terms-section p, .terms-section li { font-size: 16px; } }
+
+/* --- Multi-paket tryout (Multi-Paket CAT SKD 2026) --- */
+#tryout-package-list { display: grid; gap: 12px; margin-top: 12px; }
+.pkg-card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--ink); }
+.pkg-summary { margin: 8px 0; font-size: 0.875rem; color: var(--ink-muted, #555); }
+.pkg-history { margin: 8px 0 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pkg-history .label { font-size: 0.875rem; }
+.pkg-meter {
+  flex: 1 1 120px; max-width: 160px; height: 10px; border-radius: 999px;
+  background: var(--color-border); overflow: hidden; display: inline-block;
+}
+.pkg-meter-fill { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+
+/* Figural SVG: responsif & tajam di 375px, tidak meluber */
+.cat-question-figure { margin: 8px 0 12px; text-align: center; }
+.cat-question-figure svg {
+  max-width: 100%; height: auto; width: auto;
+  background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius);
+}
+
+/* Hasil: baris PG & submateri */
+#cat-result-pg .breakdown-row, #cat-result-submateri .breakdown-row { min-height: 40px; }

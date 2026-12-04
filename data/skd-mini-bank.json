@@ -9,7 +9,8 @@
    "TKP": 11
   },
   "durasi_menit": 27,
-  "lisensi": "30 soal 100% karangan orisinal CPNS Kita — bukan salinan dari PDF scanbook/e-book pihak ketiga. Mengikuti kisi-kisi SKD CPNS 2026 (PermenPANRB 18/2026, KepmenPANRB 674/2026)."
+  "lisensi": "30 soal 100% karangan orisinal CPNS Kita — bukan salinan dari PDF scanbook/e-book pihak ketiga. Mengikuti kisi-kisi SKD CPNS 2026 (PermenPANRB 18/2026, KepmenPANRB 674/2026).",
+  "durationMin": 27
  },
  "soal": [
   {
@@ -44,7 +45,8 @@
      "score": 0
     }
    ],
-   "explanation": "Sila ketiga adalah Persatuan Indonesia. Jika diabaikan, warga cenderung mengutamakan kepentingan golongan/faksi sehingga memecah persatuan."
+   "explanation": "Sila ketiga adalah Persatuan Indonesia. Jika diabaikan, warga cenderung mengutamakan kepentingan golongan/faksi sehingga memecah persatuan.",
+   "submateri": "Empat Konsensus Kebangsaan"
   },
   {
    "id": 2,
@@ -78,7 +80,8 @@
      "score": 0
     }
    ],
-   "explanation": "Sebagai dasar negara (staatsfundamentalnorm), Pancasila menjadi sumber dari segala sumber hukum dan dasar seluruh penyelenggaraan negara."
+   "explanation": "Sebagai dasar negara (staatsfundamentalnorm), Pancasila menjadi sumber dari segala sumber hukum dan dasar seluruh penyelenggaraan negara.",
+   "submateri": "Empat Konsensus Kebangsaan"
   },
   {
    "id": 3,
@@ -112,7 +115,8 @@
      "score": 0
     }
    ],
-   "explanation": "Pasal 37 UUD NRI 1945: usul perubahan diajukan seperempat anggota MPR, sidang dihadiri sekurang-lebihnya dua pertiga anggota, keputusan disetujui lewat persetujuan sekurang-lebihnya lima puluh persen ditambah satu anggota."
+   "explanation": "Pasal 37 UUD NRI 1945: usul perubahan diajukan seperempat anggota MPR, sidang dihadiri sekurang-lebihnya dua pertiga anggota, keputusan disetujui lewat persetujuan sekurang-lebihnya lima puluh persen ditambah satu anggota.",
+   "submateri": "Empat Konsensus Kebangsaan"
   },
   {
    "id": 4,
@@ -146,7 +150,8 @@
      "score": 0
     }
    ],
-   "explanation": "Pasal 27 ayat (2): setiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan. Pasal 31 soal pendidikan, Pasal 33 soal perekonomian."
+   "explanation": "Pasal 27 ayat (2): setiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan. Pasal 31 soal pendidikan, Pasal 33 soal perekonomian.",
+   "submateri": "Empat Konsensus Kebangsaan"
   },
   {
    "id": 5,
@@ -180,7 +185,8 @@
      "score": 0
     }
    ],
-   "explanation": "Sumpah Pemuda (28 Oktober 1928) menegaskan satu tanah air, satu bangsa, dan satu bahasa persatuan — wujud awal kesadaran persatuan lintas daerah dan budaya."
+   "explanation": "Sumpah Pemuda (28 Oktober 1928) menegaskan satu tanah air, satu bangsa, dan satu bahasa persatuan — wujud awal kesadaran persatuan lintas daerah dan budaya.",
+   "submateri": "Empat Konsensus Kebangsaan"
   },
   {
    "id": 6,
@@ -214,7 +220,8 @@
      "score": 0
     }
    ],
-   "explanation": "Dalam Deklarasi Djuanda dan konsep archipelagic state, laut di antara pulau Indonesia adalah perairan pedalaman yang kedaulatannya mutlak milik negara kepulauan."
+   "explanation": "Dalam Deklarasi Djuanda dan konsep archipelagic state, laut di antara pulau Indonesia adalah perairan pedalaman yang kedaulatannya mutlak milik negara kepulauan.",
+   "submateri": "Empat Konsensus Kebangsaan"
   },
   {
    "id": 7,
@@ -248,7 +255,8 @@
      "score": 0
     }
    ],
-   "explanation": "Nilai Bhinneka Tunggal Ika diwujudkan lewat dialog dan musyawarah lintas kelompok, bukan marginalisasi salah satu pihak."
+   "explanation": "Nilai Bhinneka Tunggal Ika diwujudkan lewat dialog dan musyawarah lintas kelompok, bukan marginalisasi salah satu pihak.",
+   "submateri": "Empat Konsensus Kebangsaan"
   },
   {
    "id": 8,
@@ -282,7 +290,8 @@
      "score": 0
     }
    ],
-   "explanation": "Bela negara non-fisik meliputi kewaspadaan, pendidikan kewarganegaraan, menjaga nama baik bangsa, dan perilaku kewargaan positif termasuk di ruang digital."
+   "explanation": "Bela negara non-fisik meliputi kewaspadaan, pendidikan kewarganegaraan, menjaga nama baik bangsa, dan perilaku kewargaan positif termasuk di ruang digital.",
+   "submateri": "Bela Negara"
   },
   {
    "id": 9,
@@ -316,41 +325,44 @@
      "score": 0
     }
    ],
-   "explanation": "Kata kerja pasafian 'dimulai' ditulis serangkai. 'Di mulai' (dipisah) dan 'di-mulai' salah menurut EYD; 'memintah' dan tambahan 'duluan' tidak efektif."
+   "explanation": "Kata kerja pasafian 'dimulai' ditulis serangkai. 'Di mulai' (dipisah) dan 'di-mulai' salah menurut EYD; 'memintah' dan tambahan 'duluan' tidak efektif.",
+   "submateri": "Bahasa Indonesia"
   },
   {
    "id": 10,
    "subtest": "TIU",
-   "topic": "Analogi",
-   "question": "PELUANG : KESIANGAN = ... : ...",
+   "topic": "Analogi Gambar",
+   "question": "Gambar menunjukkan empat panel 2x2: panel kiri-atas kotak hitam penuh, panel kanan-atas kotak kosong (hanya garis tepi), panel kiri-bawah kotak hitam penuh, dan panel kanan-bawah adalah ...",
    "options": [
     {
      "key": "A",
-     "text": "FAJAR : SENJA",
-     "score": 0
+     "text": "Kotak kosong (hanya garis tepi)",
+     "score": 5
     },
     {
      "key": "B",
-     "text": "HARI INI : KEMARIN",
+     "text": "Kotak hitam penuh",
      "score": 0
     },
     {
      "key": "C",
-     "text": "MAKAN : LAPAR",
+     "text": "Lingkaran hitam penuh",
      "score": 0
     },
     {
      "key": "D",
-     "text": "PAGI : PETANG",
-     "score": 5
+     "text": "Kotak abu-abu setengah penuh",
+     "score": 0
     },
     {
      "key": "E",
-     "text": "MATAHARI : BULAN",
+     "text": "Kotak bergaris diagonal",
      "score": 0
     }
    ],
-   "explanation": "Hubungan antonim: peluang lawan kata kesiangan; pagi lawan kata petang. FAJAR:SENJA juga antonim tapi fajar-senja adalah awal-akhir hari, bukan pagi-petang yang paralel dengan peluang-kesiangan."
+   "explanation": "Pola analogi: panel kanan adalah versi kosong (outline) dari panel kirinya. Karena panel kiri-bawah kotak hitam penuh, pasangannya di kanan-bawah adalah kotak kosong bergaris tepi.",
+   "submateri": "Analogi Gambar",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect x=\"8\" y=\"8\" width=\"50\" height=\"50\" fill=\"#222\"/><rect x=\"62\" y=\"8\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"#222\" stroke-width=\"3\"/><rect x=\"8\" y=\"62\" width=\"50\" height=\"50\" fill=\"#222\"/><rect x=\"62\" y=\"62\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"#222\" stroke-width=\"3\"/></svg>"
   },
   {
    "id": 11,
@@ -384,7 +396,8 @@
      "score": 0
     }
    ],
-   "explanation": "Modus tollens: jika P maka Q; tidak Q, maka tidak P. Rani tidak mengikuti SKB (tidak Q) berarti Rani bukan lulusan audit berkas (tidak P)."
+   "explanation": "Modus tollens: jika P maka Q; tidak Q, maka tidak P. Rani tidak mengikuti SKB (tidak Q) berarti Rani bukan lulusan audit berkas (tidak P).",
+   "submateri": "Silogisme"
   },
   {
    "id": 12,
@@ -418,7 +431,8 @@
      "score": 0
     }
    ],
-   "explanation": "Peserta menjadi 60 + 15 = 75. Rp 24.000.000 ÷ 75 = Rp 320.000 per peserta."
+   "explanation": "Peserta menjadi 60 + 15 = 75. Rp 24.000.000 ÷ 75 = Rp 320.000 per peserta.",
+   "submateri": "Soal Cerita"
   },
   {
    "id": 13,
@@ -452,7 +466,8 @@
      "score": 0
     }
    ],
-   "explanation": "3/5 × 480 = 288; 25% × 288 = 288 ÷ 4 = 72."
+   "explanation": "3/5 × 480 = 288; 25% × 288 = 288 ÷ 4 = 72.",
+   "submateri": "Berhitung"
   },
   {
    "id": 14,
@@ -486,7 +501,8 @@
      "score": 0
     }
    ],
-   "explanation": "Setiap suku dikali 2: 48 × 2 = 96."
+   "explanation": "Setiap suku dikali 2: 48 × 2 = 96.",
+   "submateri": "Deret Angka"
   },
   {
    "id": 15,
@@ -520,7 +536,8 @@
      "score": 0
     }
    ],
-   "explanation": "Selisih naik 1: +1, +2, +3, +4, +5, lalu +6 → 17 + 6 = 23."
+   "explanation": "Selisih naik 1: +1, +2, +3, +4, +5, lalu +6 → 17 + 6 = 23.",
+   "submateri": "Deret Angka"
   },
   {
    "id": 16,
@@ -554,7 +571,8 @@
      "score": 0
     }
    ],
-   "explanation": "Kompeten berarti mampu/ahli/cakap dalam bidang tertentu."
+   "explanation": "Kompeten berarti mampu/ahli/cakap dalam bidang tertentu.",
+   "submateri": "Penalaran Induktif"
   },
   {
    "id": 17,
@@ -588,7 +606,8 @@
      "score": 0
     }
    ],
-   "explanation": "Selisih 2 buku = Rp 41.000 − Rp 21.000 = Rp 20.000 → 1 buku = Rp 10.000 (dan 1 pulpen = Rp 5.500)."
+   "explanation": "Selisih 2 buku = Rp 41.000 − Rp 21.000 = Rp 20.000 → 1 buku = Rp 10.000 (dan 1 pulpen = Rp 5.500).",
+   "submateri": "Perbandingan Kuantitatif"
   },
   {
    "id": 18,
@@ -622,7 +641,8 @@
      "score": 0
     }
    ],
-   "explanation": "Bunga 6 bulan = 8% × 1/2 = 4%. Rp 1.500.000 × 1,04 = Rp 1.560.000."
+   "explanation": "Bunga 6 bulan = 8% × 1/2 = 4%. Rp 1.500.000 × 1,04 = Rp 1.560.000.",
+   "submateri": "Soal Cerita"
   },
   {
    "id": 19,
@@ -656,7 +676,8 @@
      "score": 0
     }
    ],
-   "explanation": "Modus tollens: hujan deras → macet; tidak macet → tidak hujan deras."
+   "explanation": "Modus tollens: hujan deras → macet; tidak macet → tidak hujan deras.",
+   "submateri": "Silogisme"
   },
   {
    "id": 20,
@@ -690,7 +711,8 @@
      "score": 1
     }
    ],
-   "explanation": "Pelayanan publik yang baik menyeimbangkan prioritas kelompok rentan dengan transparansi kepada antrean: bantu, lalu komunikasikan kepada pengantre lain."
+   "explanation": "Pelayanan publik yang baik menyeimbangkan prioritas kelompok rentan dengan transparansi kepada antrean: bantu, lalu komunikasikan kepada pengantre lain.",
+   "submateri": "Pelayanan Publik"
   },
   {
    "id": 21,
@@ -724,7 +746,8 @@
      "score": 1
     }
    ],
-   "explanation": "Antisipasi gangguan: jalankan prosedur cadangan, koordinasi dengan tim teknis, dan komunikasi terbuka kepada pemohon."
+   "explanation": "Antisipasi gangguan: jalankan prosedur cadangan, koordinasi dengan tim teknis, dan komunikasi terbuka kepada pemohon.",
+   "submateri": "Pelayanan Publik"
   },
   {
    "id": 22,
@@ -758,7 +781,8 @@
      "score": 1
     }
    ],
-   "explanation": "Kolaborasi lintas divisi menuntut kesepakatan format yang disosialisasikan, bukan kompromi sepihak atau penolakan."
+   "explanation": "Kolaborasi lintas divisi menuntut kesepakatan format yang disosialisasikan, bukan kompromi sepihak atau penolakan.",
+   "submateri": "Jejaring Kerja"
   },
   {
    "id": 23,
@@ -792,7 +816,8 @@
      "score": 1
     }
    ],
-   "explanation": "Keseimbangan beban dicapai dengan menyusun prioritas dan negosiasi pembagian tugas yang transparan kepada tim dan atasan."
+   "explanation": "Keseimbangan beban dicapai dengan menyusun prioritas dan negosiasi pembagian tugas yang transparan kepada tim dan atasan.",
+   "submateri": "Jejaring Kerja"
   },
   {
    "id": 24,
@@ -826,7 +851,8 @@
      "score": 1
     }
    ],
-   "explanation": "Toleransi berarti menghormati perayaan keyakinan lain tanpa harus menghayatinya — ucapan selamat yang tulus adalah wujud Bhinneka Tunggal Ika."
+   "explanation": "Toleransi berarti menghormati perayaan keyakinan lain tanpa harus menghayatinya — ucapan selamat yang tulus adalah wujud Bhinneka Tunggal Ika.",
+   "submateri": "Sosial Budaya"
   },
   {
    "id": 25,
@@ -860,7 +886,8 @@
      "score": 1
     }
    ],
-   "explanation": "Kebijakan yang berpihak pada masyarakat harus adaptif terhadap budaya lokal; kritik konstruktif disertai usulan solusi adalah sikap profesional."
+   "explanation": "Kebijakan yang berpihak pada masyarakat harus adaptif terhadap budaya lokal; kritik konstruktif disertai usulan solusi adalah sikap profesional.",
+   "submateri": "Sosial Budaya"
   },
   {
    "id": 26,
@@ -894,7 +921,8 @@
      "score": 1
     }
    ],
-   "explanation": "Prinsip keamanan TIK: jangan pernah menyerahkan kredensial lewat tautan tak terverifikasi; verifikasi ke kanal resmi dan laporkan phishing."
+   "explanation": "Prinsip keamanan TIK: jangan pernah menyerahkan kredensial lewat tautan tak terverifikasi; verifikasi ke kanal resmi dan laporkan phishing.",
+   "submateri": "Adaptasi Perkembangan TIK"
   },
   {
    "id": 27,
@@ -928,7 +956,8 @@
      "score": 1
     }
    ],
-   "explanation": "Penguasaan TIK diwujudkan lewat solusi otomatisasi yang aman dan pembagian kerja efisien, bukan mengorbankan keamanan data atau tenggat."
+   "explanation": "Penguasaan TIK diwujudkan lewat solusi otomatisasi yang aman dan pembagian kerja efisien, bukan mengorbankan keamanan data atau tenggat.",
+   "submateri": "Adaptasi Perkembangan TIK"
   },
   {
    "id": 28,
@@ -962,7 +991,8 @@
      "score": 1
     }
    ],
-   "explanation": "Profesionalisme berarti fleksibel terhadap tugas organisasi sambil menegaskan prioritas dan tenggat secara komunikatif."
+   "explanation": "Profesionalisme berarti fleksibel terhadap tugas organisasi sambil menegaskan prioritas dan tenggat secara komunikatif.",
+   "submateri": "Profesionalisme"
   },
   {
    "id": 29,
@@ -996,7 +1026,8 @@
      "score": 1
     }
    ],
-   "explanation": "Sikap anti-radikalisme: menolak dan menegur narasi kebencian tanpa bukti, meminta verifikasi, dan menjaga ruang digital kantor tetap sehat."
+   "explanation": "Sikap anti-radikalisme: menolak dan menegur narasi kebencian tanpa bukti, meminta verifikasi, dan menjaga ruang digital kantor tetap sehat.",
+   "submateri": "Anti Radikalisme"
   },
   {
    "id": 30,
@@ -1030,7 +1061,8 @@
      "score": 1
     }
    ],
-   "explanation": "Integritas profesional: laporkan kesalahan secepatnya dengan koreksi resmi dan langkah pencegahan, bukan menyembunyikan atau menunggu."
+   "explanation": "Integritas profesional: laporkan kesalahan secepatnya dengan koreksi resmi dan langkah pencegahan, bukan menyembunyikan atau menunggu.",
+   "submateri": "Profesionalisme"
   }
  ]
 }

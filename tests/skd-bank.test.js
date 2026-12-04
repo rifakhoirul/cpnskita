@@ -114,3 +114,99 @@ describe('integrasi engine (tanpa mengubah cpns-engine.js)', () => {
     expect(r.warning).toMatch(/tidak diperbolehkan mengikuti ujian SKD 2026/i);
   });
 });
+
+/* ---------------- Multi-paket: manifest & bank soal baru ---------------- */
+
+const manifest = JSON.parse(readFileSync(new URL('../data/skd-packages.json', import.meta.url), 'utf-8'));
+const SUBMATERI = manifest._meta.submateri;
+const fullBank = JSON.parse(readFileSync(new URL('../data/skd-to-1.json', import.meta.url), 'utf-8'));
+const updateBank = JSON.parse(readFileSync(new URL('../data/skd-update-2026.json', import.meta.url), 'utf-8'));
+const allBanks = [
+  { pkg: manifest.packages[0], bank },
+  { pkg: manifest.packages[1], bank: fullBank },
+  { pkg: manifest.packages[2], bank: updateBank },
+];
+
+describe('skd-packages.json — manifest multi-paket', () => {
+  test('tepat 3 paket dengan id/jumlah/durasi/file sesuai spesifikasi', () => {
+    expect(manifest.packages.map((p) => p.id)).toEqual(['mini-2026', 'to-full-1', 'fokus-update-2026']);
+    expect(manifest.packages.map((p) => p.questions)).toEqual([30, 110, 30]);
+    expect(manifest.packages.map((p) => p.durationMin)).toEqual([27, 100, 27]);
+    manifest.packages.forEach((p) => expect(p.file).toMatch(/^data\/skd-.*\.json$/));
+  });
+  test('nomenklatur submateri sesuai kisi-kisi KepmenPANRB 674/2026', () => {
+    expect(SUBMATERI.TWK).toEqual(expect.arrayContaining([
+      'Nasionalisme', 'Integritas', 'Bela Negara', 'Empat Konsensus Kebangsaan', 'Bahasa Indonesia',
+    ]));
+    expect(SUBMATERI.TKP).toEqual(expect.arrayContaining([
+      'Pelayanan Publik', 'Jejaring Kerja', 'Sosial Budaya', 'Adaptasi Perkembangan TIK',
+      'Profesionalisme', 'Anti Radikalisme',
+    ]));
+    expect(SUBMATERI.TIU).toEqual(expect.arrayContaining([
+      'Penalaran Induktif', 'Silogisme', 'Penalaran Analitis', 'Berhitung', 'Deret Angka',
+      'Perbandingan Kuantitatif', 'Soal Cerita', 'Figural Serial', 'Analogi Gambar', 'Penalaran Matriks',
+    ]));
+  });
+});
+
+describe('validasi lintas 3 paket (struktur umum)', () => {
+  test('semua paket: jumlah soal = manifest, komposisi TWK/TIU/TKP valid', () => {
+    for (const { pkg, bank } of allBanks) {
+      expect(bank.soal.length).toBe(pkg.questions);
+      const c = { TWK: 0, TIU: 0, TKP: 0 };
+      bank.soal.forEach((q) => { c[q.subtest]++; });
+      expect(Object.values(c).reduce((a, b) => a + b, 0)).toBe(pkg.questions);
+    }
+  });
+  test('paket full 110: tepat 30 TWK / 35 TIU / 45 TKP', () => {
+    const c = { TWK: 0, TIU: 0, TKP: 0 };
+    fullBank.soal.forEach((q) => { c[q.subtest]++; });
+    expect(c).toEqual({ TWK: 30, TIU: 35, TKP: 45 });
+  });
+  test('paket fokus-update-2026: 9 TWK / 10 TIU / 11 TKP', () => {
+    const c = { TWK: 0, TIU: 0, TKP: 0 };
+    updateBank.soal.forEach((q) => { c[q.subtest]++; });
+    expect(c).toEqual({ TWK: 9, TIU: 10, TKP: 11 });
+  });
+  test('tidak ada id maupun teks pertanyaan duplikat antar-paket', () => {
+    const ids = new Set();
+    const texts = new Set();
+    for (const { bank } of allBanks) {
+      for (const q of bank.soal) {
+        expect(ids.has(q.id)).toBe(false);
+        ids.add(q.id);
+        expect(texts.has(q.question)).toBe(false);
+        texts.add(q.question);
+      }
+    }
+  });
+  test('setiap soal punya submateri sesuai nomenklatur kisi-kisi 2026', () => {
+    for (const { bank } of allBanks) {
+      for (const q of bank.soal) {
+        expect(SUBMATERI[q.subtest]).toContain(q.submateri);
+      }
+    }
+  });
+  test('semua opsi TKP berbobot unik 1..5 & TWK/TIU tepat satu kunci', () => {
+    for (const { bank } of allBanks) {
+      for (const q of bank.soal) {
+        expect(q.options.length).toBe(5);
+        if (q.subtest === 'TKP') {
+          expect(q.options.map((o) => o.score).sort()).toEqual([1, 2, 3, 4, 5]);
+        } else {
+          expect(q.options.map((o) => o.score).sort()).toEqual([0, 0, 0, 0, 5]);
+        }
+      }
+    }
+  });
+  test('soal figural (Figural Serial, Analogi Gambar, Penalaran Matriks) punya SVG valid & bersih', () => {
+    const figural = ['Figural Serial', 'Analogi Gambar', 'Penalaran Matriks'];
+    for (const { bank } of allBanks) {
+      for (const q of bank.soal.filter((x) => figural.includes(x.submateri))) {
+        expect(q.svg).toBeTruthy();
+        expect(q.svg).toMatch(/viewBox/);
+        expect(q.svg).not.toMatch(/<script|onload|onclick|href|foreignObject/i);
+      }
+    }
+  });
+});

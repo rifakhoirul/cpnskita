@@ -36,8 +36,8 @@
   function buildBenefitLines(cfg) {
     cfg = cfg || PAKET;
     return [
-      'Audit Berkas AI: cek kelengkapan & risiko TMS untuk ' + cfg.quota + ' berkas',
       'Draft surat lamaran & surat pernyataan',
+      'Audit Berkas AI: cek risiko TMS untuk ' + cfg.quota + ' berkas',
       'Strategi SKD berbasis skor opsional (TWK/TIU/TKP)'
     ];
   }

@@ -1,5 +1,6 @@
 // CP-004 — Playwright E2E tryout.html sesuai kolom H (viewport 375x812 & 1280x800).
 const { test, expect } = require('@playwright/test');
+test.setTimeout(120000); // alur multi-soal (30/110 klik) butuh waktu lebih dari default 15s
 
 const REQUIRED_IDS = [
   'tab-mode-cat', 'tab-mode-calc',
