@@ -44,25 +44,26 @@ test.describe('CP-008 tryout compact', () => {
     await expect(page.locator('#tryout-intro-detail')).toBeVisible();
   });
 
-  test('T-4 "Mulai Mini CAT" full-width 48px & terlihat tanpa scroll di 375x667', async ({ page }) => {
+  test('T-4 "Mulai Paket" pertama full-width >=48px (CP-028: tanpa syarat above-the-fold, daftar paket kini lebih panjang)', async ({ page }) => {
     await page.goto('tryout.html', { waitUntil: 'load' });
     const btn = page.locator('#btn-start-cat');
     await expect(btn).toBeVisible();
-    const box = await btn.boundingBox();
-    expect(box.y + box.height).toBeLessThanOrEqual(667);
     const w = await btn.evaluate(el => el.getBoundingClientRect().width);
     expect(w).toBeGreaterThanOrEqual(300); // full-width dlm kartu (konten ~311px @375)
     const h = await btn.evaluate(el => el.getBoundingClientRect().height);
     expect(h).toBeGreaterThanOrEqual(48);
   });
 
-  test('T-5 chips satu baris info + harga tanpa mono + blok akses + Beli akses', async ({ page }) => {
+  test('T-5 chips paket satu baris + kartu Pro dihapus dari tryout.html (CP-028)', async ({ page }) => {
     await page.goto('tryout.html', { waitUntil: 'load' });
-    await expect(page.locator('.chips .chip')).toHaveCount(3);
-    await expect(page.locator('a', { hasText: 'Beli akses' })).toBeVisible();
-    const priceFont = await page.locator('.access-price').first().evaluate(el => getComputedStyle(el).fontFamily);
-    expect(priceFont).not.toMatch(/monospace/i);
-    await expect(page.locator('#cat-intro-card')).toContainText('Rp 29.000');
+    await expect(page.locator('#pro-offer-card')).toHaveCount(0);
+    await expect(page.locator('.pro-offer-price')).toHaveCount(0);
+    const body = await page.textContent('body');
+    expect(body).not.toContain('Rp 29.000');
+    expect(body).not.toContain('Lihat CPNS Kita Pro');
+    // privacy notice & footer disclaimer tetap utuh
+    await expect(page.locator('#privacy-local-notice')).toBeVisible();
+    await expect(page.locator('footer, #footer-include')).toContainText(/©|Hak|privasi/i);
   });
 
   test('T-6 intro ≤ ~2 baris (font 14-15px) + H1 28px/800 + tab bar punya ikon', async ({ page }) => {
@@ -148,7 +149,9 @@ test.describe('CP-008 audit compact', () => {
     const btnBox = await page.locator('#btn-run-teaser').boundingBox();
     expect(Math.abs(btnBox.y - consentBox.y)).toBeLessThan(200);
     expect(btnBox.width).toBeGreaterThanOrEqual(300);
-    await expect(page.locator('.privacy-inline a')).toHaveAttribute('href', 'privacy.html');
+    /* CP-028: penanda privasi kini di footer global (link privasi) */
+    const body = await page.textContent('body');
+    expect(body.toLowerCase()).toContain('privasi');
   });
 
   test('A-7 [1280px] tanpa overflow horizontal', async ({ page }) => {

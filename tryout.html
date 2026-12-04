@@ -102,11 +102,8 @@
 </div>
 
 <div class="card" id="cat-result-card" hidden>
-  <h2>Hasil Mini CAT</h2>
-  <div class="breakdown-row"><span class="label">TWK (skala 150)</span><span class="money-value" id="cat-result-twk">0</span></div>
-  <div class="breakdown-row"><span class="label">TIU (skala 175)</span><span class="money-value" id="cat-result-tiu">0</span></div>
-  <div class="breakdown-row"><span class="label">TKP (skala 225)</span><span class="money-value" id="cat-result-tkp">0</span></div>
-  <!-- CP-010: bar hasil dengan nama lengkap subtes (nilai diambil dari ID hasil lama) -->
+  <h2 id="cat-result-title">Hasil Tryout</h2>
+  <!-- CP-023: blok skor ringkas tunggal (progress bar + skala maks + status PG); baris duplikat dihapus -->
   <div class="exam-result-bars">
     <div class="res-bar"><span class="res-label">TWK · Tes Wawasan Kebangsaan</span><div class="res-bar-track"><div class="res-bar-fill" id="exam-bar-twk-fill" style="width:0%"></div></div><span class="money-value" id="exam-bar-twk-val">0</span></div>
     <div class="res-bar"><span class="res-label">TIU · Tes Intelegensia Umum</span><div class="res-bar-track"><div class="res-bar-fill" id="exam-bar-tiu-fill" style="width:0%"></div></div><span class="money-value" id="exam-bar-tiu-val">0</span></div>
@@ -126,13 +123,7 @@
   <button class="btn btn-ghost btn-block" id="btn-back-to-packages">← Pilih Paket Lain</button>
 </div>
 
-<!-- CP-020: penawaran CPNS Kita Pro — hanya muncul setelah satu set selesai (lihat tryout.js) -->
-<div class="card pro-offer-card" id="pro-offer-card" hidden>
-  <h3>CPNS Kita Pro</h3>
-  <p class="pro-offer-benefit">Audit berkas lengkap, draft surat, dan strategi SKD (Seleksi Kompetensi Dasar)</p>
-  <p class="pro-offer-price" data-price="29000"><span class="sub-label">sekali bayar · tanpa langganan</span></p>
-  <a class="btn btn-block" href="paket.html">Lihat CPNS Kita Pro</a>
-</div>
+<!-- CP-020 kartu Pro dihapus dari tryout.html (CP-028) -->
 
 <div class="card" id="calc-skd-panel" hidden>
   <h2>Kalkulator Passing Grade 2026</h2>
@@ -227,7 +218,7 @@
 <!-- CP-010: bottom tab bar untuk mobile -->
 
 <script src="js/cpns-engine.js?v=4"></script>
-<script src="js/tryout.js?v=9"></script>
+<script src="js/tryout.js?v=10"></script>
 <script src="js/footer.js?v=1" defer></script>
 </body>
 </html>
