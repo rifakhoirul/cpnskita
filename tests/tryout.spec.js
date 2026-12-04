@@ -63,6 +63,12 @@ test.describe('tryout CP-004 (375x812)', () => {
   });
 
   test('(a) mulai Mini CAT, jawab, ragu-ragu, navigasi nomor, selesai → hasil & pembahasan & cp_last_skd_v1', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push('PAGEERR: ' + e.message));
+    page.on('console', m => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()); });
+    await page.goto('tryout.html', { waitUntil: 'load' });
+    /* CP-029: sebelum ujian panel hasil wajib tersembunyi (tidak boleh tampil kosong) */
+    await expect(page.locator('#cat-result-card')).toBeHidden();
     await startExam(page);
     await expect(page.locator('#cat-timer')).toHaveText(/2[67]:\d{2}/);
     await expect(page.locator('#cat-question-counter')).toHaveText('Soal 1 dari 30');
@@ -83,6 +89,14 @@ test.describe('tryout CP-004 (375x812)', () => {
     // selesai (tidak semua dijawab → tetap dihitung)
     await finishViaSheet(page);
     await expect(page.locator('#cat-result-card')).toBeVisible();
+    /* CP-029: hasil wajib terisi penuh, tanpa error JS */
+    expect(errors, errors.join('\n')).toEqual([]);
+    const totalTxt = await page.locator('#cat-result-total').textContent();
+    expect(Number(totalTxt)).toBeGreaterThan(0);
+    expect(await page.locator('#cat-result-status').textContent()).not.toBe('-');
+    expect(await page.locator('#cat-result-jalur').textContent()).not.toBe('-');
+    await expect(page.locator('#cat-result-submateri .breakdown-row').first()).toBeVisible();
+    await expect(page.locator('#cat-result-review .breakdown-row').first()).toBeVisible();
     await expect(page.locator('#cat-result-total')).toHaveText(/\d+/);
     const rows = await page.locator('#cat-result-review .breakdown-row').count();
     expect(rows).toBe(30);
@@ -100,9 +114,9 @@ test.describe('tryout CP-004 (375x812)', () => {
     await startExam(page);
     await expect(page.locator('#cat-timer')).toHaveText('27:00');
     await answerAllCorrectly(page);
-    await expect(page.locator('#cat-result-twk')).toHaveText('150');
-    await expect(page.locator('#cat-result-tiu')).toHaveText('175');
-    await expect(page.locator('#cat-result-tkp')).toHaveText('225');
+    await expect(page.locator('#exam-bar-twk-val')).toHaveText('150');
+    await expect(page.locator('#exam-bar-tiu-val')).toHaveText('175');
+    await expect(page.locator('#exam-bar-tkp-val')).toHaveText('225');
     await expect(page.locator('#cat-result-total')).toHaveText('550');
     await expect(page.locator('#cat-result-status')).toHaveText('LULUS');
   });

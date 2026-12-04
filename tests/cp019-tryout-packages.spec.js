@@ -79,14 +79,23 @@ test.describe('tryout multi-paket (375x812)', () => {
   });
 
   test('(hasil) selesaikan mini → riwayat per paket + breakdown PG & submateri', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push('PAGEERR: ' + e.message));
+    page.on('console', m => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()); });
     await page.goto('tryout.html', { waitUntil: 'load' });
+    /* CP-029: panel hasil tersembunyi sebelum ujian dimulai */
+    await expect(page.locator('#cat-result-card')).toBeHidden();
     await page.click('#pkg-card-mini-2026 .pkg-start-btn');
     await expect(page.locator('#cat-timer')).toHaveText('27:00');
     await answerAllCorrectly(page, 'data/skd-mini-bank.json');
+    /* CP-029: hasil terisi penuh tanpa error JS */
+    expect(errors, errors.join('\n')).toEqual([]);
     await expect(page.locator('#cat-result-total')).toHaveText('550');
     await expect(page.locator('#cat-result-status')).toHaveText('LULUS');
+    expect(await page.locator('#cat-result-jalur').textContent()).not.toBe('-');
     await expect(page.locator('#cat-result-pg .breakdown-row')).toHaveCount(3);
     await expect(page.locator('#cat-result-submateri .breakdown-row').first()).toBeVisible();
+    await expect(page.locator('#cat-result-review .breakdown-row').first()).toBeVisible();
     const hist = await page.evaluate(() => JSON.parse(localStorage.getItem('cp_tryout_history_v1') || '{}'));
     expect(hist['mini-2026']).toBeTruthy();
     expect(hist['mini-2026'].lulus).toBe(true);
@@ -142,9 +151,9 @@ test.describe('tryout multi-paket (1280x800)', () => {
     await page.goto('tryout.html', { waitUntil: 'load' });
     await page.click('#pkg-card-to-full-1 .pkg-start-btn');
     await answerAllCorrectly(page, 'data/skd-to-1.json');
-    await expect(page.locator('#cat-result-twk')).toHaveText('150');
-    await expect(page.locator('#cat-result-tiu')).toHaveText('175');
-    await expect(page.locator('#cat-result-tkp')).toHaveText('225');
+    await expect(page.locator('#exam-bar-twk-val')).toHaveText('150');
+    await expect(page.locator('#exam-bar-tiu-val')).toHaveText('175');
+    await expect(page.locator('#exam-bar-tkp-val')).toHaveText('225');
     await expect(page.locator('#cat-result-total')).toHaveText('550');
     await expect(page.locator('#cat-result-status')).toHaveText('LULUS');
     await expect(page.locator('#cat-result-review .breakdown-row')).toHaveCount(110);
