@@ -415,7 +415,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* CP-023: saat ujian berlangsung sembunyikan hero & tab switcher (inline hidden,
+    /* CP-026: saat ujian berlangsung sembunyikan hero & tab switcher (inline hidden,
        tahan terhadap cache CSS) sehingga kartu soal langsung di bawah topbar */
     function hideExamChrome() {
       ['tryout-intro', 'btn-intro-more', 'tryout-intro-detail'].forEach(function (id) {
@@ -423,6 +423,12 @@
       });
       var h1 = document.querySelector('main h1'); if (h1) h1.hidden = true;
       var seg = document.querySelector('.segmented'); if (seg) seg.hidden = true;
+      /* CP-026: notice privasi & footer ikut disembunyikan + padding aman
+         agar opsi E tidak pernah ketimpa bar bawah (< | Ragu-Ragu | Berikutnya) */
+      var pn = $('privacy-local-notice'); if (pn) pn.hidden = true;
+      var ft = $('app-footer'); if (ft) ft.hidden = true;
+      var ep = $('cat-exam-panel'); if (ep) ep.style.paddingBottom = '96px';
+      document.body.style.paddingBottom = '0';
     }
     function showExamChrome() {
       ['tryout-intro', 'btn-intro-more'].forEach(function (id) {
@@ -431,6 +437,12 @@
       /* intro-detail default tersembunyi (collapse) */
       var h1 = document.querySelector('main h1'); if (h1) h1.hidden = false;
       var seg = document.querySelector('.segmented'); if (seg) seg.hidden = false;
+      /* CP-026: notice privasi & footer tampil utuh kembali di state list/result,
+         padding-bottom cukup agar tidak ketimpa bottom nav */
+      var pn = $('privacy-local-notice'); if (pn) pn.hidden = false;
+      var ft = $('app-footer'); if (ft) ft.hidden = false;
+      var ep = $('cat-exam-panel'); if (ep) ep.style.paddingBottom = '';
+      document.body.style.paddingBottom = '96px';
     }
 
     function exitExamView(timeout) {

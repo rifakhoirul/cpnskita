@@ -70,6 +70,43 @@ test.describe('tryout UX fokus (375x812)', () => {
     await expect(page.locator('.segmented')).toBeVisible();
   });
 
+  test('CP-026: bagian bawah tidak kepotong — notice/footer tersembunyi saat ujian, utuh di list & result', async ({ page }) => {
+    await page.goto('tryout.html', { waitUntil: 'load' });
+    // State list: notice tampil penuh, tidak ketimpa bottom nav
+    const notice = page.locator('#privacy-local-notice');
+    await expect(notice).toBeVisible();
+    await notice.scrollIntoViewIfNeeded();
+    const nb = await notice.boundingBox();
+    const nav = page.locator('.main-nav');
+    if (await nav.count()) {
+      const navB = await nav.first().boundingBox();
+      if (navB) expect(nb.y + nb.height).toBeLessThanOrEqual(navB.y + 1);
+    }
+    // Masuk ujian
+    await page.click('#pkg-card-mini-2026 .pkg-start-btn');
+    await expect(page.locator('#cat-exam-panel')).toBeVisible();
+    await expect(notice).toBeHidden();
+    await expect(page.locator('#app-footer')).toBeHidden();
+    // Opsi E sepenuhnya di atas bar navigasi bawah
+    const lastOpt = page.locator('#cat-options-list .exam-option').last();
+    await lastOpt.scrollIntoViewIfNeeded();
+    const optB = await lastOpt.boundingBox();
+    const barB = await page.locator('.exam-controls').boundingBox();
+    expect(optB.y + optB.height).toBeLessThanOrEqual(barB.y + 1);
+    // Selesai → State result: notice tampil utuh lagi
+    await page.click('#exam-sheet-open');
+    await page.click('#exam-finish-btn');
+    await page.click('#exam-confirm-yes');
+    await expect(page.locator('#cat-result-card')).toBeVisible();
+    await expect(notice).toBeVisible();
+    await notice.scrollIntoViewIfNeeded();
+    const nb2 = await notice.boundingBox();
+    if (await nav.count()) {
+      const navB2 = await nav.first().boundingBox();
+      if (navB2) expect(nb2.y + nb2.height).toBeLessThanOrEqual(navB2.y + 1);
+    }
+  });
+
   test('CP-024: tab Cek Nilai SKD menyembunyikan daftar paket; kembali ke Tryout CAT menampilkan daftar lagi', async ({ page }) => {
     await page.goto('tryout.html', { waitUntil: 'load' });
     await expect(page.locator('#tryout-package-list')).toBeVisible();
