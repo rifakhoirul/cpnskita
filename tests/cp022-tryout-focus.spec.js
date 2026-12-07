@@ -49,10 +49,10 @@ test.describe('tryout UX fokus (375x812)', () => {
     expect(qtext.trim().startsWith('101.') || qtext.trim().startsWith('301.')).toBe(false);
   });
 
-  test('CP-023: saat ujian aktif hero & tab switcher tersembunyi, kartu soal langsung di atas', async ({ page }) => {
+  test('CP-023: saat ujian aktif hero tersembunyi, kartu soal langsung di atas (CP-032: switcher dihapus)', async ({ page }) => {
     await page.goto('tryout.html', { waitUntil: 'load' });
     await expect(page.locator('main h1')).toBeVisible();
-    await expect(page.locator('.segmented')).toBeVisible();
+    await expect(page.locator('.segmented')).toHaveCount(0);
     await page.click('#pkg-card-mini-2026 .pkg-start-btn');
     await expect(page.locator('#cat-exam-panel')).toBeVisible();
     await expect(page.locator('main h1')).toBeHidden();
@@ -67,7 +67,6 @@ test.describe('tryout UX fokus (375x812)', () => {
     await page.click('#exam-confirm-yes');
     await expect(page.locator('#cat-result-card')).toBeVisible();
     await expect(page.locator('main h1')).toBeVisible();
-    await expect(page.locator('.segmented')).toBeVisible();
   });
 
   test('CP-026: bagian bawah tidak kepotong — notice/footer tersembunyi saat ujian, utuh di list & result', async ({ page }) => {
@@ -107,17 +106,11 @@ test.describe('tryout UX fokus (375x812)', () => {
     }
   });
 
-  test('CP-024: tab Cek Nilai SKD menyembunyikan daftar paket; kembali ke Tryout CAT menampilkan daftar lagi', async ({ page }) => {
+  test('CP-032: tab switcher & kalkulator sudah tidak ada di tryout.html (pindah ke cek-skd.html)', async ({ page }) => {
     await page.goto('tryout.html', { waitUntil: 'load' });
     await expect(page.locator('#tryout-package-list')).toBeVisible();
-    await page.click('#seg-calc');
-    await expect(page.locator('#calc-skd-panel')).toBeVisible();
-    await expect(page.locator('#tryout-package-list')).toBeHidden();
-    await expect(page.locator('#cat-exam-panel')).toBeHidden();
-    await expect(page.locator('#cat-result-card')).toBeHidden();
-    await page.click('#seg-cat');
-    await expect(page.locator('#calc-skd-panel')).toBeHidden();
-    await expect(page.locator('#tryout-package-list')).toBeVisible();
+    await expect(page.locator('#calc-skd-panel')).toHaveCount(0);
+    await expect(page.locator('.segmented')).toHaveCount(0);
   });
 
   test('tombol "← Pilih Paket Lain" di layar hasil mengembalikan daftar paket + riwayat', async ({ page }) => {

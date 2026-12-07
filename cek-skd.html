@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cek PG &amp; SKD 2024 — CPNS Kita</title>
+  <meta name="description" content="Cek kelulusan passing grade KepmenPANRB 674/2026 dan syarat pakai ulang nilai SKD 2024.">
+  <link rel="canonical" href="https://cpns.cvkita.id/cek-skd.html">
+  <meta property="og:site_name" content="CPNS Kita">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cek PG &amp; SKD 2024 — CPNS Kita">
+  <meta property="og:description" content="Cek kelulusan passing grade KepmenPANRB 674/2026 dan syarat pakai ulang nilai SKD 2024.">
+  <meta property="og:url" content="https://cpns.cvkita.id/cek-skd.html">
+  <meta property="og:locale" content="id_ID">
+  <link rel="stylesheet" href="css/styles.css?v=34">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+<noscript>
+  Halaman ini membutuhkan JavaScript untuk kalkulator passing grade. Batas nilai SKD formasi umum (KepmenPANRB 674/2026): TWK 65 · TIU 80 · TKP 166.
+</noscript>
+</head>
+<body>
+<header id="app-header">
+  <div class="head-row">
+    <a class="brand" href="index.html">CPNS<span class="brand-sub">&nbsp;Kita</span></a>
+    <span class="badge badge-warning">CPNS 2026</span>
+  </div>
+  <nav class="main-nav" aria-label="Menu utama">
+    <a href="index.html"><svg class="nav-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6.5 10v9.5h11V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">Beranda</span></a>
+    <a href="formasi.html"><svg class="nav-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Formasi</span></a>
+    <a href="checklist.html"><svg class="nav-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">Checklist</span></a>
+    <a href="tryout.html" aria-current="page"><svg class="nav-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4.5l3 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Tryout</span></a>
+    <a href="audit-berkas.html"><svg class="nav-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.2c0 4.5-2.9 7.7-7 9.3-4.1-1.6-7-4.8-7-9.3V6l7-2.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9.2 12 2 2 3.8-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">Audit</span></a>
+  </nav>
+</header>
+
+<main>
+<h1>Cek PG &amp; SKD 2024</h1>
+<p class="intro-short">Cek kelulusan passing grade KepmenPANRB 674/2026 dan syarat pakai ulang nilai SKD 2024.</p>
+
+<div class="card" id="calc-skd-panel">
+  <h2>Kalkulator Passing Grade 2026</h2>
+  <p class="notice">Batas nilai SKD formasi umum (KepmenPANRB 674/2026): TWK 65 · TIU 80 · TKP 166</p>
+  <div class="field">
+    <label for="input-score-twk">Skor TWK (0–150)</label>
+    <input type="number" id="input-score-twk" inputmode="numeric" min="0" max="150" value="0">
+  </div>
+  <div class="field">
+    <label for="input-score-tiu">Skor TIU (0–175)</label>
+    <input type="number" id="input-score-tiu" inputmode="numeric" min="0" max="175" value="0">
+  </div>
+  <div class="field">
+    <label for="input-score-tkp">Skor TKP (0–225)</label>
+    <input type="number" id="input-score-tkp" inputmode="numeric" min="0" max="225" value="0">
+  </div>
+  <div class="field">
+    <label for="select-skd-jalur">Jalur</label>
+    <select id="select-skd-jalur">
+      <option value="UMUM">Umum</option>
+      <option value="CUMLAUDE_DIASPORA">CUMLAUDE / Diaspora</option>
+      <option value="DISABILITAS_PAPUA">Disabilitas / Papua</option>
+    </select>
+  </div>
+  <button class="btn btn-block" id="btn-evaluate-pg">Cek Kelulusan</button>
+  <p id="skd-pg-result" class="notice" aria-live="polite"></p>
+  <details class="legal-details">
+    <summary>Dasar hukum &amp; ketentuan &#9662;</summary>
+    <p>KepmenPANRB (Keputusan Menteri PANRB) Nomor 674 Tahun 2026, ditetapkan 20 November 2026 — <a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" rel="noopener">PDF JDIH KemenPANRB</a>. Berlaku sejak tanggal ditetapkan.</p>
+    <div class="legal-table">
+      <div class="legal-row"><span class="legal-group">Umum</span><span class="legal-vals">TWK 65 · TIU 80 · TKP 166</span></div>
+      <div class="legal-row"><span class="legal-group">Cum laude &amp; diaspora</span><span class="legal-vals">Kumulatif 311 dengan TIU 85</span></div>
+      <div class="legal-row"><span class="legal-group">Disabilitas &amp; Papua</span><span class="legal-vals">Kumulatif 286 dengan TIU 60</span></div>
+      <div class="legal-row"><span class="legal-group">Olahragawan berprestasi</span><span class="legal-vals">Nilai terendah pelamar kelompok tersebut</span></div>
+    </div>
+    <p>Format SKD: 110 soal — TWK 30, TIU 35, TKP 45; durasi 100 menit (130 menit bagi penyandang disabilitas sensorik netra). Nilai maksimal kumulatif 550: TWK 150 · TIU 175 · TKP 225.</p>
+    <p class="legal-note">KepmenPANRB 406/2026 (TKP 156) berlaku untuk sekolah kedinasan, bukan CPNS.</p>
+    <p class="legal-refs">Rujukan: Diktum KETIGA &amp; KEEMPAT; Lampiran I hlm. 18–19; Lampiran II hlm. 23–24, KepmenPANRB 674/2026.</p>
+  </details>
+  <h3>Cek Kelayakan Memakai Nilai SKD 2024</h3>
+  <p>Nilai SKD 2024 bisa dipakai di seleksi 2026 hanya jika semua syarat ini terpenuhi: <strong><abbr title="Nomor Induk Kependudukan">NIK</abbr> sama</strong>, <strong>jenjang pendidikan sama</strong>, <strong>memenuhi nilai ambang batas SKD 2026</strong>, dan <strong>lulus seleksi administrasi</strong>. Peringatan resmi: peserta yang memakai nilai SKD 2024 tidak diperbolehkan mengikuti ujian SKD 2026. Dasar ketentuan: <a href="https://jdih.menpan.go.id" rel="noopener">KepmenPANRB No. 674 Tahun 2026 (<abbr title="Jaringan Dokumentasi dan Informasi Hukum">JDIH</abbr> KemenPANRB)</a>.</p>
+  <div id="skd-2024-check">
+    <div class="toggle-row"><label><input type="checkbox" id="chk-same-nik"> NIK sama (single account) dengan 2024</label></div>
+    <div class="toggle-row"><label><input type="checkbox" id="chk-same-edu"> Jenjang pendidikan formasi sama</label></div>
+    <div class="toggle-row"><label><input type="checkbox" id="chk-passed-admin"> Lolos administrasi CPNS 2026</label></div>
+  </div>
+  <button class="btn btn-ghost btn-block" id="btn-check-2024">Cek Kelayakan Nilai SKD 2024</button>
+  <p id="skd-2024-result" class="notice" aria-live="polite"></p>
+</div>
+
+<div class="notice note" id="privacy-local-notice">
+  <strong>Privasi:</strong> perhitungan passing grade dan cek kelayakan diproses di perangkatmu dan tidak dikirim ke server kami. Tidak ada data skor yang disimpan ke mana pun.
+</div>
+</main>
+
+<footer id="app-footer"></footer>
+
+<script src="js/cpns-engine.js?v=4"></script>
+<script src="js/cek-skd.js?v=1"></script>
+<script src="js/footer.js?v=1" defer></script>
+</body>
+</html>

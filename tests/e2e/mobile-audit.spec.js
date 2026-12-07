@@ -4,7 +4,7 @@
 // 0 link CDN Tailwind/Bootstrap. Tanpa skip; tanpa perubahan fitur.
 const { test, expect } = require('@playwright/test');
 
-const PAGES = ['index.html', 'formasi.html', 'checklist.html', 'tryout.html', 'audit-berkas.html', 'privacy.html', 'terms.html', 'disclaimer.html'];
+const PAGES = ['index.html', 'formasi.html', 'checklist.html', 'tryout.html', 'cek-skd.html', 'audit-berkas.html', 'privacy.html', 'terms.html', 'disclaimer.html'];
 const VIEWPORTS = [
   { name: 'mobile-375x812', width: 375, height: 812 },
   { name: 'desktop-1280x800', width: 1280, height: 800 },

@@ -3,13 +3,10 @@ const { test, expect } = require('@playwright/test');
 test.setTimeout(120000); // alur multi-soal (30/110 klik) butuh waktu lebih dari default 15s
 
 const REQUIRED_IDS = [
-  'tab-mode-cat', 'tab-mode-calc',
   'btn-start-cat', 'cat-exam-panel', 'cat-timer',
   'cat-question-counter', 'cat-question-card', 'cat-options-list',
   'btn-prev-q', 'btn-flag-q', 'btn-next-q', 'btn-finish-cat', 'exam-sheet-grid', 'exam-status',
   'cat-result-card', 'btn-retry-cat',
-  'calc-skd-panel', 'select-skd-jalur', 'input-score-twk', 'input-score-tiu',
-  'input-score-tkp', 'skd-pg-result', 'skd-2024-check',
 ];
 
 async function startExam(page) {
@@ -50,15 +47,15 @@ async function answerAllCorrectly(page) {
 test.describe('tryout CP-004 (375x812)', () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
-  test('(struktur) 20+ ID wajib ada & mode switcher berfungsi', async ({ page }) => {
+  test('(struktur) 14 ID wajib ada & tanpa tab switcher lama (CP-032)', async ({ page }) => {
     await page.goto('tryout.html', { waitUntil: 'load' });
     for (const id of REQUIRED_IDS) {
       await expect(page.locator(`#${id}`), `#${id}`).toHaveCount(1);
     }
-    await page.check('#tab-mode-calc');
-    await expect(page.locator('#calc-skd-panel')).toBeVisible();
-    await expect(page.locator('#cat-intro-card')).toBeHidden();
-    await page.check('#tab-mode-cat');
+    // CP-032: tab switcher & kalkulator dihapus dari tryout.html
+    for (const id of ['tab-mode-cat', 'tab-mode-calc', 'seg-cat', 'seg-calc', 'calc-skd-panel']) {
+      await expect(page.locator(`#${id}`)).toHaveCount(0);
+    }
     await expect(page.locator('#tryout-package-list')).toBeVisible();
   });
 
@@ -123,41 +120,7 @@ test.describe('tryout CP-004 (375x812)', () => {
     await expect(page.locator('#cat-result-status')).toHaveText('LULUS');
   });
 
-  test('(b) kalkulator PG: UMUM total 400 TIU 75 → TIDAK LULUS; CUMLAUDE 311 TIU 85 → LULUS', async ({ page }) => {
-    await page.goto('tryout.html', { waitUntil: 'load' });
-    await page.check('#tab-mode-calc');
-    // UMUM: 100+75+225 = 400, tapi TIU 75 < 80
-    await page.fill('#input-score-twk', '100');
-    await page.fill('#input-score-tiu', '75');
-    await page.fill('#input-score-tkp', '225');
-    await page.selectOption('#select-skd-jalur', 'UMUM');
-    await page.click('#btn-evaluate-pg');
-    await expect(page.locator('#skd-pg-result')).toContainText('TIDAK LULUS');
-    await expect(page.locator('#skd-pg-result')).toContainText('TIU kurang 5 poin');
-    // CUMLAUDE_DIASPORA: 130+85+96 = 311, TIU 85
-    await page.fill('#input-score-twk', '130');
-    await page.fill('#input-score-tiu', '85');
-    await page.fill('#input-score-tkp', '96');
-    await page.selectOption('#select-skd-jalur', 'CUMLAUDE_DIASPORA');
-    await page.click('#btn-evaluate-pg');
-    await expect(page.locator('#skd-pg-result')).toContainText('LULUS');
-    await expect(page.locator('#skd-pg-result')).not.toContainText('TIDAK LULUS');
-  });
-
-  test('(c) cek nilai SKD 2024 → peringatan resmi tidak boleh ikut SKD 2026', async ({ page }) => {
-    await page.goto('tryout.html', { waitUntil: 'load' });
-    await page.check('#tab-mode-calc');
-    await page.fill('#input-score-twk', '130');
-    await page.fill('#input-score-tiu', '86');
-    await page.fill('#input-score-tkp', '96');
-    await page.check('#chk-same-nik');
-    await page.check('#chk-same-edu');
-    await page.check('#chk-passed-admin');
-    await page.click('#btn-check-2024');
-    await expect(page.locator('#skd-2024-result')).toContainText('tidak diperbolehkan mengikuti ujian SKD 2026');
-  });
-
-  test('(d) elemen interaktif >=44px & tanpa overflow horizontal 375x812', async ({ page }) => {
+  test('(b) elemen interaktif >=44px & tanpa overflow horizontal 375x812', async ({ page }) => {
     await startExam(page);
     const tooSmall = await page.evaluate(() => {
       const bad = [];
@@ -184,9 +147,6 @@ test.describe('tryout CP-004 (375x812)', () => {
     await startExam(page);
     await finishViaSheet(page);
     await page.click('#btn-retry-cat');
-    await page.check('#tab-mode-calc');
-    await page.click('#btn-evaluate-pg');
-    await page.click('#btn-check-2024');
     expect(nonGet).toEqual([]);
   });
 });
@@ -202,16 +162,5 @@ test.describe('tryout CP-004 (1280x800)', () => {
     const ov = await page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(ov).toBeLessThanOrEqual(0);
-  });
-
-  test('desktop: kalkulator PG jalur DISABILITAS_PAPUA (kumulatif 286 + TIU 60)', async ({ page }) => {
-    await page.goto('tryout.html', { waitUntil: 'load' });
-    await page.check('#tab-mode-calc');
-    await page.fill('#input-score-twk', '120');
-    await page.fill('#input-score-tiu', '60');
-    await page.fill('#input-score-tkp', '106');
-    await page.selectOption('#select-skd-jalur', 'DISABILITAS_PAPUA');
-    await page.click('#btn-evaluate-pg');
-    await expect(page.locator('#skd-pg-result')).toContainText('LULUS');
   });
 });

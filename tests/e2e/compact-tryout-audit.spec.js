@@ -17,21 +17,12 @@ test.describe('CP-008 tryout compact', () => {
     expect(errors).toEqual([]);
   });
 
-  test('T-2 segmented control: klik & keyboard panah memindah mode + aria-selected', async ({ page }) => {
+  test('T-2 CP-032: segmented control & kalkulator dihapus dari tryout.html', async ({ page }) => {
     await page.goto('tryout.html', { waitUntil: 'load' });
-    await expect(page.locator('.segmented')).toHaveAttribute('role', 'tablist');
-    await expect(page.locator('#seg-cat')).toHaveAttribute('aria-selected', 'true');
-    await page.click('#seg-calc');
-    await expect(page.locator('#seg-calc')).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('#calc-skd-panel')).toBeVisible();
-    await expect(page.locator('#cat-intro-card')).toBeHidden();
-    // keyboard: fokus seg-cat lalu ArrowRight -> seg-calc
-    await page.focus('#seg-cat');
-    await page.keyboard.press('ArrowRight');
-    await expect(page.locator('#seg-calc')).toHaveAttribute('aria-selected', 'true');
-    await page.keyboard.press('ArrowLeft');
-    await expect(page.locator('#seg-cat')).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('#cat-intro-card')).toBeVisible();
+    await expect(page.locator('.segmented')).toHaveCount(0);
+    await expect(page.locator('#calc-skd-panel')).toHaveCount(0);
+    // CP-025: kartu pengantar dihapus — daftar paket langsung tampil
+    await expect(page.locator('#tryout-package-list')).toBeVisible();
   });
 
   test('T-3 "Selengkapnya" mengubah aria-expanded & menampilkan panel', async ({ page }) => {

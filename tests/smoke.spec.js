@@ -5,7 +5,7 @@ const VIEWPORTS = [
   { name: 'mobile-375x812', width: 375, height: 812 },
   { name: 'desktop-1280x800', width: 1280, height: 800 },
 ];
-const PAGES = ['index.html', 'formasi.html', 'tryout.html', 'audit-berkas.html', 'privacy.html', 'terms.html', 'disclaimer.html'];
+const PAGES = ['index.html', 'formasi.html', 'tryout.html', 'cek-skd.html', 'audit-berkas.html', 'privacy.html', 'terms.html', 'disclaimer.html'];
 const NAV_TABS = ['index.html', 'formasi.html', 'checklist.html', 'tryout.html', 'audit-berkas.html'];
 
 for (const vp of VIEWPORTS) {
@@ -37,7 +37,7 @@ for (const vp of VIEWPORTS) {
         }
 
         // privacy notice sesuai halaman
-        if (p === 'index.html' || p === 'tryout.html') {
+        if (p === 'index.html' || p === 'tryout.html' || p === 'cek-skd.html') {
           await expect(page.locator('#privacy-local-notice')).toBeVisible();
         }
         if (p === 'audit-berkas.html') {

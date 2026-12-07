@@ -110,8 +110,6 @@ test.describe('tryout multi-paket (375x812)', () => {
     await page.check('#opt-101-A');
     await page.click('#exam-sheet-open');
     await page.click('#exam-sheet-close');
-    await page.check('#tab-mode-calc');
-    await expect(page.locator('#calc-skd-panel')).toBeVisible();
   });
 
   test('(hasil) selesaikan mini → riwayat per paket + breakdown PG & submateri', async ({ page }) => {

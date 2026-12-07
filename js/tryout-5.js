@@ -594,45 +594,7 @@
       openConfirm();
     }
 
-    /* ---------------- kalkulator (rumus tidak berubah) ---------------- */
-
-    function runCalculator() {
-      var s = {
-        twk: clampInt($('input-score-twk').value, 0, 150),
-        tiu: clampInt($('input-score-tiu').value, 0, 175),
-        tkp: clampInt($('input-score-tkp').value, 0, 225)
-      };
-      s.jalur = $('select-skd-jalur').value;
-      var res = engine.evaluateSKDScore(s);
-      var gaps = res.gaps || {};
-      var gapTxt = '';
-      ['twk', 'tiu', 'tkp'].forEach(function (k) {
-        if (gaps[k] < 0) gapTxt += ' · ' + k.toUpperCase() + ' kurang ' + Math.abs(gaps[k]) + ' poin';
-      });
-      var out = $('skd-pg-result');
-      out.innerHTML = '<span class="badge ' + (res.passed ? 'badge-success' : 'badge-danger') + '">' +
-        (res.passed ? 'LULUS' : 'TIDAK LULUS') + '</span> ' + (res.summaryText || '') + gapTxt;
-      return res;
-    }
-
-    function runEligibility() {
-      var r = engine.checkSKD2024Eligibility({
-        sameNik: $('chk-same-nik').checked,
-        sameEducationLevel: $('chk-same-edu').checked,
-        passedAdmin2026: $('chk-passed-admin').checked,
-        twk2024: clampInt($('input-score-twk').value, 0, 150),
-        tiu2024: clampInt($('input-score-tiu').value, 0, 175),
-        tkp2024: clampInt($('input-score-tkp').value, 0, 225),
-        jalur: $('select-skd-jalur').value
-      });
-      var out = $('skd-2024-result');
-      var badge = r.eligible
-        ? '<span class="badge badge-success">ELEGIBLE</span> '
-        : '<span class="badge badge-danger">BELUM ELEGIBLE</span> ';
-      var reasons = (r.reasons || []).join('; ');
-      out.innerHTML = badge + (reasons ? reasons + ' ' : '') + (r.warning || '');
-      return r;
-    }
+    /* CP-032: kalkulator PG & cek SKD 2024 dipindah ke cek-skd.html (js/cek-skd.js) */
 
     /* ---------------- wiring ---------------- */
 
@@ -645,22 +607,6 @@
       exitExamView(false);
       showPackageListView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    $('tab-mode-cat').addEventListener('change', function () {
-      if (this.checked) { exitExamView(false); showPackageListView(); renderProOffer(); }
-    });
-    /* klik pada tab Tryout yang sudah aktif tetap kembali ke daftar paket (tanpa event change) */
-    $('tab-mode-cat').addEventListener('click', function () {
-      if (this.checked) { exitExamView(false); showPackageListView(); renderProOffer(); }
-    });
-    $('tab-mode-calc').addEventListener('change', function () {
-      if (this.checked) {
-        exitExamView(false);
-        showPanel('calc-skd-panel');
-        var list = $('tryout-package-list'); /* CP-024: daftar paket tidak ikut tampil di tab Cek Nilai SKD */
-        if (list) list.hidden = true;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
     });
     $('btn-prev-q').addEventListener('click', function () {
       if (state.idx > 0) { state.idx--; render(); }
@@ -686,9 +632,7 @@
       closeConfirm(); $('exam-finish-btn').focus();
     });
     $('exam-confirm-yes').addEventListener('click', function () { closeConfirm(); finish(false); });
-    $('btn-evaluate-pg').addEventListener('click', runCalculator);
-    $('btn-check-2024').addEventListener('click', runEligibility);
-    // Segmented control: memindah panel lewat radio di atas (sudah tertangani).
+    // CP-032: kalkulator & cek 2024 sekarang di cek-skd.html (js/cek-skd.js)
 
     function trap(containerId, onClose) {
       document.addEventListener('keydown', function (e) {
@@ -771,31 +715,10 @@
   };
 });
 
-/* ---- CP-008 additive UI wiring (segmented control + disclosures). ---- */
+/* ---- CP-008 UI wiring (disclosures; segmented control dihapus di CP-032). ---- */
 (function () {
   if (typeof document === 'undefined') return;
   function boot() {
-    var segs = [document.getElementById('seg-cat'), document.getElementById('seg-calc')];
-    var radios = [document.getElementById('tab-mode-cat'), document.getElementById('tab-mode-calc')];
-    function select(i) {
-      segs.forEach(function (s, j) {
-        if (!s) return;
-        s.setAttribute('aria-selected', j === i ? 'true' : 'false');
-        s.tabIndex = j === i ? 0 : -1;
-      });
-      if (radios[i]) { radios[i].checked = true; radios[i].dispatchEvent(new Event('change', { bubbles: true })); }
-    }
-    segs.forEach(function (s, i) {
-      if (!s) return;
-      s.addEventListener('click', function () { select(i); });
-      s.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          e.preventDefault();
-          var n = (i + (e.key === 'ArrowRight' ? 1 : segs.length - 1)) % segs.length;
-          select(n); segs[n].focus();
-        }
-      });
-    });
     document.querySelectorAll('.disc-btn[data-target]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var panel = document.getElementById(btn.getAttribute('data-target'));
