@@ -31,7 +31,7 @@ test.describe('tryout UX fokus (375x812)', () => {
   test('tidak ada kartu "Mulai Mini CAT" ganda sebelum ujian', async ({ page }) => {
     await page.goto('tryout.html', { waitUntil: 'load' });
     await expect(page.locator('#btn-start-cat')).toHaveCount(1); // hanya tombol paket pertama
-    await expect(page.locator('.pkg-start-btn')).toHaveCount(3); // 1 tombol per paket
+    await expect(page.locator('.pkg-start-btn')).toHaveCount(5); // 1 tombol per paket (5 paket)
     await expect(page.locator('#tryout-package-list')).not.toContainText('Mulai Mini CAT');
     await expect(page.locator('#tryout-package-list')).toBeVisible();
   });

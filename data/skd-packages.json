@@ -3,16 +3,44 @@
     "lisensi": "Seluruh bank soal orisinal buatan CPNS Kita, disusun mengikuti kisi-kisi KepmenPANRB Nomor 674 Tahun 2026.",
     "kisi_kisi": "KepmenPANRB 674/2026",
     "submateri": {
-      "TWK": ["Nasionalisme", "Integritas", "Bela Negara", "Empat Konsensus Kebangsaan", "Bahasa Indonesia"],
-      "TIU": ["Penalaran Induktif", "Silogisme", "Penalaran Analitis", "Berhitung", "Deret Angka", "Perbandingan Kuantitatif", "Soal Cerita", "Figural Serial", "Analogi Gambar", "Penalaran Matriks"],
-      "TKP": ["Pelayanan Publik", "Jejaring Kerja", "Sosial Budaya", "Adaptasi Perkembangan TIK", "Profesionalisme", "Anti Radikalisme"]
+      "TWK": [
+        "Nasionalisme",
+        "Integritas",
+        "Bela Negara",
+        "Empat Konsensus Kebangsaan",
+        "Bahasa Indonesia"
+      ],
+      "TIU": [
+        "Penalaran Induktif",
+        "Silogisme",
+        "Penalaran Analitis",
+        "Berhitung",
+        "Deret Angka",
+        "Perbandingan Kuantitatif",
+        "Soal Cerita",
+        "Figural Serial",
+        "Analogi Gambar",
+        "Penalaran Matriks"
+      ],
+      "TKP": [
+        "Pelayanan Publik",
+        "Jejaring Kerja",
+        "Sosial Budaya",
+        "Adaptasi Perkembangan TIK",
+        "Profesionalisme",
+        "Anti Radikalisme"
+      ]
     },
-    "passing_grade_umum": { "TWK": 65, "TIU": 80, "TKP": 166 }
+    "passing_grade_umum": {
+      "TWK": 65,
+      "TIU": 80,
+      "TKP": 166
+    }
   },
   "packages": [
     {
       "id": "mini-2026",
-      "title": "Mini Tryout SKD 2026",
+      "title": "Mini Tryout SKD 2026 #1",
       "questions": 30,
       "durationMin": 27,
       "file": "data/skd-mini-bank.json",
@@ -20,13 +48,22 @@
       "summary": "30 soal (9 TWK · 10 TIU · 11 TKP) — cepat, cocok untuk pemanasan harian."
     },
     {
-      "id": "to-full-1",
-      "title": "Full Tryout CAT SKD 2026 #1",
-      "questions": 110,
-      "durationMin": 100,
-      "file": "data/skd-to-1.json",
-      "badge": "Standar BKN 2026",
-      "summary": "110 soal persis format SKD: TWK 30 · TIU 35 · TKP 45, timer 100 menit, lengkap pembahasan."
+      "id": "mini-2026-2",
+      "title": "Mini Tryout SKD 2026 #2",
+      "questions": 30,
+      "durationMin": 27,
+      "file": "data/skd-mini-2.json",
+      "badge": "Gratis",
+      "summary": "30 soal baru (9 TWK · 10 TIU · 11 TKP) — penalaran & studi kasus, pemanasan harian."
+    },
+    {
+      "id": "mini-2026-3",
+      "title": "Mini Tryout SKD 2026 #3",
+      "questions": 30,
+      "durationMin": 27,
+      "file": "data/skd-mini-3.json",
+      "badge": "Gratis",
+      "summary": "30 soal baru (9 TWK · 10 TIU · 11 TKP) — level HOTS & latihan kecepatan."
     },
     {
       "id": "fokus-update-2026",
@@ -36,6 +73,15 @@
       "file": "data/skd-update-2026.json",
       "badge": "Baru",
       "summary": "Fokus 4 pembaruan 2026: Empat Konsensus & Bahasa Indonesia, Penalaran Induktif & Matriks, Adaptasi TIK."
+    },
+    {
+      "id": "to-full-1",
+      "title": "Full Tryout CAT SKD 2026 #1",
+      "questions": 110,
+      "durationMin": 100,
+      "file": "data/skd-to-1.json",
+      "badge": "Standar BKN 2026",
+      "summary": "110 soal persis format SKD: TWK 30 · TIU 35 · TKP 45, timer 100 menit, lengkap pembahasan."
     }
   ]
 }

@@ -2,7 +2,7 @@
 import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import CPNSEngine from '../js/cpns-engine.js';
-import CPNSTryout from '../js/tryout-4.js';
+import CPNSTryout from '../js/tryout-5.js';
 
 const bank = JSON.parse(readFileSync(new URL('../data/skd-mini-bank.json', import.meta.url), 'utf-8'));
 const soal = bank.soal;
@@ -121,18 +121,25 @@ const manifest = JSON.parse(readFileSync(new URL('../data/skd-packages.json', im
 const SUBMATERI = manifest._meta.submateri;
 const fullBank = JSON.parse(readFileSync(new URL('../data/skd-to-1.json', import.meta.url), 'utf-8'));
 const updateBank = JSON.parse(readFileSync(new URL('../data/skd-update-2026.json', import.meta.url), 'utf-8'));
-const allBanks = [
-  { pkg: manifest.packages[0], bank },
-  { pkg: manifest.packages[1], bank: fullBank },
-  { pkg: manifest.packages[2], bank: updateBank },
-];
+const mini2Bank = JSON.parse(readFileSync(new URL('../data/skd-mini-2.json', import.meta.url), 'utf-8'));
+const mini3Bank = JSON.parse(readFileSync(new URL('../data/skd-mini-3.json', import.meta.url), 'utf-8'));
+const bankById = { 'mini-2026': bank, 'to-full-1': fullBank, 'fokus-update-2026': updateBank, 'mini-2026-2': mini2Bank, 'mini-2026-3': mini3Bank };
+const allBanks = manifest.packages.map((pkg) => ({ pkg, bank: bankById[pkg.id] }));
 
 describe('skd-packages.json — manifest multi-paket', () => {
-  test('tepat 3 paket dengan id/jumlah/durasi/file sesuai spesifikasi', () => {
-    expect(manifest.packages.map((p) => p.id)).toEqual(['mini-2026', 'to-full-1', 'fokus-update-2026']);
-    expect(manifest.packages.map((p) => p.questions)).toEqual([30, 110, 30]);
-    expect(manifest.packages.map((p) => p.durationMin)).toEqual([27, 100, 27]);
+  test('tepat 5 paket dengan id/jumlah/durasi/file sesuai spesifikasi (total 230 soal)', () => {
+    expect(manifest.packages.map((p) => p.id)).toEqual([
+      'mini-2026', 'mini-2026-2', 'mini-2026-3', 'fokus-update-2026', 'to-full-1',
+    ]);
+    expect(manifest.packages.map((p) => p.questions)).toEqual([30, 30, 30, 30, 110]);
+    expect(manifest.packages.map((p) => p.durationMin)).toEqual([27, 27, 27, 27, 100]);
+    expect(manifest.packages.reduce((a, p) => a + p.questions, 0)).toBe(230);
     manifest.packages.forEach((p) => expect(p.file).toMatch(/^data\/skd-.*\.json$/));
+    expect(manifest.packages[0].title).toBe('Mini Tryout SKD 2026 #1');
+    expect(manifest.packages[1].title).toBe('Mini Tryout SKD 2026 #2');
+    expect(manifest.packages[2].title).toBe('Mini Tryout SKD 2026 #3');
+    expect(manifest.packages[1].badge).toMatch(/Gratis/);
+    expect(manifest.packages[2].badge).toMatch(/Gratis/);
   });
   test('nomenklatur submateri sesuai kisi-kisi KepmenPANRB 674/2026', () => {
     expect(SUBMATERI.TWK).toEqual(expect.arrayContaining([
@@ -230,6 +237,18 @@ describe('validasi lintas 3 paket (struktur umum)', () => {
     const c = { TWK: 0, TIU: 0, TKP: 0 };
     updateBank.soal.forEach((q) => { c[q.subtest]++; });
     expect(c).toEqual({ TWK: 9, TIU: 10, TKP: 11 });
+  });
+  test('paket mini-2026-2 & mini-2026-3: 9 TWK / 10 TIU / 11 TKP, id unik & tanpa /tmp', () => {
+    for (const id of ['mini-2026-2', 'mini-2026-3']) {
+      const b = bankById[id];
+      const c = { TWK: 0, TIU: 0, TKP: 0 };
+      b.soal.forEach((q) => { c[q.subtest]++; });
+      expect(c).toEqual({ TWK: 9, TIU: 10, TKP: 11 });
+      expect(new Set(b.soal.map((q) => q.id)).size).toBe(30);
+      expect(JSON.stringify(b)).not.toContain('/tmp/');
+      expect(JSON.stringify(b)).not.toContain('scanbook');
+      expect(b._meta.durationMin).toBe(27);
+    }
   });
   test('tidak ada id maupun teks pertanyaan duplikat antar-paket', () => {
     const ids = new Set();

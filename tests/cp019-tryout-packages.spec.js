@@ -3,7 +3,7 @@
 const { test, expect } = require('@playwright/test');
 test.setTimeout(180000); // paket 110 soal: ~110 iterasi klik per viewport
 
-const PKG_IDS = ['mini-2026', 'to-full-1', 'fokus-update-2026'];
+const PKG_IDS = ['mini-2026', 'mini-2026-2', 'mini-2026-3', 'fokus-update-2026', 'to-full-1'];
 
 async function answerAllCorrectly(page, bankFile) {
   const keys = await page.evaluate(async (file) => {
@@ -42,6 +42,42 @@ test.describe('tryout multi-paket (375x812)', () => {
     await expect(page.locator('#pkg-card-to-full-1')).toContainText('110 soal');
     await expect(page.locator('#pkg-card-to-full-1')).toContainText('100 menit');
     await expect(page.locator('#pkg-card-to-full-1')).toContainText('Standar BKN 2026');
+    await expect(page.locator('#pkg-card-mini-2026')).toContainText('Mini Tryout SKD 2026 #1');
+    await expect(page.locator('#pkg-card-mini-2026-2')).toContainText('Mini Tryout SKD 2026 #2');
+    await expect(page.locator('#pkg-card-mini-2026-3')).toContainText('Mini Tryout SKD 2026 #3');
+    await expect(page.locator('#pkg-card-mini-2026-2')).toContainText('30 soal');
+    await expect(page.locator('#pkg-card-mini-2026-3')).toContainText('27 menit');
+    // 5 kartu paket rapi tanpa overflow di 375x812
+    const ov = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(ov).toBeLessThanOrEqual(0);
+  });
+
+  test('(paket baru) Mini #2 & #3 bisa dimulai & menghasilkan skor > 0', async ({ page }) => {
+    for (const id of ['mini-2026-2', 'mini-2026-3']) {
+      const file = id === 'mini-2026-2' ? 'data/skd-mini-2.json' : 'data/skd-mini-3.json';
+      await page.goto('tryout.html', { waitUntil: 'load' });
+      await page.click(`#pkg-card-${id} .pkg-start-btn`);
+      await expect(page.locator('#cat-exam-panel')).toBeVisible();
+      await expect(page.locator('#cat-timer')).toHaveText('27:00');
+      await expect(page.locator('#cat-question-counter')).toHaveText('Soal 1 dari 30');
+      // jawab soal pertama dengan kunci benar lalu selesaikan
+      const best = await page.evaluate(async (f) => {
+        const d = await (await fetch(f)).json();
+        const q = d.soal[0];
+        return q.options.reduce((a, b) => (b.score > a.score ? b : a)).key;
+      }, file);
+      await page.check(`#opt-${await page.evaluate(async (f) => (await (await fetch(f)).json()).soal[0].id, file)}-${best}`);
+      await page.click('#exam-sheet-open');
+      await expect(page.locator('#exam-sheet')).toBeVisible();
+      await page.click('#exam-finish-btn');
+      if (await page.locator('#exam-confirm').isVisible()) await page.click('#exam-confirm-yes');
+      await expect(page.locator('#cat-result-card')).toBeVisible();
+      const total = await page.locator('#cat-result-total').textContent();
+      expect(Number(total)).toBeGreaterThan(0);
+      const hist = await page.evaluate(() => JSON.parse(localStorage.getItem('cp_tryout_history_v1') || '{}'));
+      expect(hist[id].scores.total).toBe(Number(total));
+    }
   });
 
   test('(full) mulai paket 110 soal: timer 100:00, 110 nomor, SVG figural render', async ({ page }) => {
@@ -149,6 +185,11 @@ test.describe('tryout multi-paket (1280x800)', () => {
 
   test('desktop: full 110 jawab semua benar → LULUS 550, komposisi hasil benar', async ({ page }) => {
     await page.goto('tryout.html', { waitUntil: 'load' });
+    // 5 kartu paket tampil rapi tanpa overflow di 1280x800
+    for (const id of PKG_IDS) await expect(page.locator(`#pkg-card-${id}`)).toBeVisible();
+    const ov = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(ov).toBeLessThanOrEqual(0);
     await page.click('#pkg-card-to-full-1 .pkg-start-btn');
     await answerAllCorrectly(page, 'data/skd-to-1.json');
     await expect(page.locator('#exam-bar-twk-val')).toHaveText('150');
